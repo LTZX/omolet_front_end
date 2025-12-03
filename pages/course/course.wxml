@@ -1,0 +1,48 @@
+<view class="container" style="padding-bottom: {{tabBar.bottom}}px;">
+  <loading hidden="{{hideLoading}}">加载中...</loading>
+  <view class='kclist_toggle' wx:if="{{type!=='私教'}}">
+    <view class='kclist_toggle_ele {{viewType=="0"?" active":""}}' data-viewType="0" bindtap="viewType">类型</view>
+    <view class='kclist_toggle_ele {{viewType=="1"?" active":""}}' data-viewType="1" bindtap="viewType">日历</view>
+  </view>
+  <view class='kclist_title'>
+    <view class='kclist_tul'>
+        <view class='kclist_tli {{type==""?" active":""}}' data-type="" bindtap="type">全部</view>
+        <view class='kclist_tli {{type=="私教"?" active":""}}' data-type="私教" bindtap="type">私教</view>
+        <!-- <view class='kclist_tli {{type=="omo推荐"?" active":""}}' data-type="omo推荐" bindtap="type">omo推荐</view> -->
+        <view class='kclist_tli {{type=="MV课"?" active":""}}' data-type="MV课" bindtap="type">MV课</view>
+        <view class='kclist_tli {{type=="基础课"?" active":""}}' data-type="基础课" bindtap="type">基础课</view>
+    </view>
+  </view>
+  <view class="kclist">
+    <view class='kclist_no' wx:if="{{list.length==0}}">暂无课程</view>
+    <block wx:for="{{list}}" wx:key="key">
+      <navigator hover-class="none" url="{{item.url}}">
+      <view class="kclist_dl">
+        <view class="kclist_dt">
+          <image src='{{item.image}}' mode="aspectFill"></image>
+        </view>
+        <view class="kclist_dd">
+          <view class="kclist_tit">
+            <!-- <image wx:if="{{item.orderby==1}}" src="/images/recommend.png"></image> -->
+            <text wx:if="{{item.orderby==1}}">omo推荐</text>
+          {{item.name}}</view>
+          <view class='kclist_num' wx:if="{{item.riqi}}">日期：{{item.riqi}}</view>
+          <view class='kclist_num' wx:if="{{item.shijian}}">时间：{{item.shijian}}</view>
+          <view class='kclist_num' wx:if="{{item.tags}}">标签：{{item.tags}}</view>
+          <view class='kclist_num' wx:if="{{type=='私教'}}">点击预订查看时间</view>
+          <view class="kclist_bot">
+            <!-- <view class="kclist_num">已定人数：{{item.yiding}}/{{item.total}}</view> -->
+            <view class='kclist_num' wx:if="{{item.laoshi}}">老师：{{item.laoshi}}</view>
+            <!-- view class="kclist_price" wx:if="{{type=='私教'}}">￥{{item.price}}</view-->
+            <view class="kclist_btn" >预订</view>
+            <!-- <view class="kclist_btn" wx:if="{{status==0}}">预订</view> -->
+          </view>
+        </view>
+      </view>
+      </navigator>
+    </block>
+  </view>
+</view>
+<!--这里是底部菜单  -->
+<import src="../template/tabBar.wxml" />
+<template is="tabBar" data="{{tabBar:tabBar}}" /> 

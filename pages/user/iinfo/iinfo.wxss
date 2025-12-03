@@ -1,0 +1,21 @@
+page{background: #f3f7f8;}
+.mapform{background: #fff; margin: 30rpx 28rpx 0; border-radius: 20rpx; padding:30rpx;}
+.mapform_dl{width: 100%; overflow: hidden; display: flex; border-bottom: 2rpx solid #eee; line-height: 90rpx; box-sizing: border-box; position: relative;}
+.mapform_dl.border0{border-bottom: 0 solid #eee;}
+.mapform_dt{font-size: 28rpx; padding-right: 20rpx;}
+.mapform_dd{flex: 1; text-align: right; box-sizing: border-box; font-size: 26rpx; color: #777;}
+.inp{width:100%; height: 90rpx; line-height: 90rpx; border: 0 none; margin: 0; text-align: right; font-size: 26rpx; color: #777;}
+.mapform_ico{margin: 34rpx -6rpx 0 10rpx;width: 0;height: 0;border: 12rpx solid;border-color:  transparent transparent transparent #b9b9b9;position: relative;}
+.mapform_ico::after{content: '';position: absolute;top: -12rpx;left: -15rpx;border: 12rpx solid;border-color:  transparent transparent transparent #fff;}
+.picker{display: block; height: 90rpx; line-height: 90rpx;}
+.mapform_dd .userbutton{width: 80rpx !important; height:80rpx !important; border-radius: 50%; margin-right: 0; padding: 0;}
+.userimg{border-radius: 50%; width: 100%; height: 100%;}
+.viptextarea{box-sizing: border-box; line-height: 46rpx; width: 100%; border: 0 none; text-align: left; height: 140rpx;}
+.formbottom{padding: 40rpx 28rpx;}
+.formbtn{width: 100% !important; height: 100rpx; line-height: 100rpx; background: linear-gradient(to right, #accedf, #92c5df); color: #fff; text-align: center; font-size: 36rpx; border-radius: 100rpx; padding: 0;}
+
+.xqtitle{ line-height: 40rpx; font-size: 32rpx;}
+.xqtitle text{ width: 6rpx; height: 28rpx; border-radius: 6rpx; background: #accedf; display: inline-block; margin-right: 20rpx;}
+.ahlist{width: 100%; overflow: hidden; margin-top: 40rpx;}
+.ahlist_li{line-height: 60rpx; height: 60rpx; overflow: hidden; width: 23%; margin: 0 1% 20rpx; border: 2rpx #eee solid; border-radius: 10rpx; text-align: center; float: left; box-sizing: border-box;}
+.ahlist_li.active{background: #accedf; color: #fff;}

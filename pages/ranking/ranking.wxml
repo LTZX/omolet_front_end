@@ -1,0 +1,84 @@
+<view class="container" style="padding-bottom: {{tabBar.bottom}}px;">
+  <!-- <loading hidden="{{hideLoading}}">加载中...</loading> -->
+  <view class="kdtop">
+    <view class="user_info">
+      <view class="user_img"><image src="{{user.avatar}}"></image></view>
+      <view class="user_txt">
+        <view class="user_name">{{user.nickname}}</view>
+        <!--<view class="user_p">ta在本平台的学习称号</view>-->
+        <view class="user_dengji"><image src="/images/jbico.png"></image>{{user.jibie}}</view>
+      </view>
+    </view>
+  </view>
+  <view class="leiji">
+    <view class="leiji_li">上课次数: <text class="green">{{user.coursenum}}次</text></view>
+    <view class="leiji_li">练习时长: <text class="red">{{user.roomnum}}小时</text></view>
+  </view>
+  <view class="phbtitle">
+    <view class="fl"><text></text>omo舞蹈社区</view>
+    <view class="fr">仅展示前20名学员成绩</view>
+  </view>
+  <view class="phb_hd">
+    <view class="phb_hdli{{type=='课程'?' active':''}}" data-type="课程" bindtap="tab">课程排名</view>
+    <view class="phb_hdli{{type=='教室'?' active':''}}" data-type="教室" bindtap="tab">练习排名</view>
+    <view class="phb_hdli{{type=='员工'?' active':''}}" data-type="员工" bindtap="tab">omo员工</view>
+  </view>
+  <view class="phb_tis"><view class="fl">{{user.chaoguo==0?'加油':'恭喜你'}}</view><image class="huaico" src="/images/yanhua.png"></image>
+    <view wx:if="{{user.chaoguo != 0}}">
+      <text>{{type}}时长排在 </text>
+      <text class="percentage">TOP {{100 - user.chaoguo}}%</text>
+    </view>
+    <text wx:if="{{user.chaoguo == 0}}">预定{{type}}加入omo排名!!!</text>
+  </view>
+  <view class="phb_list">
+    <block wx:for="{{paiming}}" wx:key="k">
+    <view class="phb_dl" bindtap='infobtn' data-index="{{index}}">
+      <view class="phb_dt" wx:if="{{index<3}}"><image src="/images/phb{{index+1}}.png"></image></view>
+      <view class="phb_dt" wx:if="{{index>=3}}">{{index+1}}</view>
+      <view class="phb_user"><image src="{{item.avatar}}"></image></view>
+      <view class="phb_dd">
+        <view class="phb_header">
+          <view class="phb_ddtit">{{item.nickname}}</view>
+          <view class="phb_dddnji"><image src="/images/jbico2.png"></image>{{item.jibie}}</view>
+        </view>
+        <view class="phb_ddtxt">练习时长: {{item.cishu}}小时; <text>上课次数: {{item.times}}次</text></view>
+      </view>
+    </view>
+    </block>
+
+  </view>
+  
+</view>
+<!--这里是底部菜单  -->
+<!-- <import src="../template/tabBar.wxml" />
+<template is="tabBar" data="{{tabBar:tabBar}}" />  -->
+
+<!--弹窗-->
+<view class="modal-mask" bindtap="hideModal" catchtouchmove="preventTouchMove" wx:if="{{showModal}}"></view>
+<view class="modal-dialog" wx:if="{{showModal}}">
+  <view class="modal-content">
+    <view class="modal-close" bindtap="onCancel"></view>
+    <view class="popinfo_dl">
+      <view class="popinfo_dt"><image src="{{now.avatar}}"></image></view>
+      <view class="popinfo_dd">
+        <view class="popinfo_ddname">{{now.nickname}}</view>
+        <!-- <view class="popinfo_ddtel">TEL:{{now.mobile}}</view> -->
+        <view class="popinfo_dddnji"><image src="/images/jbico2.png"></image>{{now.jibie}}</view>
+      </view>
+    </view>
+    <view class="popinfo_qianmin">兴趣：{{now.interest}}</view>
+    <view class="popinfo_shuju">
+      <view class="popinfo_shujutitle">TA在的数据</view>
+      <view class="popinfo_shujuct">
+        <view class="popinfo_shujuli">
+          <view class="popinfo_shujuli_tit">练习时长</view>
+          <view class="popinfo_shujuli_txt">{{now.cishu}}小时</view>
+        </view>
+        <view class="popinfo_shujuli">
+          <view class="popinfo_shujuli_tit">上课次数</view>
+          <view class="popinfo_shujuli_txt">{{now.times}}次</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

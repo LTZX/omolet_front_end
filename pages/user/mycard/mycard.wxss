@@ -1,0 +1,12 @@
+@import "../../card/card.wxss";
+page{padding-bottom: 120rpx;}
+.mycard_hd{width: 100%; overflow: hidden; display: flex; padding: 10rpx 0 10rpx; text-align: center; font-size: 32rpx; color: #444; font-weight: bold; position: fixed; height: 80rpx; background: #fff;z-index: 1;}
+.mycard_tab{flex: 1; position: relative; line-height: 80rpx;}
+.mycard_tab.active{color: #8bc0db;}
+.mycard_tab.active:after{z-index: 1;content: "";position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 58rpx; height: 6rpx; border-radius: 6rpx; background: #accedf;}
+.mycard_bottom{position: fixed; left: 0; right: 0; bottom: 0; background: #f3f7f8; color: #8bc0db; font-weight: bold; font-size: 32rpx; text-align: center; height: 120rpx; line-height: 120rpx;}
+.mycardlist3{padding: 10rpx 28rpx; margin-top: 100rpx;}
+.card_tingka{position: absolute; right: 30rpx; bottom: 15rpx; 
+  /* border-radius: 10rpx; border: 2rpx  rgb(238, 93, 93, 0.5) solid; padding: 0 10rpx;  */
+  color: rgb(238, 93, 93)
+}

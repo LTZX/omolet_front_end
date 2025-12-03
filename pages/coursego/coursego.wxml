@@ -1,0 +1,7 @@
+<view class="container">
+  <view class="gocontent">
+    <view class="goico"><image src="/images/goico.png"></image></view>
+    <view class="gotxt">恭喜您，{{message}}</view>
+    <view class="gobtn" bindtap="confirm">确定</view>
+  </view>
+</view>

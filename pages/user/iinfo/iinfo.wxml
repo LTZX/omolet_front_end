@@ -1,0 +1,56 @@
+<view class="container">
+  <view class="mapform">
+    <view class='mapform_dl'>
+      <view class='mapform_dt'>头像：</view>
+      <view class='mapform_dd'>
+        <button class="userbutton" open-type="chooseAvatar" bind:chooseavatar="onChooseAvatar">
+            <image class="userimg" src="{{avatar}}"></image>
+        </button> 
+      </view>
+    </view>
+    <view class='mapform_dl'>
+      <view class='mapform_dt'>名字：</view>
+      <view class='mapform_dd'><input class='inp' type="nickname" placeholder='' value="{{nickname}}" bindinput="nickname"></input></view>
+    </view>
+    <view class='mapform_dl'>
+      <view class='mapform_dt'>手机号码：</view>
+      <view class='mapform_dd'><input class='inp' type='text' placeholder='' value="{{mobile}}" bindinput="mobile"></input></view>
+    </view>
+    <view class='mapform_dl'>
+      <view class='mapform_dt'>性别：</view>
+      <view class='mapform_dd'>
+        <picker bindchange="bindPickerChange" value="{{index}}" range="{{array}}">
+          <view class="picker">
+            {{array[index]}}
+          </view>
+        </picker>
+      </view>
+      <view class="mapform_ico"></view>
+    </view>
+    <view class='mapform_dl'>
+      <view class='mapform_dt'>生日：</view>
+      <view class='mapform_dd'>
+        <picker mode="date" value="{{date}}" start="1950-09-01" end="2025-09-01" bindchange="bindDateChange">
+            <view class="picker">
+              {{birthday}}
+            </view>
+          </picker>
+      </view>
+      <view class="mapform_ico"></view>
+    </view>
+    <view class='mapform_dl border0'>
+      <view class='mapform_dt'>个人介绍：</view>
+      <view class='mapform_dd'></view>
+    </view>
+    <textarea class='viptextarea' placeholder="请输入20字以内" bindinput="sign" value="{{sign}}"></textarea>
+  </view>
+  <view class="mapform">
+    <view class="xqtitle"><text></text>个人标签</view>
+    <view class="ahlist">
+      <!--点击选中时给 ahlist_li 加上 active -->
+      <block wx:for="{{interest}}" wx:key="key">
+      <view class="ahlist_li{{item.check == 1?' active':''}}"  data-index="{{index}}" bindtap="interest">{{item.title}}</view></block>
+    </view>
+  </view>
+  <view class="formbottom" bindtap="save"><button class="formbtn">保存</button></view>
+</view>

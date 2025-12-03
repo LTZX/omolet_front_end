@@ -1,0 +1,44 @@
+page{padding-bottom: 100rpx;}
+.banner{margin:6rpx 28rpx; border-radius: 20rpx; overflow: hidden;}
+.swiper{ height:360rpx; overflow: hidden; background: #fff;}
+.swiper image{width: 100%; height: 100%; border-radius: 20rpx;}
+.ilink{padding-left: 10px; padding-right: 10px; overflow: hidden;}
+.ilink_li{
+  width:33.3%; 
+  margin-bottom: 10px;
+}
+.ilink_li navigator{
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  width:50%;
+}
+.itext{
+  display: block;
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+  width:100%;
+  font-size: 11px;
+}
+.gongg{background: #fff; overflow: hidden; font-size: 28rpx; margin: 8rpx 36rpx 0rpx 36rpx;}
+.gongg_box{ line-height: 80rpx;}
+.gongg_tit{color: #8bc0db; font-weight: bold; float: left;}
+.gongg_tit image{width: 40rpx; height: 40rpx; float: left; margin: 20rpx 10rpx 0 0;}
+.gonggui{ padding-left: 140rpx; display: block;}
+.gonggui_li{width: 100%; height: 80rpx; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;}
+.ggswiper{ height:80rpx; overflow: hidden;}
+.ictitle{font-size: 32rpx; font-weight: bold; padding: 15rpx 0;}
+.lxslist{text-shadow: 1px 1px gray;}
+.lxslist_li{width: 100%; overflow: hidden; margin-bottom: 24rpx; position: relative; color: #fff;}
+.lxslist_liimg{width: 100%; height: 320rpx; overflow: hidden; border-radius: 20rpx;}
+.lxslist_liimg image{width: 100%; height: 100%;}
+.lxslist_libox{position: absolute; left: 20rpx; right: 20rpx; bottom: 20rpx; line-height: 50rpx;}
+.lxslist_litit{
+  font-size: 35rpx;  
+  font-weight: bold;}
+.lxslist_libtn{position: absolute; right: 20rpx; bottom: 70rpx; border-radius: 40rpx; height: 40rpx; line-height: 40rpx; padding: 0 20rpx; border: 2rpx #fff solid;}
+
+
+
+

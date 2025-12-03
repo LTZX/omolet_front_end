@@ -1,0 +1,21 @@
+.login_ct{margin-top: 200rpx; text-align: center; }
+.login_img{width:32%; margin: 0 auto;}
+.login_img image{width: 100%;}
+.login_btn{width: 58%; margin:100rpx auto 0; position: relative; height: 108rpx; line-height: 108rpx; border-radius: 108rpx;  background: linear-gradient(to bottom, #accedf, #92c5df); text-align: center; font-size: 32rpx; color: #fff;}
+.login_btn view{display: inline-block; margin: 0 auto;}
+.login_btn button{position: absolute; top: 0; left: 0; right: 0; bottom: 0; width: 100% !important; height: 100%; opacity: 0;}
+.login_title{font-size: 32rpx; margin-top: 60rpx;}
+.login_txt{margin-top: 30rpx;}
+.avatar-wrapper {
+    padding: 0;
+    width: 68px !important;
+    border-radius: 8px;
+    margin-top: 40px;
+    margin-bottom: 40px;
+}
+.avatar {
+    display: block;
+    width: 68px;
+    height: 68px;
+}
+  

@@ -1,0 +1,18 @@
+<view class="container">
+  <loading hidden="{{hideLoading}}">加载中...</loading>
+  <view class="content pad28">
+    <view class="lxslist">
+      <block wx:for="{{list}}" wx:key="key">
+        <navigator hover-class="none" url="/pages/jsdetail/jsdetail?store_id={{store_id}}&room_id={{item.id}}">
+        <view class="lxslist_li">
+          <view class="lxslist_liimg"><image src='{{item.image}}' mode="aspectFill"></image></view>
+          <view class="lxslist_libox">
+            <view class="lxslist_litit">{{item.roomname}} ({{item.typename}})</view>
+            <view class="lxslist_litxt">{{item.address}}</view>
+          </view>
+        </view>
+        </navigator>
+      </block>
+    </view>
+  </view>
+</view>

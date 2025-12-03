@@ -1,0 +1,33 @@
+<view class="container">
+  <loading hidden="{{hideLoading}}">加载中...</loading>
+  <view class="cardlist">
+      <view class="card_li">
+        <image src="{{list.css}}" mode="aspectFill"></image>
+        <view class="card_title">{{list.alias}}</view>
+        <view class="card_xinhao" wx:if="{{list.type=='jiaoshi'}}">适合教室：{{list.sizelabel}}</view>
+        <view class="card_price">￥{{list.price}}</view>
+        <view class="card_keyong">
+          <view>可用次数</view>
+          <view class="card_kynum">{{list.num}}</view>
+        </view>
+        <view class="card_youxiaoqi">
+          <view>有效期至</view>
+          <view>{{list.time}}</view>
+        </view>
+        <view class="card_bot">可使用{{list.num}}次，单次{{list.meici}}元/次</view>
+      </view>
+  </view>
+  <view class="guizetitle"><text>会员卡规则</text></view>
+  <view class="guizecont"><rich-text nodes="{{list.content}}"></rich-text></view>
+  <view class="kajiabot">
+    <view class="kajiabot_dl">
+      <view class="kajiabot_dt">金额：</view>
+      <view class="kajiabot_dd">￥{{list.price}}</view>
+    </view>
+    <view class="kajiabot_dl">
+      <view class="kajiabot_dt">优惠码：</view>
+      <view class="kajiabot_dd"><input class="kayhminp" type="text" placeholder="请输入优惠码" bindinput="coupon" bindblur="CheckYouhuima" value="{{youhuima}}" /></view>
+    </view>
+  </view>
+  <view class="ydpaybottom"><view class="payprice">合计：<text>￥{{total}}</text></view><view class="ydpaybtn" bindtap="topay">立即支付</view></view>
+</view>

@@ -1,0 +1,56 @@
+<view class="container" style="padding-bottom: {{tabBar.bottom}}px;">
+  <view class="kdtop">
+    <view class="szbtn" bindtap="iinfo"><image src="/images/szico.png"></image></view>
+    <view class="user_info">
+      <view class="user_img"><image src="{{avatar}}"></image></view>
+      <view class="user_txt">
+        <view class="user_name">{{nickname}}<text>{{vipname}}</text></view>
+        <view class="user_id">用户ID：{{id}}</view>
+        <view class="user_p">{{sign}}</view>
+      </view>
+    </view>
+  </view>
+  <view class="uservip">
+    <image src="/images/vipbg.png" mode="widthFix"></image>
+    <!-- <view class="uservip_my" bindtap="mycard">我的会员卡 ></view> -->
+    <view class="uservip_my">成为会员！立刻享受优惠！</view>
+    <navigator hover-class="none" url="/pages/card/card"><view class="uservip_banka">立即办卡</view></navigator>
+  </view>
+  <view class="mymenu">
+    <view class="mymenu_dl" bindtap="mycard">
+      <view class="mymenu_dt"><image src="/images/mymenu5.png"></image></view>
+      <view class="mymenu_dd">我的会员卡<text></text></view>
+    </view>
+    <navigator hover-class="none" bindtap="myorder">
+    <view class="mymenu_dl">
+      <view class="mymenu_dt"><image src="/images/mymenu1.png"></image></view>
+      <view class="mymenu_dd">我的订单<text></text></view>
+    </view>
+    </navigator>
+    <navigator hover-class="none" url="/pages/ranking/ranking">
+    <view class="mymenu_dl">
+      <view class="mymenu_dt"><image src="/images/mymenu3.png"></image></view>
+      <view class="mymenu_dd">omo舞蹈社区<text></text></view>
+    </view>
+    </navigator>
+    <navigator hover-class="none" bindtap="myadvice">
+    <view class="mymenu_dl">
+      <view class="mymenu_dt"><image src="/images/mymenu2.png"></image></view>
+      <view class="mymenu_dd">留言板<text></text></view>
+    </view>
+    </navigator>
+    <!-- <navigator hover-class="none" url="/pages/user/cancelled/cancelled"> -->
+    <!-- <view class="mymenu_dl">
+      <view class="mymenu_dt"><image src="/images/mymenu4.png"></image></view>
+      <view class="mymenu_dd">取消管理<text></text></view>
+    </view> -->
+    <!-- </navigator> -->
+  </view>
+  <view class="userbottom" style="padding-bottom: {{tabBar.bottom}}px;">
+    <text>客服微信: omoletdance</text>
+    <view class="fuzibtn" bindtap="copy" data-kefu="omoletdance">复制</view>
+  </view>
+</view>
+<!--这里是底部菜单  -->
+<import src="../template/tabBar.wxml" />
+<template is="tabBar" data="{{tabBar:tabBar}}" /> 

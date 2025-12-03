@@ -1,0 +1,55 @@
+.send {
+  height: 100rpx; 
+  line-height: 75rpx; 
+  border-radius: 100rpx; 
+  color: #fff; 
+  font-size: 36rpx; 
+  font-weight: bold; 
+  text-align: center;
+  background: linear-gradient(to right, #accedf, #92c5df);
+}
+text{
+  font-size: medium;
+  margin-top: 30px;
+}
+.rating{
+  padding: 30px 30px 0 30px;
+}
+radio-group{
+  display: flex;
+  align-items: center;
+  margin: 15px 0 25px 0;
+}
+radio-group .radio{
+ margin-left: 12px;
+}
+radio-group radio{ 
+  margin-left: 5px;
+}
+.liuyan { 
+  padding: 15px 30px 30px 30px;
+  height: 200px;
+  margin-bottom: 30px;
+}
+.view-liuyan {
+  border-style: solid;
+  border-width: 2rpx;
+  border-color: #ccc;
+}
+textarea {
+  cursor: auto;
+  /* 主要就是重写它 */
+  width: 94%;  
+  height: 100%;
+  display: block;
+  position: relative;
+  font-size: medium;
+  padding: 20rpx;
+}
+/* 显示输入字符 */
+.currentWordNumber {
+  position: absolute;
+  bottom: 30rpx;
+  right: 26rpx;
+  color: #888;
+}

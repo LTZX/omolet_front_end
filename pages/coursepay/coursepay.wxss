@@ -1,0 +1,9 @@
+@import "../jspay/jspay.wxss";
+.kclist_dl{width: 100%; overflow: hidden; border-radius: 20rpx; background: #fff; padding: 28rpx 28rpx 0; box-sizing: border-box; display: flex;}
+.kclist_dt{width: 200rpx; height: 200rpx; overflow: hidden; border-radius: 10rpx; margin-right: 34rpx;}
+.kclist_dt image{width: 100%; height: 100%;}
+.kclist_dd{flex: 1; line-height: 46rpx;}
+.kclist_tit{font-size: 32rpx;}
+.kclist_price{font-size: 30rpx; color: #e74c3c; margin-top: 20rpx;}
+.kclist_bot{line-height: 60rpx; margin-top: 30rpx; width: 100%; overflow: hidden;}
+.kclist_num{color: #888; float: left;}

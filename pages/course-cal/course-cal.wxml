@@ -1,0 +1,48 @@
+<view class="container" style="padding-bottom: {{tabBar.bottom}}px;">
+  <loading hidden="{{hideLoading}}">加载中...</loading>
+    <view class="yday">
+      <scroll-view class="ydaybox" scroll-x style='width: 100%'>
+        <block wx:for="{{dates}}" wx:key="k">
+          <view class='yday_li {{item.active}}' bindtap="days" data-day="{{item.key}}" data-k="{{index}}">
+            <view class='yday_liweek'>{{item.week}}</view>
+            <view class='yday_liday'>{{item.date}}</view>
+          </view>
+        </block>
+      </scroll-view>
+    </view>
+  <view class='kclist_toggle'>
+    <view class='kclist_toggle_ele {{viewType=="0"?" active":""}}' data-viewType="0" bindtap="viewType">类型</view>
+    <view class='kclist_toggle_ele {{viewType=="1"?" active":""}}' data-viewType="1" bindtap="viewType">日历</view>
+  </view>
+
+  <view class="kclist">
+    <view class='kclist_no' wx:if="{{list.length==0}}">暂无课程</view>
+    <block wx:for="{{curList}}" wx:key="key">
+      <navigator hover-class="none" url="/pages/coursedetail/coursedetail?id={{item.id}}">
+      <view class="kclist_dl">
+        <view class="kclist_dt">
+          <image src='{{item.image}}' mode="aspectFill"></image>
+        </view>
+        <view class="kclist_dd">
+          <view class="kclist_tit">
+            <!-- <image wx:if="{{item.orderby==1}}" src="/images/recommend.png"></image> -->
+            <text wx:if="{{item.orderby==1}}">omo推荐</text>
+          {{item.name}}</view>
+          <view class='kclist_num'>日期：{{item.riqi}}</view>
+          <view class='kclist_num'>时间：{{item.shijian}}</view>
+          <!-- <view class="kclist_price">￥{{item.price}}</view> -->
+          <view class="kclist_bot">
+            <!-- <view class="kclist_num">已定人数：{{item.yiding}}/{{item.total}}</view> -->
+            <view class='kclist_num' wx:if="{{item.laoshi}}">老师：{{item.laoshi}}</view>
+            <view class="kclist_btn">预订</view>
+            <!-- <view class="kclist_btn" wx:if="{{status==0}}">预订</view> -->
+          </view>
+        </view>
+      </view>
+      </navigator>
+    </block>
+  </view>
+</view>
+<!--这里是底部菜单  -->
+<import src="../template/tabBar.wxml" />
+<template is="tabBar" data="{{tabBar:tabBar}}" /> 

@@ -1,0 +1,56 @@
+<view class="container">
+  <loading hidden="{{hideLoading}}">加载中...</loading>
+  <!-- <view class="content kbanner"> -->
+    <!-- <swiper class="swiper" indicator-dots="true" autoplay="true" interval="5000" duration="1000" indicator-color="rgba(255,255,255,.4)" indicator-active-color="#ffffff"> 
+      <block wx:for="{{list.thumb}}" wx:key="key">
+        <swiper-item>
+          <image src="{{item}}" data-src="{{item}}" bindtap="previewImage" mode="aspectFill"></image>
+        </swiper-item>
+      </block>
+    </swiper> -->
+    <image class="content kbanner" src="{{list.image}}" data-src="{{list.image}}" mode="aspectFill"></image>
+  <!-- </view> -->
+  <view class="xtitle">{{list.name}}</view>
+  <view class="xinfo_dl">{{list.shijian}}</view>
+  <view class="xtbot">
+    <view class="xprice">￥{{list.price}}</view>
+    <view class="xnum">已定人数：{{list.yiding}}/{{list.total}}</view>
+  </view>
+  <view class="xinfo bortop20">
+    <view class="xinfo_dl">
+      <button></button>
+      <view class="xinfo_dt">地址</view>
+      <view class="xinfo_dd">{{list.address}}</view>
+      <view class="xinfo_ico" bindtap="gomap"><image src="/images/icomap.png"></image></view>
+    </view>
+    <view class="xinfo_dl">
+      <button></button>
+      <view class="xinfo_dt">微信客服</view>
+        <view class="xinfo_dd">omoletdance</view>
+        <view class="fuzibtn" bindtap="copy" data-kefu="omoletdance">复制</view>
+      <!-- <view class="xinfo_dd">{{list.mobile}}</view> -->
+      <!-- <view class="xinfo_ico" bindtap="callme"><image src="/images/icotel.png"></image></view> -->
+    </view>
+  </view>
+  <view class="content bortop20">
+    <view class="ctitle"><text></text>课程介绍</view>
+    <view class="ctdetail"><rich-text nodes="{{list.content}}"></rich-text></view>
+  </view>
+  <view class="xbottom" bindtap="to"><view class="yudnbtn">我要约课</view></view>
+</view>
+<!--选择配件弹窗-->
+<view class="modal-mask" bindtap="hideModal" catchtouchmove="preventTouchMove" wx:if="{{showModal}}"></view>
+<view class="modal-dialog" wx:if="{{showModal}}">
+  <view class="modal-content">
+    <view class="modal-close" bindtap="onCancel"></view>
+    <view class="kmpop_info">
+      <view class="kmpop_infotit">请输入手机号</view>
+      <view class="kmpop_infotxt">以方便课程取消或改期时，客服进行通知</view>
+    </view>
+    <view class="kmpop_form">
+      <!-- placeholder="请输入有效手机号" -->
+      <input class="kmpop_forminp" type="text"  bindinput="phonenumber" />
+      <view class="kmpop_formbtn" bindtap="save">确定</view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,33 @@
+.container{ width: 100%; overflow: hidden; font-size: 24rpx; color: #444; line-height: 40rpx;}
+image{max-width: 100%; vertical-align: top;}
+.img{width: 100%;}
+button::after {border: none;}
+.pad28{padding: 0 28rpx;}
+.mgt20{margin-top: 20rpx;}
+.content{width: 100%; overflow: hidden; box-sizing: border-box;}
+.bgf{background: #fff;}
+.fl{float: left;}
+.fr{float: right;}
+.tac{text-align: center;}
+
+.tab-bar{position: fixed; width: 100%; z-index: 99; height: 98rpx; box-shadow: 0px -10rpx 20rpx 0px rgba(0, 0, 0, 0.06);}
+.menu-item{ font-size: 24rpx; width:25%; float: left; text-align: center; padding: 6rpx 0 0;}
+.imgico{width: 56rpx; height: 56rpx; display: block; margin:auto;}
+.clear{clear: both;}
+
+.xbottom, .ydpaybottom{background: #fff; box-shadow: 0px -10rpx 20rpx 0px rgba(0, 0, 0, 0.06); position: fixed; left: 0; right: 0; bottom: 0; line-height: 100rpx;}
+.xbottom{padding: 20rpx 60rpx;}
+.ydpaybottom{padding: 20rpx 28rpx;}
+.yudnbtn, .ydpaybtn{height: 100rpx; line-height: 100rpx; border-radius: 100rpx; color: #fff; font-size: 36rpx; font-weight: bold; text-align: center; background: linear-gradient(to right, #accedf, #92c5df);}
+.yudnbtn{width: 100%;}
+.ydpaybtn{width: 40%; float: right;}
+.bortop20{border-top: 20rpx #f3f7f8 solid;}
+
+/**弹窗**/
+.modal-mask {width: 100%; height: 100%; position: fixed; top: 0; left: 0; background: #000; opacity: 0.5; overflow: hidden; z-index: 9000; color: #fff;}
+.modal-dialog {width: 75%; position: fixed; top: 50%; left: 50%; transform: translate(-50%,-50%); z-index: 9999; background: #fff; border-radius: 10rpx; font-size: 24rpx; color: #333;}
+.modal-close{position: absolute; top: -24rpx; right: -24rpx; width: 70rpx; height: 70rpx; border-radius: 50%; background: #fff; transform: rotate(45deg);}
+.modal-close::after, .modal-close::before{content: ''; border-radius: 4rpx; background: #c7c7c7; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);}
+.modal-close::after{width: 40rpx; height: 4rpx;}
+.modal-close::before{width: 4rpx; height: 40rpx;}
+.modal-content{width: 100%; position: relative;}

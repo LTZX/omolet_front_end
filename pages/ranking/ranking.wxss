@@ -1,0 +1,56 @@
+page{background: #f3f7f8; padding-bottom: 100rpx;}
+.kdtop{width: 100%; overflow: hidden; padding: 50rpx 36rpx 90rpx; box-sizing: border-box; background: linear-gradient(to right, #accedf, #92c5df); position: relative; border-radius: 0 0 80rpx;}
+.user_info{overflow: hidden; display: flex; position: relative; z-index: 1;}
+.user_img{float: left; background: rgba(255, 255, 255, 0.2); padding: 6rpx;width: 168rpx; height: 168rpx; border-radius: 50%; margin-right: 40rpx;}
+.user_img image{width: 168rpx; height: 168rpx; border-radius: 50%;}
+.user_txt{color: #fff; flex: 1; padding-top: 16rpx;}
+.user_name{font-size: 36rpx; font-weight: bold;}
+.user_p{margin-top:24rpx; font-size: 28rpx;}
+.user_dengji{display: inline-block; height: 40rpx; line-height: 40rpx; border-radius: 40rpx; background: #fff; padding: 0 16rpx; color: #8bc0db; margin-top: 20rpx;}
+.user_dengji image{width: 30rpx; height: 30rpx; float: left; margin:6rpx 0 0 0;}
+.leiji{margin: -60rpx 28rpx 0; background: #fff; position: relative; z-index: 2; padding: 26rpx 0; display: flex; box-shadow: 0px 5rpx 25rpx 0px rgba(0, 0, 0, 0.04); border-radius: 120rpx 120rpx 120rpx 0;}
+.leiji_li{flex: 1; text-align: center; line-height: 70rpx; position: relative; font-size: 28rpx;}
+.leiji_li::after{content: ''; position: absolute; top: 0; right: 0; width: 2rpx; height: 100%; background: #eee;}
+.leiji_li:last-child::after{width: 0;}
+.leiji_li .red{color: #e64d3d;}
+.leiji_li .green{color: #2ecc71;}
+.phbtitle{padding:30rpx 28rpx; width: 100%; overflow: hidden; box-sizing: border-box;}
+.phbtitle .fl{font-size: 32rpx; font-weight: bold;}
+.phbtitle .fl text{ width: 22rpx; height: 22rpx; border-radius: 50%; background: #accedf; position: relative; display: inline-block; margin-right: 30rpx;}
+.phbtitle .fl text::after{content: ''; width: 22rpx; height: 22rpx; border-radius: 50%; background: #accedf; opacity: 0.5; position: absolute; top: 0; left: 14rpx;}
+.phbtitle .fr{color: #999;}
+.phb_hd{padding: 0 28rpx; width: 100%; overflow: hidden; box-sizing: border-box;}
+.phb_hdli{height: 60rpx; position: relative; padding: 0 24rpx; color: #888; font-size: 28rpx; float: left;}
+.phb_hdli.active{color: #444;}
+.phb_hdli.active::after{content: ''; width: 70rpx; height: 4rpx; border-radius: 4rpx; background: #accedf; position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);}
+.phb_tis{padding: 16rpx 26rpx; background: #fbf8ec; border-radius: 10rpx; color: #666; margin: 0rpx 28rpx 0;}
+/* .phb_tis.word{color: #8bc0db;} */
+.percentage{color: #8bc0db;}
+.phb_list{padding: 20rpx 28rpx;}
+.phb_dl{width: 100%; overflow: hidden; background: #fff; border-radius: 10rpx; padding: 26rpx 0; display: flex; margin-bottom: 20rpx;}
+.phb_dt{text-align: center; color: #a8b5c5; font-weight: bold; text-align: center; width: 108rpx; line-height: 88rpx;}
+.phb_dt image{width: 50rpx; height: 50rpx; vertical-align: middle;}
+.phb_user{padding-right: 26rpx;}
+.phb_user image{width: 88rpx; height: 88rpx; border-radius: 50%;}
+.phb_dd{padding:0 20rpx 0 0;}
+.phb_ddtit{display: inline-block; margin-right: 20rpx; font-size: 28rpx;}
+.phb_ddtxt{color: #888; margin-top: 6rpx;}
+/* .phb_header{display: inline;} */
+.phb_dddnji{display: inline-block; height: 40rpx; line-height: 40rpx; border-radius: 40rpx; background: #accedf; padding: 0 12rpx; color: #fff; margin-top: 8rpx;}
+.phb_dddnji image{width: 30rpx; height: 30rpx; float: left; margin:6rpx 0 0 0;}
+.popinfo_dl{padding: 40rpx 60rpx; display: flex;}
+.popinfo_dt image{width: 100rpx; height: 100rpx; border-radius: 50%;}
+.popinfo_dd{flex:1; padding:0 0 0 30rpx;}
+.popinfo_ddname{font-size: 28rpx;}
+.popinfo_ddtel{color: #888; margin-top: 10rpx;}
+.popinfo_dddnji{display: inline-block; height: 40rpx; line-height: 40rpx; border-radius: 40rpx; background: #accedf; padding: 0 16rpx; color: #fff; margin-top: 10rpx;}
+.popinfo_dddnji image{width: 30rpx; height: 30rpx; float: left; margin:6rpx 0 0 0;}
+.popinfo_qianmin{padding: 0 60rpx 40rpx; color: #888;}
+.popinfo_shuju{background: #f3f7f8; padding: 30rpx;}
+.popinfo_shujutitle{padding: 0 30rpx;}
+.popinfo_shujuct{display: flex; padding: 30rpx 0;}
+.popinfo_shujuli{flex: 1; text-align: center; position: relative;}
+.popinfo_shujuli:first-child::after{content: ''; position: absolute; top: 0; right: 0; height: 100%; width: 2rpx; background: #eee;}
+.popinfo_shujuli_tit{color: #888;}
+.popinfo_shujuli_txt{font-size: 30rpx; font-weight: bold; margin-top: 10rpx;}
+.huaico{width: 32rpx; height: 32rpx; float: left; margin: 4rpx 8rpx 0;}

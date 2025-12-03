@@ -1,0 +1,71 @@
+.container{padding-bottom: 140rpx;}
+.kbanner{ position: relative; height: 150px;}
+.ywlabel { 
+  white-space: nowrap;
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  float:left;  
+}
+.ywinput{
+  margin-left: 10px;
+  display: inline-block;
+}
+.input-group{
+  margin: 10px 0 10px 15px;   
+}
+radio-group{
+  display: flex;
+  align-items: center;
+}
+radio-group .radio{
+  margin-left: 10px;
+ }
+ radio-group radio{ 
+   margin-left: 5px;
+ }
+ .member{
+  height: 80px;
+ }
+ .des{
+  margin-bottom: 20px;
+  height: 100px;
+ }
+textarea {
+  height: 200px;
+  cursor: auto;
+  /* 主要就是重写它 */
+  width: 94%;  
+  height: 100%;
+  display: block;
+  position: relative;
+  font-size: medium;
+  padding: 20rpx;
+}
+/* 显示输入字符 */
+.currentWordNumber {
+  position: absolute;
+  top: 20rpx;
+  right: 26rpx;
+  color: #888;
+}
+.ctitle{padding: 0 28rpx; border-bottom: 2rpx #eee solid; height: 92rpx; line-height: 92rpx; font-size: 32rpx;}
+.ctitle text{ width: 6rpx; height: 28rpx; border-radius: 6rpx; background: #accedf; display: inline-block; margin-right: 20rpx;}
+.buttons{
+  position:absolute;
+  bottom: 20px;
+  width: 100%;
+}
+.send {
+  display: inline-block;
+  width: 46%!important;
+  margin: 2%!important;
+  height: 80rpx; 
+  line-height: 55rpx; 
+  border-radius: 60rpx; 
+  color: #fff; 
+  font-size: 32rpx; 
+  font-weight: bold; 
+  text-align: center;
+  background: #accedf;
+}

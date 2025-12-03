@@ -1,0 +1,12 @@
+<template name="tabBar">  
+  <view class="tab-bar" style="padding-bottom: {{tabBar.bottom}}px; color: {{tabBar.color}}; background: {{tabBar.backgroundColor}}; {{tabBar.position=='top'? 'top: 0' : 'bottom: 0'}}; {{tabBar.borderStyle? (tabBar.position=='top'? 'border-bottom: solid 1px '+tabBar.borderStyle + ';' : 'border-top: solid 1px '+tabBar.borderStyle + ';') : ''}}">  
+  <block wx:for="{{tabBar.list}}" wx:key="pagePath">
+    <navigator url="{{item.pagePath}}" hover-class="none" open-type="redirect" class="{{item.clas}}" style="{{item.active? 'color: '+(item.selectedColor? item.selectedColor : tabBar.selectedColor) : ''}}">  
+      <image src="{{item.selectedIconPath}}" wx:if="{{item.active}}" class="imgico"></image>  
+      <image src="{{item.iconPath}}" wx:if="{{!item.active}}" class="imgico"></image>
+      <text>{{item.text}}</text>  
+    </navigator>  
+    </block>
+    <view class="clear"></view>  
+  </view>  
+</template>

@@ -1,0 +1,8 @@
+<view class="container">
+  <view class="login_ct">
+    <view class="login_img"><image src="/images/logo.png" mode="widthFix"></image></view>
+    <view class="login_title">获取头像、昵称授权</view>
+    <view class="login_txt">设置你的omolet账户信息</view>
+    <view class="login_btn"><button bindtap="getUserProfile"></button><view>授权设置</view></view>
+  </view>
+</view>

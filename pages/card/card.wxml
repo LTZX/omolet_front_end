@@ -1,0 +1,33 @@
+<view class="container">
+  <loading hidden="{{hideLoading}}">加载中...</loading>
+  <view class='card_tit'>
+    <view class='card_tul'>
+        <view class='card_tli {{tab=="jiaoshi"?" active":""}}' data-tab="jiaoshi" bindtap="tab">教室卡</view>
+        <view class='card_tli {{tab=="kecheng"?" active":""}}' data-tab="kecheng" bindtap="tab">课程卡</view>
+    </view>
+  </view>
+  <view class="cardlist_main">
+    <view class='card_no' wx:if="{{list.length==0}}">暂无会员卡</view>
+    <block wx:for="{{list}}" wx:key="key">
+      <navigator hover-class="none" url="/pages/carddetail/carddetail?id={{item.id}}">
+      <view class="card_li">
+        <image src='/images/card{{item.css}}.jpg' mode="aspectFill"></image>
+        <view class="card_title">{{item.alias}}</view>
+        <view class="card_xinhao" wx:if="{{item.type=='jiaoshi'}}">适合教室：{{item.sizelabel}}</view>
+        <view class="card_price">￥{{item.price}}</view>
+        <view class="card_keyong">
+          <view wx:if="{{item.type=='kecheng'}}">可用小时</view>
+          <view wx:if="{{item.type=='jiaoshi'}}">可用次数</view>
+          <view class="card_kynum">{{item.num}}</view>
+        </view>
+        <view class="card_youxiaoqi">
+          <view>有效期至</view>
+          <view>{{item.time}}</view>
+        </view>
+        <view class="card_bot" wx:if="{{item.type=='kecheng'}}">可使用{{item.num}}小时，每小时{{item.meici}}元</view>
+        <view class="card_bot" wx:if="{{item.type=='jiaoshi'}}">可使用{{item.num}}次，每次{{item.meici}}元</view>
+      </view>
+      </navigator>
+    </block>
+  </view>
+</view>

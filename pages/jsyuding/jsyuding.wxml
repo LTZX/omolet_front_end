@@ -1,0 +1,61 @@
+<view class="container">
+  <view class="ydjsinfo" bindtap="fhbtn">
+    <view class="ydjsinfo_dt">{{list.roomname}}（{{list.typename}}）</view>
+    <view class="ydjsinfo_dd">{{list.address}}</view>
+    <view class="ydjsinfo_ico"></view>
+  </view>
+  <view class="ydcontent bortop20">
+    <view class="tac">
+    <view class="yyear">
+      <view class="yyear_l" bindtap="zuo"><text></text></view>
+      <view class="yyear_txt">{{riqi[index].month}}</view>
+      <view class="yyear_r" bindtap="you"><text></text></view>
+    </view>
+    </view>
+    <view class="yday">
+      <scroll-view class="ydaybox" scroll-x style='width: 100%'>
+        <block wx:for="{{riqi[index].days}}" wx:key="k">
+          <!--选中时给当前protit_li这个class加上 active-->
+          <view class='yday_li{{item.active}}' bindtap="days" data-day="{{item.day}}" data-k="{{index}}">
+            <view class='yday_liweek'>{{item.week}}</view>
+            <view class='yday_liday'>{{item.day}}</view>
+          </view>
+        </block>
+      </scroll-view>
+    </view>
+    <view class="ydatetxt">已选日期{{now}}，选择以下时间段可预约</view>
+    <view class="yperiod">
+      <view class="yperiod_li{{tab == 4?' active':''}}" bindtap="label" data-label="4">凌晨</view>
+      <view class="yperiod_li{{tab == 1?' active':''}}" bindtap="label" data-label="1">上午</view>
+      <view class="yperiod_li{{tab == 2?' active':''}}" bindtap="label" data-label="2">下午</view>
+      <view class="yperiod_li{{tab == 3?' active':''}}" bindtap="label" data-label="3">晚上</view>
+    </view>
+    <view class="ytimecont">
+      <!-- <view class='yperiod_no' wx:if="{{times.length==0}}">暂无课程</view> -->
+      <!--选中状态给ytime_dl加上 active，不能选状态给ytime_dl加上 disabled-->
+      <block wx:for="{{times}}" wx:key="k">
+      <view wx:if="{{(weekend==1&&item.zhoumo!=0)||(weekend==0&&item.zhouzhong!=0)}}" class="ytime_dl{{item.on == 'disabled'?' disabled':(item.on=='active'?' active':'')}}" bindtap="select" data-id="{{item.id}}" data-on="{{item.on}}">
+        <view class="ytime_dt">{{item.start}}-{{item.end}}</view>
+        <view class="ytime_dd col8" wx:if="{{weekend==1}}">￥{{item.zhoumo}}</view>
+        <view class="ytime_dd col8" wx:if="{{weekend==0}}">￥{{item.zhouzhong}}</view>
+      </view>
+      </block>
+    </view>
+  </view>
+
+  <view class="ydcontent bortop20">
+    <view class="ydtitle">你已预约</view>    
+    <view class="ytimecont">
+      <block wx:for="{{yuding}}" wx:key="k">
+      <view class="ytime_dl disabled">
+        <view class="ytime_close" bindtap="close" data-id="{{item.id}}"></view>
+        <view class="ytime_date">{{item.date}}</view>
+        <view class="ytime_dt col8">{{item.start}}-{{item.end}}</view>
+        <view class="ytime_dd">￥{{item.price}}</view>
+      </view>
+      </block>
+
+    </view>
+  </view>
+  <view class="xbottom" bindtap="jspay"><view class="yudnbtn">立即预订</view></view>
+</view>

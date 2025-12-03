@@ -1,0 +1,47 @@
+<view class="container">
+  <loading hidden="{{hideLoading}}">加载中...</loading>
+  <image class="content kbanner" src="https://manage.omolet.com/uploads/20230531/e85d3141eb2f767065deea1e2d0654be.jpg" data-src="https://manage.omolet.com/uploads/20230531/e85d3141eb2f767065deea1e2d0654be.jpg" mode="aspectFill"></image>
+  <form bindsubmit="bindFormSubmit">
+    <view class="ctitle"><text></text>基本信息</view>
+    <view class="input-group">
+      <label class="ywlabel" for="title">标题：</label>
+      <input class="ywinput" bindinput="title" placeholder="歌曲名 + 歌手名"/>
+    </view>
+    <view class="input-group">
+      <label class="ywlabel" for="time">时间：</label>
+      <input class="ywinput" bindinput="time" placeholder="可输入大概时间"/>
+    </view>
+    <view class="input-group">
+      <label class="ywlabel" for="time">审核：</label>
+      <radio-group class="radio-group" bindchange="shenhe">
+        <label class="radio" >无需审核<radio value="无需审核" checked="true"/></label>
+        <label class="radio" >微审<radio value="微审" checked=""/></label>
+        <label class="radio" >严审<radio value="严审" checked=""/></label>
+      </radio-group>
+    </view>
+    <view class="input-group">
+      <label class="ywlabel" for="time">类型：</label>
+      <radio-group class="radio-group" bindchange="type">
+        <label class="radio" >路演<radio value="路演" checked="true"/></label>
+        <label class="radio" >拍摄<radio value="拍摄" checked=""/></label>
+        <label class="radio" >随舞<radio value="随舞" checked=""/></label>
+      </radio-group>
+    </view>
+    <view class="input-group">
+      <label class="ywlabel" for="urgent">急车：</label>
+      <checkbox class="ywinput"/>
+    </view>
+    <view class="member bortop20">
+    </view>
+    <view class="des bortop20">
+      <view class="ctitle"><text></text>约舞详情</view>
+      <textarea class="view-liuyan" minlength="4" maxlength="140" name="textarea" placeholder="请输入详细要求" bindinput="bindInputText">
+        <text class="currentWordNumber">{{currentWordNumber|0}}/140</text>
+      </textarea>
+    </view>
+  </form>
+  <view class="buttons tab-bar">
+    <button class="send" form-type="submit" bindtap="submit">添加成员</button>
+    <button class="send" form-type="submit" bindtap="submit">发布约舞</button>
+  </view>
+</view>

@@ -1,0 +1,36 @@
+<view class="container">
+  <loading hidden="{{hideLoading}}">加载中...</loading>
+  <view class="ydcontent">
+    <view class="ydtitle">你已预约</view>    
+    <view class="ytimecont">
+      <block wx:for="{{yuding}}" wx:key="k">
+      <view class="ytime_dl disabled">
+        <view class="ytime_dt">{{item.date}} {{item.week}}</view>
+        <view class="ytime_dd col8" >{{item.start_time_str}} - {{item.end_time_str}}</view>
+      </view>
+      </block>
+
+    </view>
+  </view>
+  <view class="jspay_form bortop20">
+    <!-- view class="jspay_formdl">
+      <view class="jspay_formdt">会员卡抵扣</view>
+      <view class="jspay_formdd" bindtap="vip">{{jibie}}</view>
+      <view class="jspay_formico"></view>
+    </view -->
+    <!-- <view class="jspay_formdl" wx:if="{{orderid=='0'}}"> -->
+    <view class="jspay_formdl">
+      <view class="jspay_formdt">优惠码</view>
+      <view class="jspay_formdd"><input class="jspay_forminp" type="text" placeholder="请输入优惠码" bindinput="youhuima" bindblur="CheckYouhuima" value="{{youhuima}}" /></view>
+    </view>
+    <view class="jspay_formdl" wx:if="{{user==2}}">
+      <view class="jspay_formdt">{{buynickname}}</view>
+      <view class="jspay_formdd"><input class="jspay_forminp" type="text" placeholder="用户ID" bindinput="buyid" bindblur="CheckBuyID" value="{{buyid}}" /></view>
+    </view>
+  </view>  
+  <view class="smcontent">
+    <view class="smtitle"><text></text>退订说明</view>
+    <view class="smdetail"><rich-text nodes="{{tuiding}}"></rich-text></view>
+  </view>
+  <view class="ydpaybottom"><view class="payprice">合计：<text>￥{{total}}</text></view><view class="ydpaybtn" bindtap="topay">立即支付</view></view>
+</view>

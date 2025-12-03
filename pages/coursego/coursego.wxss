@@ -1,0 +1,11 @@
+page{background: #f3f7f8;}
+.gocontent{text-align: center; padding: 100rpx 70rpx 0;}
+.goico image{width: 220rpx; height: 220rpx;}
+.gotxt{color: #65c879; font-size: 36rpx; font-weight: bold; padding: 30rpx 0;}
+.goinfo{width: 100%; overflow: hidden; background: #fff; border-radius: 20rpx; margin-top: 20rpx; padding: 40rpx 0; line-height: 60rpx;}
+.goinfo_tit{font-size: 28rpx;}
+.goinfo_p{color: #999;}
+.gobtn, .sharebtn{width: 60%; height: 90rpx; line-height: 90rpx; border-radius: 90rpx; text-align: center; border: 2rpx #accedf solid; font-size: 32rpx; font-weight: bold;}
+.gobtn{background: #accedf; color: #fff; margin: 60rpx auto 0;}
+.sharebtn{color:#accedf; margin: 30rpx auto 0; position: relative;}
+.sharebtn button{position: absolute; top: 0; left: 0; right: 0; bottom: 0; width: 100% !important; padding: 0; margin: 0; opacity: 0;}

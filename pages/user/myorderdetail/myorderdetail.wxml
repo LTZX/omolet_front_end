@@ -1,0 +1,65 @@
+<view class="container">
+  <loading hidden="{{hideLoading}}">加载中...</loading>
+  <view class="xqcontent">
+    <view class="kclist_dl">
+      <view class="kclist_dt"><image src='{{list.image}}' mode="aspectFill"></image></view>
+      <view class="kclist_dd">
+        <view class="kclist_tit">{{list.name}}</view>
+        <view class="kclist_map">{{list.address}}</view>
+        <view class="kclist_map">日期：{{list.riqi}}</view>
+        <view class="kclist_map">时间：{{list.shijian}}</view> 
+      </view>
+    </view>
+  </view>
+  
+  <view class="jspay_form bortop20">
+    <view class="jspay_formdl">
+      <view class="jspay_formdt">金额：</view>
+      <view class="jspay_formdd">￥{{list.total}}</view>
+    </view>
+    <view class="jspay_formdl">
+      <view class="jspay_formdt">优惠：</view>
+      <view class="jspay_formdd">-￥{{list.dikou}}</view>
+    </view>
+  </view>
+  <view class="sfkprice">实付款：<text>￥{{list.money}}</text></view>
+  <view class="smcontent bortop20">
+    <view class="smtitle"><text></text>订单信息</view>
+    <view class="smdetail">
+      <view>订单编号：{{list.orderid}}</view>
+      <!-- <view>订单状态：{{list.statusStr}}</view> -->
+      <view>下单时间：{{list.paytime}}</view>
+      <view>支付方式：{{list.payment_type}}</view>
+      <view>取消时限：{{list.cancel_msg}}</view>
+
+      <view class="smtitle"><text></text>其他信息</view>
+      <view wx:if="{{list.store_name}}">店铺名称：{{list.store_name}}</view>
+      <view wx:if="{{list.door_pwd}}">大门密码：{{list.door_pwd}}</view>
+      <view wx:if="{{list.roomname}}">教室名称：{{list.roomname}}</view>
+      <view>客服微信：omoletdance
+        <view class="fuzibtn" bindtap="copy" data-kefu="omoletdance">复制</view>
+      </view>
+    </view>
+  </view>
+  <view class="ydpaybottom" wx:if="{{list.type=='jiaoshi' && status == 2}}">
+    <view class="ydpaybtn" bindtap='suommbtn'>开门</view>
+  </view>
+  <view class="ydpaybottom" wx:if="{{ status == 1}}">
+    <view class="ydpaybtn" bindtap='cancelOrder' data-start="{{list.start}}">取消订单</view>
+  </view>
+</view>
+
+<!--选择配件弹窗-->
+<view class="modal-mask" bindtap="hideModal" catchtouchmove="preventTouchMove" wx:if="{{showModal}}"></view>
+<view class="modal-dialog" wx:if="{{showModal}}">
+  <view class="modal-content">
+    <view class="modal-close" bindtap="onCancel"></view>
+    <view class="kmpop_info">
+      <view class="kmpop_infotit">取消订单</view>
+      <view class="kmpop_infotxt">若使用会员卡购买，会自动退回会员卡次数</view>
+    </view>
+    <view class="kmpop_form">
+      <view class="kmpop_formbtn" bindtap="cancel">确定</view>
+    </view>
+  </view>
+</view>

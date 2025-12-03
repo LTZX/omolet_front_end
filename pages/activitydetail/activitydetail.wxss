@@ -1,0 +1,25 @@
+@import "../jsdetail/jsdetail.wxss";
+.kbanner swiper {height: 450rpx;}
+.kbanner swiper-item image {width: 100%;height: 100%;}
+.xtbot{padding: 28rpx; width: 100%; overflow: hidden; box-sizing: border-box; border-bottom: 2rpx #eee solid;}
+.xprice{float: left; font-size: 30rpx; color: #e74c3c;}
+.xnum{color: #888; float: right;}
+.kmpop_info{background: #f3f7f8; text-align: center; padding: 40rpx 20rpx; border-radius: 10rpx 10rpx 0 0;}
+.kmpop_infotit{font-size: 32rpx; line-height: 60rpx;}
+.kmpop_infotxt{color: #999; margin-top: 10rpx;}
+.kmpop_form{padding: 40rpx 40rpx 40rpx;}
+.kmpop_forminp{width: 100%; border: 2rpx #accedf solid; box-sizing: border-box; border-radius: 10rpx; line-height: 90rpx; height: 90rpx; text-align: center; font-size: 32rpx;}
+/* .kmpop_formbtn{width: 70%; line-height: 90rpx; border-radius: 90rpx; background: #accedf; color: #fff; font-size: 36rpx; margin: 20rpx auto 0; text-align:center;} */
+.kmpop_formbtn{width: 70%; line-height: 90rpx; border-radius: 90rpx; background: #accedf; color: #fff; font-size: 36rpx; margin: 20rpx auto 0; text-align:center;}
+
+.yday{
+  /* margin: 20rpx 10rpx 10rpx 10rpx; */
+  padding:20rpx 16rpx; 
+  overflow: hidden; 
+  background: #fff; 
+}
+.ydaybox{width: 100%; white-space: nowrap;}
+.ytime_dl{display: inline-block; width: 29.33%; margin: 20rpx 0 0 3%;  box-sizing: border-box; border: 2rpx #eff3f4 solid; text-align: center; border-radius: 20rpx; padding:20rpx 0; position: relative;}
+.ytime_dl.active{background: #accedf; color: #fff;}
+.ytime_dl.disabled{background: #edf0f1;}
+.ytime_dt{font-size: 28rpx;}

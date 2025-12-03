@@ -1,0 +1,39 @@
+<view class="container">
+  <view class="rating">
+    <text> 教室体验 (环境/设施/流程等) </text>
+    <radio-group class="radio-group" bindchange="radioChange" data-name="rating1">
+        <label class="radio" >未体验<radio value="0" checked=""/></label>
+        <label class="radio" >1<radio value="1" checked=""/></label>
+        <label class="radio" >2<radio value="2" checked=""/></label>
+        <label class="radio" >3<radio value="3" checked=""/></label>
+        <label class="radio" >4<radio value="4" checked=""/></label>
+        <label class="radio" >5<radio value="5" checked=""/></label>
+    </radio-group>
+    <text> 课程体验 (教学/进度/内容等) </text>
+    <radio-group class="radio-group" bindchange="radioChange" data-name="rating2">
+        <label class="radio" >未体验<radio value="0" checked=""/></label>
+        <label class="radio" >1<radio value="1" checked=""/></label>
+        <label class="radio" >2<radio value="2" checked=""/></label>
+        <label class="radio" >3<radio value="3" checked=""/></label>
+        <label class="radio" >4<radio value="4" checked=""/></label>
+        <label class="radio" >5<radio value="5" checked=""/></label>
+    </radio-group>
+    <text> 整体服务 (线上客服/线下服务) </text>
+    <radio-group class="radio-group" bindchange="radioChange" data-name="rating3">
+        <label class="radio" >未体验<radio value="0" checked=""/></label>
+        <label class="radio" >1<radio value="1" checked=""/></label>
+        <label class="radio" >2<radio value="2" checked=""/></label>
+        <label class="radio" >3<radio value="3" checked=""/></label>
+        <label class="radio" >4<radio value="4" checked=""/></label>
+        <label class="radio" >5<radio value="5" checked=""/></label>
+    </radio-group>
+  </view>
+  <view class="liuyan">
+    <form bindsubmit="bindFormSubmit">
+      <textarea class="view-liuyan" minlength="4" maxlength="140" name="textarea" placeholder="请输入留言内容" bindinput="bindInputText">
+        <text class="currentWordNumber">{{currentWordNumber|0}}/140</text>
+      </textarea>
+    </form>
+  </view>
+  <button class="send" form-type="submit" bindtap="submit">提交</button>
+</view>

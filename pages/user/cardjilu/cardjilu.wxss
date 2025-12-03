@@ -1,0 +1,7 @@
+page{background: #f3f7f8;}
+.cardjilu{padding: 28rpx;}
+.cardjilu_dl{width: 100%; overflow: hidden; box-sizing: border-box; border-radius: 20rpx; padding: 26rpx 30rpx; background: #fff; margin-bottom: 28rpx; display: flex;}
+.cardjilu_dt{flex: 1; line-height: 50rpx;}
+.cardjilu_tit{font-size: 30rpx;}
+.cardjilu_time{color: #999;}
+.cardjilu_dd{line-height: 100rpx; color: #8bc0db; font-size: 32rpx; font-weight: bold;}

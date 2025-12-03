@@ -1,0 +1,50 @@
+<view class="container">
+  <loading hidden="{{hideLoading}}">加载中...</loading>
+  <view class="content xbanner">
+    <view class="xbanner_hd" wx:if="{{list.video}}">
+      <view class="xbanner_tab {{currentTab==0?'active':''}}" data-current="0" bindtap="clickTab">视频</view>
+      <view class="xbanner_tab {{currentTab==1?'active':''}}" data-current="1" bindtap="clickTab">图片</view>
+    </view>
+    <view class='xbanner_bd' current="{{currentTab}}" duration="300">
+      <!--视频--> 
+      <view class='xbanner_ct' hidden="{{currentTab != 0}}"><video src="{{list.video}}" ></video></view>
+      <!--图片--> 
+      <view class='xbanner_ct' hidden="{{currentTab != 1}}">
+        <swiper class="swiper" indicator-dots="true" autoplay="true" interval="5000" duration="1000" indicator-color="rgba(255,255,255,.4)" indicator-active-color="#ffffff"> 
+          <block wx:for="{{list.imgs}}" wx:key="key">
+            <swiper-item>
+              <image src="{{item}}" data-src="{{item}}" bindtap="previewImage" mode="aspectFill"></image>
+            </swiper-item>
+          </block>
+        </swiper>
+      </view>
+    </view>
+  </view>
+  <view class="xtitle">{{list.roomname}}（{{list.typename}}）</view>
+  <view class="xinfo">
+    <view class="xinfo_dl">
+      <button></button>
+      <view class="xinfo_dt">地址</view>
+      <view class="xinfo_dd">{{list.address}}</view>
+      <view class="xinfo_ico" bindtap="gomap"><image src="/images/icomap.png"></image></view>
+    </view>
+    <view class="xinfo_dl">
+      <button></button>
+      <view class="xinfo_dt">微信客服</view>
+        <view class="xinfo_dd">omoletdance</view>
+        <view class="fuzibtn" bindtap="copy" data-kefu="omoletdance">复制</view>
+      <!-- <view class="xinfo_dt">电话</view>
+      <view class="xinfo_dd">{{list.mobile}}</view>
+      <view class="xinfo_ico" bindtap="callme"><image src="/images/icotel.png"></image></view> -->
+    </view>    
+  </view>
+  <view class="content bortop20">
+    <view class="ctitle"><text></text>场地介绍</view>
+    <view class="ctdetail"><rich-text nodes="{{store.intro}}"></rich-text></view>
+  </view>
+  <view class="content bortop20">
+    <view class="ctitle"><text></text>注意事项</view>
+    <view class="ctdetail"><rich-text nodes="{{store.attention}}"></rich-text></view>
+  </view>
+  <view class="xbottom" bindtap="yuding"><view class="yudnbtn">去预订</view></view>
+</view>

@@ -1,0 +1,28 @@
+<view class="container">
+  <loading hidden="{{hideLoading}}">加载中...</loading>
+  <view class="mycard_hd">
+    <view class="mycard_tab{{tab == 1?' active':''}}" bindtap="tab" data-tab="1">生效中</view>
+    <view class="mycard_tab{{tab == -1?' active':''}}" bindtap="tab" data-tab="-1">已失效</view>
+  </view>
+  <view class="mycardlist3">
+    <block wx:for="{{list}}" wx:key="key">
+      <view class="card_li">
+        <image src='{{item.css}}' mode="aspectFill"></image>
+        <view class="card_title">{{item.alias}}</view>
+        <view class="card_xinhao" wx:if="{{item.Ctype=='jiaoshi'}}">适合教室：{{item.sizelabel}}</view>
+        <view class="card_price">￥{{item.price}}</view>
+        <view class="card_keyong">
+          <view>剩余{{item.unit}}数</view>
+          <view class="card_kynum">{{item.sheng}}</view>
+        </view>
+        <view class="card_youxiaoqi">
+          <view>有效期至</view>
+          <view>{{item.time}}</view>
+        </view>
+        <view class="card_bot">卡号: {{item.id}} - 可使用{{item.yuan}}{{item.unit}}，每{{item.unit}}{{item.ciprice}}元</view>
+        <view class="card_tingka" wx:if="{{item.isuse==1}}">【停卡中】</view>
+      </view>
+    </block>
+  </view>
+  <!-- <view class="mycard_bottom"><navigator hover-class="none" url="/pages/user/cardjilu/cardjilu">会员卡消费记录</navigator></view> -->
+</view>

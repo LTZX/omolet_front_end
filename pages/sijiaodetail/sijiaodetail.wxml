@@ -1,0 +1,37 @@
+<view class="container">
+  <image class="content kbanner" src="{{laoshi.image}}" data-src="{{laoshi.image}}" mode="aspectFill"></image>
+  <view class="xtitle">{{laoshi.name}}老师</view>
+  <view class="xtbot">
+    <view class="xnum">{{laoshi.tags}}</view>
+    <view class="xprice">￥{{laoshi.price}}</view>
+  </view>
+
+  <view class="yday bortop20">
+      <!-- <view class='yperiod_no' wx:if="{{times.length==0}}">暂无课程</view> -->
+      <!--选中状态给ytime_dl加上 active，不能选状态给ytime_dl加上 disabled-->
+      <scroll-view class="ydaybox" scroll-x style='width: 100%'>
+      <view class='yperiod_no' wx:if="{{times.length==0}}">暂无课程</view>
+      <block wx:for="{{times}}" wx:key="k">
+          <view class="ytime_dl{{item.active == 'disabled'?' disabled':(item.active=='active'?' active':'')}}" bindtap="select" data-id="{{item.id}}" data-on="{{item.active}}">
+            <view class="ytime_dt">{{item.date}} {{item.week}}</view>
+            <view class="ytime_dd col8" >{{item.start_time_str}} - {{item.end_time_str}}</view>
+          </view>
+        </block>
+      </scroll-view>
+  </view>
+
+  <view class="ydcontent bortop20">
+    <view class="ydtitle">你已预约</view>    
+    <view class="ytimecont">
+      <block wx:for="{{yuding}}" wx:key="k">
+      <view class="ytime_dl disabled">
+        <view class="ytime_close" bindtap="close" data-id="{{item.id}}"></view>
+        <view class="ytime_dt">{{item.date}} {{item.week}}</view>
+        <view class="ytime_dd col8" >{{item.start_time_str}} - {{item.end_time_str}}</view>
+      </view>
+      </block>
+
+    </view>
+  </view>
+  <view class="xbottom" bindtap="jspay"><view class="yudnbtn">立即预订</view></view>
+</view>

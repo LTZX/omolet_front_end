@@ -1,0 +1,64 @@
+@import "../jsdetail/jsdetail.wxss";
+.container{padding-bottom: 140rpx;}
+.ydjsinfo{padding: 28rpx; position: relative;}
+.ydjsinfo_dt{font-size: 36rpx; font-weight: bold;}
+.ydjsinfo_dd{color: #666; margin-top: 10rpx;}
+.ydjsinfo_ico{width: 0;height: 0;border: 12rpx solid;border-color: transparent  transparent transparent  #c4c4c4;position: absolute; right: 28rpx; top: 60rpx;}
+.ydjsinfo_ico::after{content: '';position: absolute;top: -12rpx;left: -14rpx;border: 12rpx solid;border-color:  transparent transparent transparent #fff;}
+.ydcontent{width: 100%; overflow: hidden; padding: 30rpx 0;}
+.yyear{line-height: 50rpx; display: inline-block; margin: 0 auto;}
+.yyear_txt{font-size: 32rpx; float: left;}
+.yyear_l, .yyear_r{width:50rpx; height: 50rpx; position: relative; float: left;}
+.yyear_l text, .yyear_r text{width: 0;height: 0;border: 12rpx solid; position: absolute; top: 16rpx;}
+.yyear_l text{border-color:  transparent #666 transparent transparent ; left: 0;}
+.yyear_r text{border-color: transparent  transparent transparent  #666; right: 0;}
+.yday{
+  /* margin: 20rpx 10rpx 10rpx 10rpx; */
+  padding:20rpx 16rpx; 
+  overflow: hidden; 
+  background: #fff; 
+}
+.ydaybox{width: 100%;white-space: nowrap;}
+.yday_li{display: inline-block; margin: 0 6rpx; position: relative; width: 94rpx; height: 120rpx; border-radius: 10rpx; background: #f4f6f7; text-align: center;}
+.yday_liweek{font-size: 24rpx; margin-top: 14rpx;}
+.yday_liday{font-size: 32rpx; font-weight: bold; margin-top: 14rpx;}
+.yday_li.active{color: #fff; background: #accedf;}
+.ydatetxt{padding: 0 28rpx 20rpx; color: #888;}
+.yperiod{border-top: 2rpx #eee solid; border-bottom: 2rpx #eee solid; line-height: 80rpx; font-size: 28rpx; display: flex;}
+.yperiod_li{flex: 1; text-align: center; position: relative;}
+.yperiod_li.active{color: #8bc0db;}
+.yperiod_li.active::after{content: ''; position: absolute; left: 50%; bottom: -2rpx; transform: translateX(-50%); width: 100rpx; height: 4rpx; border-radius: 4rpx; background: #accedf;}
+.yperiod_no{width: 100%; overflow: hidden; margin: 10rpx; text-align: center; color: #999;}
+.ydtitle{font-size: 32rpx; padding: 0 28rpx;}
+.ytimecont{width: 100%; overflow: hidden; padding: 10rpx 0;}
+.ytime_dl{display: inline-block; width: 29.33%; margin: 10rpx 0 0 3%;  box-sizing: border-box; border: 2rpx #eff3f4 solid; text-align: center; border-radius: 20rpx; padding:20rpx 0; position: relative;}
+.ytime_dl.active{background: #accedf; color: #fff;}
+.ytime_dl.disabled{background: #edf0f1;}
+.ytime_dt{font-size: 28rpx;}
+.ytime_dd{font-size: 32rpx; margin-top: 10rpx;}
+.ytime_date, .col8{color: #888;}
+.ytime_dl.active .ytime_dd.col8{color: #fff;}
+.ytime_close{width: 36rpx; height: 36rpx; border-radius: 50%; background: #999; position:absolute; top: -8rpx; right: -8rpx; transform: rotate(45deg);}
+.ytime_close::after, .ytime_close::before{content: ''; border-radius: 2rpx; background: #fff; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);}
+.ytime_close::after{width: 20rpx; height: 2rpx;}
+.ytime_close::before{width: 2rpx; height: 20rpx;}
+.kbanner swiper {height: 450rpx;}
+.kbanner swiper-item image {width: 100%;height: 100%;}
+.xtbot{padding: 28rpx; width: 100%; overflow: hidden; box-sizing: border-box;}
+.xprice{float: right; font-size: 30rpx; color: #e74c3c;}
+.xnum{color: #888; float: left;}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

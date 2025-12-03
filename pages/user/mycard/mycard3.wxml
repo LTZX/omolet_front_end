@@ -1,0 +1,23 @@
+<view class="container">
+  <loading hidden="{{hideLoading}}">加载中...</loading>
+  <view class="cardlist">
+    <block wx:for="{{list}}" wx:key="key">
+      <view class="card_li" bindtap="back" data-orderid="{{item.id}}" data-vipalias="{{item.alias}} 卡号: {{item.id}}" data-sheng="{{item.sheng}}">
+        <image src='{{item.css}}' mode="aspectFill"></image>
+        <view class="card_title">{{item.alias}}</view>
+        <view class="card_xinhao" wx:if="{{item.Ctype=='jiaoshi'}}">适合教室：{{item.sizelabel}}</view>
+        <view class="card_price">￥{{item.price}}</view>
+        <view class="card_keyong">
+          <view>剩余{{item.unit}}数</view>
+          <view class="card_kynum">{{item.sheng}}</view>
+        </view>
+        <view class="card_youxiaoqi">
+          <view>有效期至</view>
+          <view>{{item.time}}</view>
+        </view>
+        <view class="card_bot">卡号: {{item.id}} - 可使用{{item.yuan}}{{item.unit}}，每{{item.unit}}{{item.ciprice}}元</view>
+      </view>
+    </block>
+  </view>
+  <view class="mycard_bottom" bindtap="back" data-orderid="0" data-vipalias="不使用会员卡" data-sheng="0">不使用会员卡</view>
+</view>

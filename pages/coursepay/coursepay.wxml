@@ -1,0 +1,38 @@
+<view class="container">
+  <loading hidden="{{hideLoading}}">加载中...</loading>
+  <view class="ydcontent">
+    <view class="ydtitle">你已预约</view>    
+    <view class="content">
+      <view class="kclist_dl">
+        <view class="kclist_dt"><image src='{{list.image}}' mode="aspectFill"></image></view>
+        <view class="kclist_dd">
+          <view class="kclist_tit">{{list.name}}</view>
+          <view class="kclist_price">￥{{list.price}}</view>
+          <view class="kclist_bot">
+            <view class="kclist_num">已定人数：{{list.yiding}}/{{list.total}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view class="jspay_form bortop20">
+    <view class="jspay_formdl">
+      <view class="jspay_formdt">会员卡抵扣</view>
+      <view class="jspay_formdd" bindtap="vip" data-num="{{list.num}}">{{jibie}}</view>
+      <view class="jspay_formico"></view>
+    </view>
+    <view class="jspay_formdl" wx:if="{{orderid=='0'}}">
+      <view class="jspay_formdt">优惠码</view>
+      <view class="jspay_formdd"><input class="jspay_forminp" type="text" placeholder="请输入优惠码" bindinput="youhuima" bindblur="CheckYouhuima" value="{{youhuima}}"/></view>
+    </view>
+    <view class="jspay_formdl" wx:if="{{user==2}}">
+      <view class="jspay_formdt">{{buynickname}}</view>
+      <view class="jspay_formdd"><input class="jspay_forminp" type="text" placeholder="用户ID" bindinput="buyid" bindblur="CheckBuyID" value="{{buyid}}" /></view>
+    </view>
+  </view>  
+  <view class="smcontent">
+    <view class="smtitle"><text></text>退订说明</view>
+    <view class="smdetail"><rich-text nodes="{{list.tuiding}}"></rich-text></view>
+  </view>
+  <view class="ydpaybottom" bindtap="topay"><view class="payprice">合计：<text>￥{{total}}</text></view><view class="ydpaybtn">立即支付</view></view>
+</view>

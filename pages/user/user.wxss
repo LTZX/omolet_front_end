@@ -1,0 +1,30 @@
+
+.kdtop{width: 100%; position: relative;}
+.user_info{padding: 60rpx; overflow: hidden; display: flex; position: relative; z-index: 1;}
+.user_img{float: left; width: 150rpx; height: 150rpx; border-radius: 50%; margin-right: 30rpx;}
+.user_img image{width: 140rpx; height: 140rpx; border-radius: 50%; float: left;}
+.user_txt{ flex: 1; padding-top: 8rpx;}
+.user_name{font-size: 36rpx; font-weight: bold;}
+.user_name text{display: inline-block; padding: 0 10rpx; border-radius: 10rpx; background: #b3cedd; font-size: 24rpx; font-weight: normal; color: #fff; margin-left: 20rpx;}
+.user_p{margin-top:3rpx; font-size: 28rpx; color: #999999;}
+.user_id{margin-top:6rpx; font-size: 22rpx; color: #999999;}
+.szbtn{position: absolute; top: 34rpx; right: 40rpx; width: 50rpx; z-index: 2;}
+.szbtn image{width: 50rpx; height: 50rpx;}
+.user_name navigator{display: inline-block;}
+.loginbtn{width: 100rpx !important; height: 40rpx !important; line-height: 40rpx !important; padding: 0; background: none; border: 0 none; font-size: 28rpx;}
+.uservip{margin: 0 28rpx; position: relative;}
+.uservip image{width: 100%;}
+.uservip_my{position: absolute; top: 54%; left:7%; font-size: 32rpx; color: #4c6671; font-weight: bold;}
+.uservip_banka{position: absolute; top:50%; right: 7%; transform: translateY(-50%); width: 190rpx; height: 76rpx; line-height: 76rpx; border-radius: 76rpx; text-align: center; background: #f4f8fa; color: #7499aa;font-size: 28rpx;}
+.mymenu{padding:50rpx 28rpx;}
+.mymenu_dl{width: 100%; overflow: hidden; display: flex; position: relative;}
+.mymenu_dl button{width: 100% !important; height: 100%; position: absolute; top: 0; right: 0; bottom: 0; left: 0; padding: 0; opacity: 0;}
+.mymenu_dt{padding:28rpx 20rpx 0 0;}
+.mymenu_dt image{width: 52rpx; height: 52rpx;}
+.mymenu_dd{flex: 1; position: relative; border-bottom: 2rpx #eee solid; line-height: 52rpx; padding: 28rpx 0; font-size: 30rpx; font-weight: bold;}
+.mymenu_dd text{width: 0;height: 0;border: 12rpx solid;border-color:  transparent transparent transparent #888; position: absolute; top: 42rpx; right: 0;}
+.mymenu_dd text::after{content: '';position: absolute;top: -12rpx;left: -14rpx;border: 12rpx solid;border-color:  transparent transparent transparent #fff;}
+.userbottom{position: fixed; left: 0; right: 0; bottom: 140rpx; text-align: center;}
+.userbottom text{color: #888; padding-right: 10rpx;}
+.fuzibtn{display: inline-block; color: #2ecc71; padding-left: 5rpx;}
+/* .mymenu text { margin-left: 10rpx; margin-bottom: 20rpx; } */

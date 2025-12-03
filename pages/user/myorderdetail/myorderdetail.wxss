@@ -1,0 +1,36 @@
+.status{padding: 28rpx; color: #fff; font-size: 36rpx; font-weight: bold;  background: linear-gradient(to right, #accedf, #92c5df);}
+.status text{ width: 22rpx; height: 22rpx; border-radius: 50%; background: #fff; position: relative; display: inline-block; margin-right: 30rpx;}
+.status text::after{content: ''; width: 22rpx; height: 22rpx; border-radius: 50%; background: #fff; opacity: 0.5; position: absolute; top: 0; left: 14rpx;}
+.kclist_dl{width: 100%; overflow: hidden; border-radius: 20rpx; background: #fff; padding: 28rpx 28rpx 0; box-sizing: border-box; display: flex;}
+.kclist_dt{width: 210rpx; height: 210rpx; overflow: hidden; border-radius: 10rpx; margin-right: 34rpx;}
+.kclist_dt image{width: 100%; height: 100%;}
+.kclist_dd{flex: 1; line-height: 46rpx;}
+.kclist_tit{font-size: 32rpx; margin-bottom: 10rpx;}
+.kclist_map{ color: #888; }
+.kclist_bot{line-height: 60rpx; margin-top: 30rpx; width: 100%; overflow: hidden; color: #888;}
+
+.jspay_form{width: 100%; overflow: hidden; padding: 10rpx 28rpx; box-sizing: border-box; background: #fff;}
+.jspay_formdl{width: 100%; overflow: hidden; height: 96rpx; line-height: 96rpx; display: flex; font-size: 28rpx;}
+.jspay_formdd{flex: 1; text-align: right;}
+.jspay_formico{width: 0;height: 0;border: 12rpx solid;border-color: transparent  transparent transparent  #c4c4c4; position: relative; float: right; margin: 34rpx 0 0 20rpx;}
+.jspay_formico::after{content: '';position: absolute;top: -12rpx;left: -14rpx;border: 12rpx solid;border-color:  transparent transparent transparent #fff;}
+.jspay_forminp{width: 100%; height: 96rpx; line-height: 96rpx; border: 0 none; background: none; font-size: 28rpx; color: #444;}
+
+.smcontent{padding:10rpx 28rpx;}
+.smtitle{height: 92rpx; line-height: 92rpx; font-size: 32rpx;}
+.smtitle text{ width: 6rpx; height: 28rpx; border-radius: 6rpx; background: #accedf; display: inline-block; margin-right: 20rpx;}
+.smdetail{padding:0 10rpx; line-height: 48rpx;}
+.xqcontent{width: 100%; padding: 10rpx 0 40rpx;}
+.sfkprice{padding: 28rpx; text-align: right; font-size: 30rpx; border-top: 2rpx #eee solid;}
+.sfkprice text{color: #e74c3c;}
+
+.kmpop_info{background: #f3f7f8; text-align: center; padding: 40rpx 20rpx; border-radius: 10rpx;}
+.kmpop_infotit{font-size: 32rpx; line-height: 60rpx;}
+.kmpop_infotxt{color: #999; margin-top: 10rpx;}
+.kmpop_form{padding: 40rpx 40rpx 40rpx;}
+.kmpop_formbtn{width: 70%; line-height: 90rpx; border-radius: 90rpx; background: #accedf; color: #fff; font-size: 36rpx; margin: 20rpx auto 0; text-align:center;}
+
+.fuzibtn{display: inline-block; color: #2ecc71; padding-left: 5rpx;}
+
+
+

@@ -1,0 +1,31 @@
+<view class="container">
+  <loading hidden="{{hideLoadingKaisuo}}">开锁中 请等待...</loading>
+  <loading hidden="{{hideLoading}}">加载中...</loading>
+  <view class="kmlist">
+    <view class='kmlist_no' wx:if="{{list.length==0}}">暂无开门</view>
+    <block wx:for="{{list}}" wx:key="key">
+      <view class="kmlist_dl">
+        <view class="kmlist_dt">
+          <view class="kmlist_tit">{{item.roomname}}</view>
+          <view class="kmlist_map">{{item.name + " - " + item.address}}</view>
+          <view class="kmlist_btn" bindtap='kaimenbtn' data-start="{{item.date + ' ' + item.start}}" data-lock_pwd="{{item.lock_pwd}}" data-lockid="{{item.lockid}}" data-orderid="{{item.orderid}}" data-store_id="{{item.store_id}}">开门</view>
+        </view>
+        <view class="kmlist_dd">预订时间：{{item.date}} {{item.start}}-{{item.end}}</view>
+      </view>
+    </block>
+  </view>
+</view>
+<!--选择配件弹窗-->
+<view class="modal-mask" bindtap="hideModal" catchtouchmove="preventTouchMove" wx:if="{{showModal}}"></view>
+<view class="modal-dialog" wx:if="{{showModal}}">
+  <view class="modal-content">
+    <view class="modal-close" bindtap="onCancel"></view>
+    <view class="kmpop_info">
+      <view class="kmpop_infotit">请按键开教室门</view>
+      <view class="kmpop_infotxt">一楼大门密码: {{door_pwd}}</view>
+    </view>
+    <view class="kmpop_form">
+      <view class="kmpop_formbtn" bindtap="kaimen">开门</view>
+    </view>
+  </view>
+</view>

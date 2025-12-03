@@ -1,0 +1,53 @@
+page{padding-bottom: 100rpx; background: #f3f7f8;}
+/* .kclist{background: #fff; padding: 28rpx; overflow: auto;} */
+
+.kclist_toggle{
+  position: absolute; top: 50px; right: 20px; height: 40rpx; width: 80px;
+  border-color: #8bc0db; border-width: 1px; 
+  border-style: solid; border-radius: 40rpx;
+  z-index: 3;
+}
+.kclist_toggle_ele{
+  height: 40rpx; width: 40px;
+  display: inline-block;
+  text-align: center;
+  line-height: 40rpx;
+  border-radius: 40rpx;
+}
+.kclist_toggle_ele.active{
+  background-color: #8bc0db;
+}
+
+.kclist{background: #fff; 
+  padding: 70rpx 28rpx 28rpx 28rpx;
+  margin-top: 80rpx; overflow: auto;}
+.kclist_dl{width: 100%; overflow: hidden; border-radius: 20rpx; background: #fff; padding: 26rpx; box-sizing: border-box; display: flex;}
+.kclist_dt{width: 220rpx; height: 220rpx; overflow: hidden; border-radius: 10rpx; margin-right: 34rpx; margin-top: 10rpx;}
+.kclist_dt image{width: 100%; height: 100%;}
+.kclist_dd{flex: 1; line-height: 46rpx;}
+.kclist_tit{font-size: 32rpx; margin-bottom: 10rpx;}
+.kclist_price{font-size: 30rpx; color: #e74c3c; float: left;}
+.kclist_bot{line-height: 60rpx; margin-top: 0rpx; width: 100%; overflow: hidden;}
+.kclist_num{color: #888; float: left;}
+.kclist_btn{float: right; padding: 0 40rpx; height: 60rpx; line-height: 60rpx; border-radius: 60rpx; color: #fff; text-align: center; font-size: 32rpx; background: linear-gradient(to right, #accedf, #92c5df);}
+.kclist_title{width: 100%; overflow: hidden;  height: 80rpx; line-height: 80rpx; font-size:32rpx; background: #fff; position: fixed; top: 0; left: 0; right: 0; font-weight: bold; z-index: 2;} 
+.kclist_tul{width: 100%;display:flex;}
+.kclist_tli{flex: 1; text-align: center; position: relative;}
+.kclist_tli.active{color: #8bc0db;}
+.kclist_tli.active:before{content: "";width: 114rpx; height: 4rpx; background: #accedf; line-height: 0; position: absolute; left:50%; bottom: 0; transform: translateX(-50%);}
+.kclist_no{width: 100%; overflow: hidden; margin-top: 10rpx; text-align: center; color: #999;}
+.kclist_tit image{width: 35rpx; height: 40rpx; vertical-align: middle;}
+.kclist_tit text{
+  height: 40rpx;
+  display: inline-block; 
+  padding: 0 12rpx 6rpx 12rpx; 
+  border-radius: 15rpx; 
+  /* border-style: solid; */
+  /* border-width: 5rpx; */
+  /* border-color: #b3cedd; */
+  background: #b3cedd; 
+  font-size: 24rpx; 
+  font-weight: bold; 
+  /* color: #b3cedd; */
+  color: #fff;
+}
