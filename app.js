@@ -17,7 +17,8 @@ App({
     "4":"星期四",
     "5":"星期五",
     "6":"星期六"};
-    return day[new Date(date.substring(0, 10)).getDay()];
+    // 按本地日期算（"YYYY-MM-DD" 直接 new Date 会按 UTC 解析，西半球会差一天）
+    return day[this.parseTime(date.substring(0, 10)).getDay()];
   },
   // Assuming the input minute %10 == 0
   // start: [Date]
@@ -30,13 +31,6 @@ App({
       start.setMinutes(start.getMinutes() - 10);
     }
     return start
-  },
-  // Get String of Today 
-  // return: [String] in format 2000-01-01
-  getTodayDate() {
-    var nowTime = new Date();
-    return nowTime.getFullYear() + "-" 
-    + (nowTime.getMonth() + 1) + "-" + nowTime.getDate();
   },
   // Take a String and return Date
   // time: [String] 2000-01-01 00:00 or 2000/01/01 00:00
@@ -156,6 +150,66 @@ App({
     var o = { title: title || "omolet", path: path }
     if(imageUrl) o.imageUrl = imageUrl
     return o
+  },
+  // 下单并拉起微信支付，四个支付页和办卡页共用。
+  // o: { api, data, total, successUrl, relaunch, onError }
+  // 后端 errno：0 = 去付款，1 = 免付款已成功，其他 = 失败（只提示，留在本页）。
+  // 请求和支付没结束前再点无效，避免连点生成两单、扣两次卡。
+  payOrder: function (page, o) {
+    var util = this.util
+    if(page._paying) return
+    var go = function () {
+      if(o.relaunch) wx.reLaunch({ url: o.successUrl })
+      else wx.redirectTo({ url: o.successUrl })
+    }
+    wx.showModal({
+      title: '确认支付',
+      content: '确认支付' + o.total + '元？',
+      success: function (r) {
+        if(!r.confirm) return
+        page._paying = true
+        wx.showLoading({ title: '提交中', mask: true })
+        wx.request({
+          url: util.apiurl() + o.api,
+          data: o.data,
+          header: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          method: 'post',
+          success: function (res) {
+            wx.hideLoading()
+            var d = (res && res.data && typeof res.data === 'object') ? res.data : {}
+            if(d.errno == 0 && d.data) {
+              wx.requestPayment({
+                timeStamp: d.data.timeStamp,
+                nonceStr: d.data.nonceStr,
+                package: d.data.package,
+                signType: 'MD5',
+                paySign: d.data.paySign,
+                success: function () {
+                  wx.showToast({ title: '支付成功', duration: 2000, success: go })
+                },
+                fail: function (e) {
+                  var cancelled = e && e.errMsg && e.errMsg.indexOf('cancel') >= 0
+                  util.alert(cancelled ? '支付已取消' : '支付没有完成，请重试')
+                },
+                complete: function () { page._paying = false }
+              })
+            } else if(d.errno == 1) {
+              page._paying = false
+              util.alert(d.message || '预订成功', o.successUrl)
+            } else {
+              page._paying = false
+              if(o.onError) o.onError(d)
+              util.alert(d.message || '下单失败，请稍后重试')
+            }
+          },
+          fail: function () {
+            wx.hideLoading()
+            page._paying = false
+            util.alert('网络不太好，请稍后重试')
+          }
+        })
+      }
+    })
   },
   util:require('yonya/util.js')
 })

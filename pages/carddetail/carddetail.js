@@ -36,67 +36,25 @@ Page({
     }
   },
   topay:function(){
-    var $this =this
+    var $this = this
     var openid = wx.getStorageSync('openid')
     if(!openid){
       app.util.alert("请先登录","/pages/login/login");
-    }else{
-      var price = this.data.total
-      app.util.json("order/boughtvip",{openid:openid,vipid:$this.data.list.id}).then((res) => {
-        if(res.data.errno==0){
-          wx.showModal({
-            title: '确认支付',
-            content: '确认支付' + price + '元？',
-            success: function (res) {
-              if (res.confirm) {
-                wx.request({
-                  url: app.util.apiurl()+"order/buyvip",
-                  data:{
-                    openid:openid,
-                    vipid:$this.data.list.id,
-                    youhuima:$this.data.youhuima
-                  },
-                  header: {
-                    'Content-Type': 'application/x-www-form-urlencoded'
-                  },
-                  method: 'post',
-                  'cachetime': '0',
-                  success(res) {
-                    if (res.data.errno==0) {
-                      wx.requestPayment({
-                        'timeStamp': res.data.data.timeStamp,
-                        'nonceStr': res.data.data.nonceStr,
-                        'package': res.data.data.package,
-                        'signType': 'MD5',
-                        'paySign': res.data.data.paySign,
-                        'success': function (res) {
-                          wx.showToast({
-                            title: '支付成功',
-                            duration: 2000,
-                            success() {
-                              wx.reLaunch({
-                                url: '/pages/user/user',
-                              })
-                            }
-                          })
-                        },
-                        'fail': function (res) {
-                          //js.alert("支付失败");
-                        }
-                      })
-                    }else{
-                      app.util.alert(res.data.message,"/pages/card/card");
-                    }
-                  }
-                })
-              }
-            }
-          })
-        } else {
-          app.util.alert(res.data.message,"/pages/card/card",1);
-        }
-      })
+      return
     }
+    app.util.json("order/boughtvip",{openid:openid,vipid:$this.data.list.id}).then((res) => {
+      if(res.data.errno!=0){
+        app.util.alert(res.data.message,"/pages/card/card",1);
+        return
+      }
+      app.payOrder($this, {
+        api: "order/buyvip",
+        total: $this.data.total,
+        data: { openid: openid, vipid: $this.data.list.id, youhuima: $this.data.youhuima },
+        successUrl: "/pages/user/user",
+        relaunch: true
+      })
+    })
   },
   coupon:function(e){
     this.setData({

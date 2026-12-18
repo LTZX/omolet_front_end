@@ -24,13 +24,18 @@ Page({
       name: 'image',
       header: { "content-type": "multipart/form-data"},
       success: function (res) {
-        var data = JSON.parse(res.data);
-        $this.setData({          
-          avatar: data['data']['path'],
-        })
+        var data = {}
+        try { data = JSON.parse(res.data) } catch (e) {}
+        if(data.errno == 0 && data.data && data.data.path) {
+          $this.setData({
+            avatar: data.data.path,
+          })
+        } else {
+          app.util.alert(data.message || '上传失败');
+        }
       },
       fail: function (e) {
-        this.showToast('上传失败');
+        app.util.alert('上传失败，请重试');
       }
     })
   },
@@ -75,7 +80,6 @@ Page({
     }else{
       this.data.interest[index].check=1
     }
-    console.log(this.data.interest)
     this.setData({
       interest:this.data.interest
     })
@@ -119,13 +123,11 @@ Page({
     });
   },
   bindPickerChange: function (e) {
-    console.log('picker发送选择改变，携带值为', e.detail.value)
     this.setData({
       index: e.detail.value
     })
   },
   bindDateChange: function (e) {
-    console.log('picker发送选择改变，携带值为', e.detail.value)
     this.setData({
       birthday: e.detail.value
     })

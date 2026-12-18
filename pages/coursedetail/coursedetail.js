@@ -79,7 +79,7 @@ Page({
     app.util.json("kecheng/coursedetail",{id:options.id}).then((res) => {
       if(res.data.errno==0){
         var data = res.data.data;
-        data.shijian = data.start + " " + app.getDay(data.start) + " " +
+        data.shijian = data.start + " " + app.getDay(data.start) + " "
         + data.start_hour + ":" + data.start_minute + "-"
         + data.end_hour + ":" + data.end_minute;
         $this.setData({
@@ -105,8 +105,9 @@ Page({
   },
   gomap: function() {
     wx.openLocation({
-      latitude: Number(this.data.list.weidu),
-      longitude: Number(this.data.list.jingdu),
+      // 库里 jingdu 存的是纬度、weidu 存的是经度（字段名反了），和教室详情页保持一致
+      latitude: Number(this.data.list.jingdu),
+      longitude: Number(this.data.list.weidu),
       address: this.data.list.address,
       name: this.data.list.name
     })

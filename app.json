@@ -4,8 +4,6 @@
     "pages/yuewu/create/create",
     "pages/sijiaodetail/sijiaodetail",
     "pages/sijiaopay/sijiaopay",
-    "pages/logs/logs",
-    "pages/template/tabBar",
     "pages/article/article",
     "pages/articleWeb/articleWeb",
     "pages/jslist/jslist",
@@ -31,15 +29,13 @@
     "pages/user/mycard/mycard",
     "pages/user/mycard/mycard2",
     "pages/user/mycard/mycard3",
-    "pages/user/cardjilu/cardjilu",
     "pages/user/myorder/myorder",
-    "pages/user/cancelled/cancelled",
     "pages/user/myorderdetail/myorderdetail"
   ],
   "window": {
     "backgroundTextStyle": "light",
     "navigationBarBackgroundColor": "#fff",
-    "navigationBarTitleText": "Weixin",
+    "navigationBarTitleText": "omolet",
     "navigationBarTextStyle": "black"
   },
   "style": "v2",

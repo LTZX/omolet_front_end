@@ -12,9 +12,6 @@ Page({
     if(openid && profile !== 1) {
       app.util.alert("根据微信小程序头像和昵称规则的更变\n请重新确认omolet用户信息","/pages/user/iinfo/iinfo");
     }
-    // wx.setStorageSync("openid", "oMViH4q9RFun3R8oMKB0snNIrb-s");
-    // wx.setStorageSync("openid", "oMViH4mCh3CBqfSRzNTxBi6vZLjA");
-    // wx.setStorageSync("openid", "oMViH4uuH-7EF9pU5TMpJhnaz8vQ");
     app.editTabBar();
     var $this = this;
     // 读取 广告、公告、店面、教室、TODO: 会员卡
@@ -27,12 +24,6 @@ Page({
           hideLoading:true,
         })
       }
-    })
-  },
-  // 事件处理函数
-  bindViewTap() {
-    wx.navigateTo({
-      url: '../logs/logs'
     })
   },
   // 分享：标题、图取当前内容，路径带参数，对方点开就是这一页

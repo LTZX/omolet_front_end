@@ -41,59 +41,13 @@ Page({
     }
   },
   topay:function(){
-    var $this = this;
-    var openid = wx.getStorageSync('openid')
-   
-    wx.showModal({
-      title: '确认支付',
-      content: '确认支付' + $this.data.total + '元？',
-      success: function (res) {
-        if (res.confirm) {
-          wx.request({
-            url: app.util.apiurl()+"order/buykecheng",
-            data:{
-              openid:openid,
-              id:$this.data.id,
-              youhuima:$this.data.youhuima,
-              orderid:$this.data.orderid,
-              buyid:$this.data.buyid
-            },
-            header: {
-              'Content-Type': 'application/x-www-form-urlencoded'
-            },
-            method: 'post',
-            'cachetime': '0',
-             success(res) {
-               if (res.data.errno==0) {
-                wx.requestPayment({
-                  'timeStamp': res.data.data.timeStamp,
-                  'nonceStr': res.data.data.nonceStr,
-                  'package': res.data.data.package,
-                  'signType': 'MD5',
-                  'paySign': res.data.data.paySign,
-                  'success': function (res) {
-                    wx.showToast({
-                      title: '支付成功',
-                      duration: 2000,
-                      success() {
-                        wx.redirectTo({
-                          url: '/pages/coursego/coursego',
-                        })
-                      }
-                    })
-                  },
-                  'fail': function (res) {
-                    //js.alert("支付失败");
-                  }
-                }) // 要求支付
-               }else{
-                 wx.setStorageSync('orderid', 0)
-                 app.util.alert(res.data.message,"/pages/coursego/coursego");
-               } // 订单失败
-             } // 订单
-          }) // 生成订单
-        }
-      } // 确认支付
+    var d = this.data
+    app.payOrder(this, {
+      api: "order/buykecheng",
+      total: d.total,
+      data: { openid: wx.getStorageSync('openid'), id: d.id, youhuima: d.youhuima, orderid: d.orderid, buyid: d.buyid },
+      successUrl: "/pages/coursego/coursego",
+      onError: function () { wx.setStorageSync('orderid', 0) }
     })
   },
   vip:function(e){

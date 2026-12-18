@@ -51,6 +51,7 @@ Page({
   },
   gomap: function() {
     wx.openLocation({
+      // 库里 jingdu 存的是纬度、weidu 存的是经度（字段名反了）
       latitude: Number(this.data.store.jingdu),
       longitude: Number(this.data.store.weidu),
       address: this.data.list.address,

@@ -9,13 +9,16 @@ Page({
     phonenumber:"",
   },
   initTime:function(start, end) {
-    var startTime = parseInt(start.substring(0, 2));
+    // 按整点切成一小时一段。以前用 while(start !== end)，结束时间不是整点或小时没补零（9:00 vs 09:00）就死循环卡住页面
+    var pad = function (h) { return (h < 10 ? "0" : "") + h + ":00" }
+    var startHour = parseInt(start, 10);
+    var endHour = parseInt(end, 10);
     var localTime = [];
-    while(start !== end) {
-      startTime = startTime + 1;
-      var endTime  = startTime + ":00";
-      localTime.push({"start" : start, "end": endTime, "active":""});
-      start = endTime;
+    for(var h = startHour; h < endHour && h < 24; h++) {
+      localTime.push({"start" : h == startHour ? start : pad(h), "end": pad(h + 1), "active":""});
+    }
+    if(localTime.length == 0) {
+      localTime.push({"start" : start, "end": end, "active":""});
     }
     localTime[0]['active'] = "active";
     this.setData({"time":localTime});
@@ -52,7 +55,8 @@ Page({
         if(res.data.errno==0){
           $this.setData({ hideLoading:true, showModal:false });
           wx.redirectTo({
-            url: '/pages/coursepay/coursepay?id='+this.data.list.id,
+            // 以前这里跳的是课程支付页，新用户填完手机号会落到同 id 的课程上
+            url: '/pages/activitypay/activitypay?id='+this.data.list.id+'&start=' + this.data.start+'&end=' + this.data.end,
           })
         }
       })
