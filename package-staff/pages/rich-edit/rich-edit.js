@@ -9,7 +9,8 @@ Page({
     var ch = this.getOpenerEventChannel && this.getOpenerEventChannel()
     if (ch && ch.on) ch.on('init', function (d) { $this.html = d.html || ''; $this.fill() })
   },
-  onReady: function () {
+  onEditorReady: function () {
+    if (this.ctx) return
     var $this = this
     wx.createSelectorQuery().select('#ed').context(function (r) { $this.ctx = r.context; $this.fill() }).exec()
   },

@@ -6,6 +6,7 @@ Page({
   onShow: function () { if (this.data.cates.length && S.takeDirty()) this.load() },
   load: function () { var $this = this; return S.load('staff.cards/types', { cate: this.data.cate }).then(function (d) { if (d) $this.setData(d) }) },
   go: S.go,
+  goIf: function (e) { if (!this.data.sorting) S.go(e) },
   setCate: function (e) { this.setData({ cate: e.currentTarget.dataset.id }); this.load() },
   toggle: function (e) {
     var i = e.currentTarget.dataset.i, it = this.data.list[i], on = e.detail.value, $this = this

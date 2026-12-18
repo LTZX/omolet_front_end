@@ -6,6 +6,7 @@
     <view class="t3">2. 付款页最下面有「用户ID」一栏（只有员工能看到），填顾客的用户 ID，会显示他的昵称。</view>
     <view class="t3">3. 可以用顾客的会员卡付；订单算在顾客名下。</view>
     <view class="t3">用户 ID 在「用户」里搜他的昵称或手机号就能看到。</view>
+    <view class="t3">活动报名和办会员卡暂时不能代订，要顾客自己在小程序里下单。</view>
   </view>
   <view class="card">
     <view class="li" wx:for="{{links}}" wx:key="url" data-url="{{item.url}}" bindtap="go">
