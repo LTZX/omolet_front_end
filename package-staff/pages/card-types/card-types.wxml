@@ -8,7 +8,7 @@
   </view>
   <view class="card">
     <view class="li" wx:for="{{list}}" wx:key="id">
-      <view class="grow" data-url="/package-staff/pages/card-type-edit/card-type-edit?id={{item.id}}" bindtap="{{sorting?'':'go'}}"><view class="t1">{{item.name}}</view><view class="t2">{{item.sub}}</view></view>
+      <view class="grow" data-url="/package-staff/pages/card-type-edit/card-type-edit?id={{item.id}}" bindtap="goIf"><view class="t1">{{item.name}}</view><view class="t2">{{item.sub}}</view></view>
       <block wx:if="{{sorting}}">
         <view class="mv" data-i="{{index}}" data-d="-1" bindtap="move">↑</view>
         <view class="mv" data-i="{{index}}" data-d="1" bindtap="move">↓</view>

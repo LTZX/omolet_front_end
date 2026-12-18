@@ -6,5 +6,5 @@
   <view class="rt-b" bindtap="image">图片</view>
   <view class="rt-b" bindtap="undo">撤销</view>
 </view>
-<editor id="ed" class="rt-ed" placeholder="在这里写…" show-img-size show-img-resize bindready="onReady"></editor>
+<editor id="ed" class="rt-ed" placeholder="在这里写…" show-img-size show-img-resize bindready="onEditorReady"></editor>
 <view class="foot"><view class="btn ghost" bindtap="back">不保存</view><view class="btn" bindtap="save">完成</view></view>

@@ -20,6 +20,6 @@
   <view class="note">取消会退回会员卡次数、名额放回；微信支付的钱要在商户后台退款。</view>
   <view class="foot">
     <view class="btn ghost" bindtap="copy">复制名单</view>
-    <view class="btn" data-url="{{d.proxy_url}}" bindtap="go">替顾客报名</view>
+    <view class="btn" wx:if="{{d.proxy_url}}" data-url="{{d.proxy_url}}" bindtap="go">替顾客报名</view>
   </view>
 </view>
