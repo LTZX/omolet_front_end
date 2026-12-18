@@ -16,6 +16,8 @@ Page({
     if($this.data.youhuima){
       var openid = wx.getStorageSync('openid')
       app.util.json("order/CheckYouhuima",{openid:openid,youhuima:$this.data.youhuima,type:"sijiao"}).then((res) => {
+        // 网络或服务器出错：不改价格（以前会算出 NaN）
+        if(res.data.errno!=0 || !res.data.data) return
         if(res.data.data.has==0){
           $this.setData({
             youhuima:"",
