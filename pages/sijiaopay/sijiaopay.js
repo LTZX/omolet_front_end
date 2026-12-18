@@ -43,59 +43,13 @@ Page({
     });
   },
   topay:function(){
-    var $this = this;
-    var openid = wx.getStorageSync('openid')
-    wx.showModal({
-      title: '确认支付',
-      content: '确认支付' + $this.data.total + '元？',
-      success: function (res) {
-        if (res.confirm) {
-          wx.request({
-            url: app.util.apiurl()+"order/buysijiao",
-            data:{
-              openid:openid,
-              yuding:JSON.stringify($this.data.yuding),
-              youhuima:$this.data.youhuima,
-              ori_total:$this.data.ori_total,
-              laoshi_id:$this.data.id,
-              buyid:$this.data.buyid
-            },
-            header: {
-              'Content-Type': 'application/x-www-form-urlencoded'
-            },
-            method: 'post',
-            'cachetime': '0',
-             success(res) {
-               if (res.data.errno==0) {
-
-                wx.requestPayment({
-                  'timeStamp': res.data.data.timeStamp,
-                  'nonceStr': res.data.data.nonceStr,
-                  'package': res.data.data.package,
-                  'signType': 'MD5',
-                  'paySign': res.data.data.paySign,
-                  'success': function (res) {
-                    wx.showToast({
-                      title: '支付成功',
-                      duration: 2000,
-                      success() {
-                        wx.redirectTo({
-                          url: '/pages/coursego/coursego',
-                        })
-                      }
-                    })
-                  },
-                  'fail': function (res) {
-                    //js.alert("支付失败");
-                  }
-                })
-               }else{
-                 app.util.alert(res.data.message,"/pages/coursego/coursego");
-               }
-             }
-          })
-        }
-      }
+    var d = this.data
+    // 价格由服务端按老师单价 × 时段数算，不再传 ori_total
+    app.payOrder(this, {
+      api: "order/buysijiao",
+      total: d.total,
+      data: { openid: wx.getStorageSync('openid'), yuding: JSON.stringify(d.yuding), youhuima: d.youhuima, laoshi_id: d.id, buyid: d.buyid },
+      successUrl: "/pages/coursego/coursego"
     })
   },
   /**
@@ -148,9 +102,12 @@ Page({
       ori_total:total
     })
     var $this = this;
-    $this.setData({
-      tuiding:app.globalData.config.tuiding,
-      hideLoading:true
+    // 退订说明在首页数据里；从别处直接进来（没走过首页）时先补拉，不然读 config 会报错卡住
+    app.ensureHome().then(() => {
+      $this.setData({
+        tuiding:(app.globalData.config || {}).tuiding || "",
+        hideLoading:true
+      })
     })
   },
 
