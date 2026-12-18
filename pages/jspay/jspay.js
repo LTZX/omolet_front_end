@@ -93,6 +93,8 @@ Page({
         this.setData({
           user:res.data.data
         })
+      }else{
+        app.util.fail(res);
       }
     })    
     wx.setStorageSync('orderid', 0)
@@ -107,13 +109,16 @@ Page({
       total+=Number(obj[i].price);
     }
     this.setData({
-      total:total,
-      ori_total:total
+      total:total.toFixed(2),
+      ori_total:total.toFixed(2)
     })
     var $this = this;
-    $this.setData({
-      tuiding:app.globalData.config.tuiding,
-      hideLoading:true
+    // 从分享进来时首页数据还没拉（globalData.config 是空的），先拉再读退订须知
+    app.ensureHome().then(function () {
+      $this.setData({
+        tuiding:(app.globalData.config || {}).tuiding || '',
+        hideLoading:true
+      })
     })
   },
 
@@ -135,13 +140,13 @@ Page({
     $this.setData({ orderid:orderid, jibie:vipalias, youhuima:"" })
     // VIP selected
     if(orderid>0){
-      $this.setData({ total:0.00 })
+      $this.setData({ total:"0.00" })
     }else{
       var total=0;
       for(var i=0;i<this.data.yuding.length;i++){
         total+=Number(this.data.yuding[i].price);
       }
-      this.setData({ total:total })
+      this.setData({ total:total.toFixed(2) })
     }
   },
 

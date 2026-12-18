@@ -19,6 +19,8 @@ Page({
         $this.setData({
           list:res.data.data
         })
+      }else{
+        app.util.fail(res);
       }
     });
   },

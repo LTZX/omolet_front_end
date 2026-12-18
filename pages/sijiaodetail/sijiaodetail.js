@@ -17,70 +17,46 @@ Page({
     }
   },
   select:function(e){
-    var on = e.currentTarget.dataset.active;
+    // wxml 上是 data-on（以前读 dataset.active 永远是 undefined，已约的时段也能点）
+    var on = e.currentTarget.dataset.on;
     if(on=='disabled'){
       return;
     }
     var id = e.currentTarget.dataset.id;
-    for(var i=0;i<this.data.times.length;i++){
-      if(id == this.data.times[i].id){
-        if(this.data.times[i].active=="active"){
-          this.data.times[i].active="";
-          for(var i=0;i<this.data.yuding.length;i++){
-            if(id == this.data.yuding[i].id){
-              this.data.yuding.splice(i,1);
-            }
-          }
-          this.setData({
-            yuding:this.data.yuding
-          })
-
-        }else{
-          this.data.times[i].active="active";
-          var t={
-            id:this.data.times[i].id,
-            date:this.data.times[i].date,
-            date_str:this.data.times[i].date_str,
-            start_time_str:this.data.times[i].start_time_str,
-            end_time_str:this.data.times[i].end_time_str,
-            price:this.data.laoshi.price,
-            week:this.data.times[i].week
-          };
-          this.data.yuding.push(t);
-          this.setData({
-            yuding:this.data.yuding
-          })
-        }
+    var times = this.data.times;
+    var yuding = this.data.yuding;
+    for(var i=0;i<times.length;i++){
+      if(id != times[i].id){
+        continue;
       }
-      
+      if(times[i].active=="active"){
+        times[i].active="";
+        yuding = yuding.filter(function(y){ return y.id != id; });
+      }else{
+        times[i].active="active";
+        yuding.push({
+          id:times[i].id,
+          date:times[i].date,
+          date_str:times[i].date_str,
+          start_time_str:times[i].start_time_str,
+          end_time_str:times[i].end_time_str,
+          price:this.data.laoshi.price,
+          week:times[i].week
+        });
+      }
     }
-    this.setData({
-      times:this.data.times
-    })
+    this.setData({ times:times, yuding:yuding })
   },
   close:function(e){
     var id = e.currentTarget.dataset.id;
-    for(var i=0;i<this.data.yuding.length;i++){
-      if(id == this.data.yuding[i].id){
-        this.data.yuding.splice(i,1);
+    var yuding = this.data.yuding.filter(function(y){ return y.id != id; });
+    var times = this.data.times;
+    for(var i=0;i<times.length;i++){
+      if(id == times[i].id && times[i].active=="active"){
+        times[i].active="";
       }
     }
-    this.setData({
-      yuding:this.data.yuding
-    })
-
-    for(var i=0;i<this.data.times.length;i++){
-      if(id == this.data.times[i].id){
-        if(this.data.times[i].active=="active"){
-          this.data.times[i].active="";
-        }else{
-          this.data.times[i].active="active";
-        }
-      }
-    }
-    this.setData({
-      times:this.data.times
-    })
+    this.setData({ times:times, yuding:yuding })
   },
   label:function(e){
     var label = e.currentTarget.dataset.label;
@@ -97,12 +73,14 @@ Page({
     this.data.id = id;
     var $this = this;
     app.util.json("Home/sijiao",{id:id}).then((res) => {
+      wx.hideLoading()
       if(res.data.errno==0){
         $this.setData({
           laoshi:res.data.data.laoshi,
           times:res.data.data.times,
         });
-        wx.hideLoading()
+      }else{
+        app.util.fail(res)
       }
     });
   },

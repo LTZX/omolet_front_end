@@ -1,1 +1,2 @@
 @import "../../common.wxss";
+.copy{color: #36718c; font-weight: bold; text-decoration: underline;}

@@ -6,7 +6,7 @@ function today() {
   return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate())
 }
 Page({
-  data: { d: null, move: null, today: today() },
+  data: { d: null, move: null, today: '' },
   onLoad: function (o) { this.orderid = o.orderid; this.load() },
   load: function () {
     var $this = this
@@ -15,7 +15,8 @@ Page({
   go: S.go,
   openMove: function (e) {
     var s = this.data.d.slots[e.currentTarget.dataset.i]
-    this.setData({ move: { slot_id: s.id, from: s.label, date: s.date, date_label: '', times: [], pick: 0 } })
+    // 「今天」打开改时段时现算：页面开着过了零点也对（以前是加载这个文件时算一次）
+    this.setData({ today: today(), move: { slot_id: s.id, from: s.label, date: s.date, date_label: '', times: [], pick: 0 } })
     this.loadTimes(s.date)
   },
   closeMove: function () { this.setData({ move: null }) },

@@ -1,7 +1,38 @@
 {
   "desc": "关于本文件的更多信息，请参考文档 https://developers.weixin.qq.com/miniprogram/dev/framework/sitemap.html",
-  "rules": [{
-  "action": "allow",
-  "page": "*"
-  }]
+  "rules": [
+    { "action": "disallow", "page": "package-staff/pages/activity-edit/activity-edit" },
+    { "action": "disallow", "page": "package-staff/pages/ads/ads" },
+    { "action": "disallow", "page": "package-staff/pages/advice/advice" },
+    { "action": "disallow", "page": "package-staff/pages/card/card" },
+    { "action": "disallow", "page": "package-staff/pages/card-type-edit/card-type-edit" },
+    { "action": "disallow", "page": "package-staff/pages/card-types/card-types" },
+    { "action": "disallow", "page": "package-staff/pages/cards/cards" },
+    { "action": "disallow", "page": "package-staff/pages/coupons/coupons" },
+    { "action": "disallow", "page": "package-staff/pages/course-admin/course-admin" },
+    { "action": "disallow", "page": "package-staff/pages/course-edit/course-edit" },
+    { "action": "disallow", "page": "package-staff/pages/courses/courses" },
+    { "action": "disallow", "page": "package-staff/pages/doors/doors" },
+    { "action": "disallow", "page": "package-staff/pages/locks/locks" },
+    { "action": "disallow", "page": "package-staff/pages/logs/logs" },
+    { "action": "disallow", "page": "package-staff/pages/notice-edit/notice-edit" },
+    { "action": "disallow", "page": "package-staff/pages/presets/presets" },
+    { "action": "disallow", "page": "package-staff/pages/proxy/proxy" },
+    { "action": "disallow", "page": "package-staff/pages/rich-edit/rich-edit" },
+    { "action": "disallow", "page": "package-staff/pages/room-admin/room-admin" },
+    { "action": "disallow", "page": "package-staff/pages/room-edit/room-edit" },
+    { "action": "disallow", "page": "package-staff/pages/room-order/room-order" },
+    { "action": "disallow", "page": "package-staff/pages/rooms/rooms" },
+    { "action": "disallow", "page": "package-staff/pages/roster/roster" },
+    { "action": "disallow", "page": "package-staff/pages/sijiao-times/sijiao-times" },
+    { "action": "disallow", "page": "package-staff/pages/staff/staff" },
+    { "action": "disallow", "page": "package-staff/pages/store-edit/store-edit" },
+    { "action": "disallow", "page": "package-staff/pages/stores/stores" },
+    { "action": "disallow", "page": "package-staff/pages/tags/tags" },
+    { "action": "disallow", "page": "package-staff/pages/teachers/teachers" },
+    { "action": "disallow", "page": "package-staff/pages/times/times" },
+    { "action": "disallow", "page": "package-staff/pages/user/user" },
+    { "action": "disallow", "page": "package-staff/pages/users/users" },
+    { "action": "allow", "page": "*" }
+  ]
 }

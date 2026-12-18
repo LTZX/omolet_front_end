@@ -96,6 +96,8 @@ Page({
         this.setData({
           user:res.data.data
         })
+      }else{
+        app.util.fail(res);
       }
     }) 
     wx.setStorageSync('orderid', 0);
@@ -113,6 +115,9 @@ Page({
           ori_total:res.data.data.price,
           hideLoading:true
         })
+      }else{
+        $this.setData({ hideLoading:true });
+        app.util.fail(res);
       }
     });
   },
@@ -142,6 +147,8 @@ Page({
             jibie:alias,
             total:"0.00"
           })
+        }else{
+          app.util.fail(res);
         }
       });
     }else{

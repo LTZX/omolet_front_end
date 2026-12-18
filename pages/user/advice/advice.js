@@ -43,6 +43,8 @@ Page({
               wx.navigateBack({ delta:1 });
             }
           })
+        }else{
+          app.util.fail(res);
         }
       })
     }

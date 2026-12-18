@@ -13,9 +13,12 @@ Page({
       app.util.alert("根据微信小程序头像和昵称规则的更变\n请重新确认omolet用户信息","/pages/user/iinfo/iinfo");
     }
     app.editTabBar();
+    this.refresh();
+  },
+  // 读取 广告、公告、店面、教室
+  refresh() {
     var $this = this;
-    // 读取 广告、公告、店面、教室、TODO: 会员卡
-    app.loadHome().then((stores) => {
+    return app.loadHome().then((stores) => {
       if(stores){
         $this.setData({ 
           ad:app.globalData.ad,
@@ -23,8 +26,15 @@ Page({
           stores:app.globalData.stores,
           hideLoading:true,
         })
+      }else{
+        // 以前失败了一直转圈；服务器出错 / 断网时 util.json 已经提示过
+        $this.setData({ hideLoading:true });
+        wx.showToast({ title: '加载失败，下拉刷新试试', icon: 'none' });
       }
     })
+  },
+  onPullDownRefresh() {
+    this.refresh().then(() => wx.stopPullDownRefresh())
   },
   // 分享：标题、图取当前内容，路径带参数，对方点开就是这一页
   onShareAppMessage: function () {

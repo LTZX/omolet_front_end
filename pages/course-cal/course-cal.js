@@ -47,6 +47,9 @@ Page({
           curList:res.data.data.curList,
           curDate:res.data.data.curDate,
           hideLoading:true});
+      }else{
+        $this.setData({ hideLoading:true });
+        app.util.fail(res);
       }
     });
   },

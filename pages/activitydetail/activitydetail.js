@@ -58,6 +58,9 @@ Page({
             // 以前这里跳的是课程支付页，新用户填完手机号会落到同 id 的课程上
             url: '/pages/activitypay/activitypay?id='+this.data.list.id+'&start=' + this.data.start+'&end=' + this.data.end,
           })
+        }else{
+          $this.setData({ hideLoading:true });
+          app.util.fail(res);
         }
       })
     }
@@ -84,6 +87,9 @@ Page({
                 url: '/pages/activitypay/activitypay?id='+this.data.list.id+'&start=' + this.data.start+'&end=' + this.data.end,
               })
             } // 输入手机号
+          }else{
+            $this.setData({ hideLoading:true });
+            app.util.fail(res);
           } 
         }) // 手机号
       } // 预定已满
@@ -126,6 +132,9 @@ Page({
           past:options.past,
           hideLoading:true
         })
+      }else{
+        $this.setData({ hideLoading:true });
+        app.util.fail(res);
       }
     });
   },

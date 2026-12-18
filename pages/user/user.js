@@ -56,6 +56,8 @@ Page({
           })
           app.editTabBar();
           if(on) $this.loadDash()
+        }else{
+          app.util.fail(res);
         }
       });
     }

@@ -10,7 +10,7 @@
     </view>
     <view class='mapform_dl'>
       <view class='mapform_dt'>名字：</view>
-      <view class='mapform_dd'><input class='inp' type="nickname" placeholder='' value="{{nickname}}" bindinput="nickname"></input></view>
+      <view class='mapform_dd'><input class='inp' type="nickname" placeholder='' value="{{nickname}}" bindinput="nickname" bindblur="nickname" bindchange="nickname"></input></view>
     </view>
     <view class='mapform_dl'>
       <view class='mapform_dt'>手机号码：</view>

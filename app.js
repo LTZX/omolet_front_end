@@ -3,7 +3,8 @@ App({
   onLaunch: function () {
     //调用API从本地缓存中获取数据
     var phone = wx.getSystemInfoSync()
-    this.globalData.tabBar.bottom=phone.screenHeight-phone.safeArea.bottom;
+    // 部分安卓 / 电脑版微信没有 safeArea
+    this.globalData.tabBar.bottom = phone.safeArea ? phone.screenHeight-phone.safeArea.bottom : 0;
     var viewType = wx.getStorageSync('viewType')
     if(viewType == 1) { 
       this.globalData.tabBar.list[1].pagePath = "/pages/course-cal/course-cal"
@@ -160,16 +161,18 @@ App({
   payOrder: function (page, o) {
     var util = this.util
     if(page._paying) return
+    // 弹确认框前就占住：以前确认框弹出到点确定之间再点一次「支付」会弹第二个框、下两单
+    page._paying = true
     var go = function () {
       if(o.relaunch) wx.reLaunch({ url: o.successUrl })
       else wx.redirectTo({ url: o.successUrl })
     }
     wx.showModal({
       title: '确认支付',
-      content: '确认支付' + o.total + '元？',
+      content: '确认支付' + (Number(o.total) || 0).toFixed(2) + '元？',
+      fail: function () { page._paying = false },
       success: function (r) {
-        if(!r.confirm) return
-        page._paying = true
+        if(!r.confirm) { page._paying = false; return }
         wx.showLoading({ title: '提交中', mask: true })
         wx.request({
           url: util.apiurl() + o.api,

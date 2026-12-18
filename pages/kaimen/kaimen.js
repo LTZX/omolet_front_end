@@ -17,9 +17,13 @@ Page({
       app.util.alert("请先登录","/pages/login/login");
     }
     else{
+      // 开锁请求没回来前再点无效（以前连点会连发几次开锁）
+      if($this._opening) return
+      $this._opening = true
       $this.setData({ hideLoadingKaisuo: false })
       app.util.json("ttlock/kaisuo",{orderid:this.data.orderid,openid:openid,lockid:this.data.lockid}).then((res) => {
-        if(res.data.data.errcode==0){
+        $this._opening = false
+        if(res.data.data && res.data.data.errcode==0){
           $this.setData({
             showModal: false,
             hideLoadingKaisuo: true
@@ -60,6 +64,9 @@ Page({
           hideLoading:true,
         })
         if(cb) cb(res.data.data)
+      }else{
+        $this.setData({ hideLoading:true });
+        app.util.fail(res);
       }
     })
   },

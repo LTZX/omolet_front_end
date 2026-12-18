@@ -49,6 +49,9 @@ Page({
           amount:options.num,
           hideLoading:true
         })
+      }else{
+        $this.setData({ hideLoading:true });
+        app.util.fail(res);
       }
     });
   },

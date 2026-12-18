@@ -10,7 +10,10 @@ Page({
   setCate: function (e) { this.setData({ cate: e.currentTarget.dataset.id }); this.load() },
   toggle: function (e) {
     var i = e.currentTarget.dataset.i, it = this.data.list[i], on = e.detail.value, $this = this
-    S.act('staff.cards/typetoggle', { id: it.id, on: on ? 1 : 0 }).then(function (ok) { var s = {}; s['list[' + i + '].on'] = ok ? on : !on; $this.setData(s) })
+    S.confirmOff(this, i, on, '下架卡种「' + it.name + '」？下架后顾客不能再买，已买的卡照常用。', '下架').then(function (y) {
+      if (!y) return
+      S.act('staff.cards/typetoggle', { id: it.id, on: on ? 1 : 0 }).then(function (ok) { var s = {}; s['list[' + i + '].on'] = ok ? on : !on; $this.setData(s) })
+    })
   },
   startSort: function () { this.setData({ sorting: true }) },
   cancelSort: function () { this.setData({ sorting: false }); this.load() },
