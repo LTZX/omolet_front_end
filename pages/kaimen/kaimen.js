@@ -41,46 +41,64 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad: function (options) {
-    var $this = this;
     var openid = wx.getStorageSync('openid')
     if(!openid){
       app.util.alert("请先登录","/pages/login/login");
     }else{
-      app.util.json("Order/kaimen",{openid:openid}).then((res) => {
-        if(res.data.errno==0){
-          $this.setData({ 
-            list:res.data.data,
-            hideLoading:true,
-          })
-        }
-      })
+      this.loadList()
     }
+  },
+  // 拉本人可开门的预约。门锁密码到开始前 10 分钟、大门密码到过了取消期限才会下发，
+  // 所以点「开门」时再拉一次，页面停留很久也能拿到最新的。
+  loadList: function (cb) {
+    var $this = this;
+    var openid = wx.getStorageSync('openid')
+    app.util.json("Order/kaimen",{openid:openid}).then((res) => {
+      if(res.data.errno==0){
+        $this.setData({
+          list:res.data.data,
+          hideLoading:true,
+        })
+        if(cb) cb(res.data.data)
+      }
+    })
+  },
+  // 大门密码：新后端随预约下发；旧后端没有这个字段，退回首页门店数据（兼容小程序先于后端上线）
+  doorPwd: function (item) {
+    if(item.door_pwd) return item.door_pwd
+    var g = app.globalData
+    if(g.stores && g.dic && g.stores[g.dic[item.store_id]] && g.stores[g.dic[item.store_id]].door_pwd) {
+      return g.stores[g.dic[item.store_id]].door_pwd
+    }
+    return ""
   },
   /**
    * 弹窗
    */
   kaimenbtn: function (e) {
-    var now = new Date();
-    var start = app.parseTime(e.currentTarget.dataset.start);
-    start = app.minusTenMin(start)
-    var lock_pwd = e.currentTarget.dataset.lock_pwd;
-    var lockid = e.currentTarget.dataset.lockid;
-    var orderid = e.currentTarget.dataset.orderid;
-    var store_id = e.currentTarget.dataset.store_id;
-    this.setData({
-      lock_pwd:lock_pwd,
-      lockid:lockid,
-      orderid:orderid,
-      // 大门密码改由 order/kaimen 按本人预约返回；首页接口不再下发（以前任何人打开首页都能拿到）
-      door_pwd:e.currentTarget.dataset.door_pwd || ""
-    })
-    if(now < start) {
-      app.util.alert("预定时段开始前10分钟才可开门\n大门密码: " + this.data.door_pwd)
-    } else {
-      this.setData({
-        showModal: true
+    var $this = this;
+    var ds = e.currentTarget.dataset;
+    var start = app.minusTenMin(app.parseTime(ds.start));
+    this.loadList(function (list) {
+      // 用刚拉到的同一条预约（门锁密码、大门密码可能刚到下发时间）
+      var item = list.find(function (x) { return x.id == ds.id }) || {
+        lock_pwd: ds.lock_pwd, lockid: ds.lockid, orderid: ds.orderid, store_id: ds.store_id, door_pwd: ds.door_pwd
+      }
+      var door_pwd = $this.doorPwd(item)
+      $this.setData({
+        lock_pwd:item.lock_pwd,
+        lockid:item.lockid,
+        orderid:item.orderid,
+        door_pwd:door_pwd
       })
-    }
+      if(new Date() < start) {
+        app.util.alert("预定时段开始前10分钟才可开门\n" + (door_pwd ? "大门密码: " + door_pwd : "大门密码在过了取消期限后显示"))
+      } else {
+        $this.setData({
+          showModal: true
+        })
+      }
+    })
   },
   /**
    * 隐藏模态对话框
