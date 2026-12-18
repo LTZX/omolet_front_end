@@ -1,3 +1,4 @@
+<view class="warn rt-warn" wx:if="{{complex}}">这段内容含小程序编辑器不支持的排版（表格/字体等），保存会丢失，建议在网页后台改。</view>
 <view class="rt-bar">
   <view class="rt-b" data-name="bold" bindtap="fmt"><text style="font-weight:bold">B</text></view>
   <view class="rt-b" data-name="header" data-value="h3" bindtap="fmt">标题</view>
@@ -6,5 +7,5 @@
   <view class="rt-b" bindtap="image">图片</view>
   <view class="rt-b" bindtap="undo">撤销</view>
 </view>
-<editor id="ed" class="rt-ed" placeholder="在这里写…" show-img-size show-img-resize bindready="onEditorReady"></editor>
+<editor id="ed" class="rt-ed" placeholder="在这里写…" show-img-size show-img-resize bindready="onEditorReady" bindinput="onInput"></editor>
 <view class="foot"><view class="btn ghost" bindtap="back">不保存</view><view class="btn" bindtap="save">完成</view></view>

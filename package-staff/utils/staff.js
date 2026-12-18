@@ -50,6 +50,20 @@ function confirm(content, okText) {
   })
 }
 
+// 弹框输入一行字：取消返回 null。基础库 < 2.17.1 不支持输入框（content 拿不到），提示升级、不提交
+function prompt(opts) {
+  return new Promise(function (resolve) {
+    wx.showModal(Object.assign({ editable: true, confirmColor: '#36718c' }, opts, {
+      success: function (r) {
+        if (!r.confirm) { resolve(null); return }
+        if (r.content === undefined) { toast('微信版本太旧，请升级'); resolve(null); return }
+        resolve(r.content)
+      },
+      fail: function () { resolve(null) }
+    }))
+  })
+}
+
 // 选一张图上传，返回完整网址（失败返回 ''）
 function uploadOne(path, retried) {
   return new Promise(function (resolve) {
@@ -167,7 +181,7 @@ function plain(html, n) {
 }
 
 module.exports = {
-  toast: toast, api: api, load: load, act: act, confirm: confirm,
+  toast: toast, prompt: prompt, api: api, load: load, act: act, confirm: confirm,
   chooseImage: chooseImage, loadList: loadList, go: go, editRich: editRich, plain: plain,
   takeDirty: takeDirty, field: field, pick: pick, nameOf: nameOf, indexOf: indexOf
 }

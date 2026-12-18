@@ -25,13 +25,10 @@ Page({
       })
       return
     }
-    wx.showModal({
-      title: '拉黑原因', editable: true, placeholderText: '必填，比如：多次爽约', confirmText: '拉黑', confirmColor: '#c9534f',
-      success: function (r) {
-        if (!r.confirm) return
-        if (!r.content) { S.toast('请写原因'); return }
-        S.act('staff.users/blacklist', { id: $this.id, on: 1, reason: r.content }).then(function (ok) { if (ok) $this.load() })
-      }
+    S.prompt({ title: '拉黑原因', placeholderText: '必填，比如：多次爽约', confirmText: '拉黑', confirmColor: '#c9534f' }).then(function (c) {
+      if (c === null) return
+      if (!c) { S.toast('请写原因'); return }
+      S.act('staff.users/blacklist', { id: $this.id, on: 1, reason: c }).then(function (ok) { if (ok) $this.load() })
     })
   }
 })

@@ -8,7 +8,7 @@ Page({
   load: function () {
     var $this = this
     return S.load('staff.cards/card', { id: this.id }).then(function (d) {
-      if (d) $this.setData({ d: d, sheng: d.sheng, pause: 0, resume: false, reason: '' })
+      if (d) $this.setData({ d: d, sheng: d.sheng, sheng0: d.sheng, pause: 0, resume: false, reason: '' })
     })
   },
   go: S.go,
@@ -20,9 +20,20 @@ Page({
   onReason: function (e) { this.setData({ reason: e.detail.value }) },
   save: function () {
     var $this = this, d = this.data
+    var p = { id: this.id, pause_months: d.pause, resume: d.resume ? 1 : 0 }
+    var n = String(d.sheng).trim()
+    // 次数真的改了才发，带上打开时的原值，后端对不上就拒绝（不覆盖顾客刚扣的次数）
+    if (n !== '' && n !== String(d.sheng0)) {
+      if (!/^\d+$/.test(n)) { S.toast('次数要填数字'); return }
+      p.sheng = n
+      p.sheng_from = d.sheng0
+    }
+    if (p.sheng === undefined && !p.pause_months && !p.resume) { S.toast('没有改动'); return }
     if (!d.reason) { S.toast('请写原因'); return }
-    S.act('staff.cards/update', { id: this.id, sheng: d.sheng === '' ? -1 : d.sheng, pause_months: d.pause, resume: d.resume ? 1 : 0, reason: d.reason }).then(function (ok) {
-      if (ok) $this.load()
+    // 不管成没成功都重新拉最新次数；没成功时保留写好的原因
+    S.act('staff.cards/update', p).then(function (ok) {
+      var r = d.reason
+      $this.load().then(function () { if (!ok) $this.setData({ reason: r }) })
     })
   }
 })
