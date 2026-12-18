@@ -12,12 +12,19 @@ Page({
    */
   onLoad: function (options) {
     var $this = this;
-    var store_idx = app.globalData.dic[options.store_id];
-    // TOFIX - ONE STORE: index -> store.id
-    $this.setData({
-      list:app.globalData.stores[store_idx].rooms,
-      store_id:options.store_id,
-      hideLoading:true
+    // 从分享卡片直接点开时首页没走过，先补门店数据
+    app.ensureHome().then((stores) => {
+      var store = stores && stores[app.globalData.dic[options.store_id]]
+      if(!store){
+        app.util.alert("门店不存在","/pages/index/index");
+        return
+      }
+      $this.setData({
+        list:store.rooms,
+        store_id:options.store_id,
+        store_name:store.name,
+        hideLoading:true
+      })
     })
   },
 
@@ -63,10 +70,10 @@ Page({
 
   },
 
-  /**
-   * 用户点击右上角分享
-   */
+  // 分享：标题、图取当前内容，路径带参数，对方点开就是这一页
   onShareAppMessage: function () {
-
+    var o = this.options || {}
+    var l = this.data.list || {}
+    return app.share((this.data.store_name || "omolet") + " 教室", "/pages/jslist/jslist?store_id=" + o.store_id)
   }
 })

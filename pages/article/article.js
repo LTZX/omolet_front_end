@@ -58,10 +58,10 @@ Page({
   onReachBottom: function () {
 
   },
-  /**
-   * 用户点击右上角分享
-   */
+  // 分享：标题、图取当前内容，路径带参数，对方点开就是这一页
   onShareAppMessage: function () {
-
+    var o = this.options || {}
+    var l = this.data.list || {}
+    return app.share(l.title, "/pages/article/article?id=" + o.id)
   }
 })

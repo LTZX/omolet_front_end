@@ -14,12 +14,22 @@ Page({
    */
   onLoad: function (options) {
     var $this = this;
-    var store_idx = app.globalData.dic[options.store_id];
-    var room_idx = app.globalData.room_dic[options.store_id][options.room_id];
-    $this.setData({
-      list:app.globalData.stores[store_idx].rooms[room_idx],
-      store:app.globalData.stores[store_idx],
-      hideLoading:true
+    // 从分享卡片直接点开时首页没走过，先补门店数据
+    app.ensureHome().then((stores) => {
+      var store = stores && stores[app.globalData.dic[options.store_id]]
+      var rooms = app.globalData.room_dic[options.store_id] || {}
+      var room = store && store.rooms[rooms[options.room_id]]
+      if(!room){
+        app.util.alert("教室不存在","/pages/index/index");
+        return
+      }
+      $this.setData({
+        list:room,
+        store:store,
+        store_id:options.store_id,
+        room_id:options.room_id,
+        hideLoading:true
+      })
     })
     // original api
     // app.util.json("Home/jsdetail",{id:id}).then((res) => {
@@ -41,8 +51,8 @@ Page({
   },
   gomap: function() {
     wx.openLocation({
-      latitude: Number(store.jingdu),
-      longitude: Number(store.weidu),
+      latitude: Number(this.data.store.jingdu),
+      longitude: Number(this.data.store.weidu),
       address: this.data.list.address,
       name: this.data.list.name
     })
@@ -122,10 +132,10 @@ Page({
 
   },
 
-  /**
-   * 用户点击右上角分享
-   */
+  // 分享：标题、图取当前内容，路径带参数，对方点开就是这一页
   onShareAppMessage: function () {
-
+    var o = this.options || {}
+    var l = this.data.list || {}
+    return app.share(l.roomname, "/pages/jsdetail/jsdetail?store_id=" + o.store_id + "&room_id=" + o.room_id, (l.imgs && l.imgs[0]) || "")
   }
 })

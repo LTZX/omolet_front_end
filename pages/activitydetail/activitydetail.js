@@ -204,10 +204,16 @@ Page({
 
   },
 
-  /**
-   * 用户点击右上角分享
-   */
+  // 分享：标题、图取当前内容，路径带参数，对方点开就是这一页
   onShareAppMessage: function () {
-
+    var o = this.options || {}
+    var l = this.data.list || {}
+    return app.share(l.name, "/pages/activitydetail/activitydetail?id=" + o.id + (o.past ? "&past=" + o.past : ""), l.image)
+  },
+  // 朋友圈：单页模式只能看，不能登录下单
+  onShareTimeline: function () {
+    var o = this.options || {}
+    var l = this.data.list || {}
+    return { title: (l.name) || "omolet", query: "id=" + o.id + (o.past ? "&past=" + o.past : "") }
   }
 })
