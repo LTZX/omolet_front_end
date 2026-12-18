@@ -16,7 +16,7 @@ Page({
     var $this = this
     if($this.data.youhuima){
       var openid = wx.getStorageSync('openid')
-      app.util.json("order/CheckYouhuima",{openid:openid,youhuima:$this.data.youhuima,type:"kecheng"}).then((res) => {
+      app.util.json("order/CheckYouhuima",{openid:openid,youhuima:$this.data.youhuima,type:"kecheng",order_type:"activity"}).then((res) => {
         if(res.data.data.has==0){
           $this.setData({
             youhuima:"",
