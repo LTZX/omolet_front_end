@@ -30,10 +30,18 @@ Page({
     }
     if (p.sheng === undefined && !p.pause_months && !p.resume) { S.toast('没有改动'); return }
     if (!d.reason) { S.toast('请写原因'); return }
-    // 不管成没成功都重新拉最新次数；没成功时保留写好的原因
-    S.act('staff.cards/update', p).then(function (ok) {
-      var r = d.reason
-      $this.load().then(function () { if (!ok) $this.setData({ reason: r }) })
+    // 保存前把要改的内容念一遍：次数改成多少、暂停几个月、提前恢复
+    var lines = []
+    if (p.sheng !== undefined) lines.push('剩余次数 ' + d.sheng0 + ' → ' + p.sheng)
+    if (p.pause_months) lines.push('暂停 ' + p.pause_months + ' 个月（到期日顺延）')
+    if (p.resume) lines.push('提前恢复（到期日扣回没用完的暂停时间）')
+    S.confirm(lines.join('\n') + '\n原因：' + d.reason, '确定修改').then(function (y) {
+      if (!y) return
+      // 不管成没成功都重新拉最新次数；没成功时保留写好的原因
+      S.act('staff.cards/update', p).then(function (ok) {
+        var r = d.reason
+        $this.load().then(function () { if (!ok) $this.setData({ reason: r }) })
+      })
     })
   }
 })

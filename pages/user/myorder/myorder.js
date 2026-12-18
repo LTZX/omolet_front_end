@@ -37,6 +37,9 @@ Page({
           list:res.data.data,
           hideLoading:true
         })
+      }else{
+        $this.setData({ hideLoading:true });
+        app.util.fail(res);
       }
     });
   },

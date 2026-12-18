@@ -1,10 +1,14 @@
 var S = require('../../utils/staff.js')
 
 // 网页后台（ueditor）写的、小程序编辑器装不下的排版：表格、font 标签、内嵌视频、字体样式等
-var COMPLEX = /<(table|font|iframe|video)\b|style\s*=\s*["'][^"']*(font-family|display\s*:\s*table|border-collapse)/i
+// 链接（编辑器保存会丢 href）、section（公众号排版）、字号也算
+var COMPLEX = /<(table|font|iframe|video|section)\b|<a\s|style\s*=\s*["'][^"']*(font-family|font-size|display\s*:\s*table|border-collapse)/i
 
 Page({
   data: { complex: false },
+  alertOnEdit: true,
+  // 真的改了内容才开「返回前提示」
+  touch: function () { this.changed = true; S.dirty(this) },
   onLoad: function (o) {
     if (o.title) wx.setNavigationBarTitle({ title: decodeURIComponent(o.title) })
     var $this = this
@@ -30,12 +34,12 @@ Page({
     this.ctx.setContents({ html: this.html, complete: function () { setTimeout(function () { $this.filling = false }, 300) } })
   },
   // 用户真的动过内容才算改过（填入原内容时触发的 input 不算）
-  onInput: function () { if (!this.filling) this.changed = true },
-  fmt: function (e) { if (this.ctx) { this.changed = true; this.ctx.format(e.currentTarget.dataset.name, e.currentTarget.dataset.value) } },
+  onInput: function () { if (!this.filling) this.touch() },
+  fmt: function (e) { if (this.ctx) { this.touch(); this.ctx.format(e.currentTarget.dataset.name, e.currentTarget.dataset.value) } },
   undo: function () { if (this.ctx) this.ctx.undo() },
   image: function () {
     var $this = this
-    S.chooseImage().then(function (url) { if (url && $this.ctx) { $this.changed = true; $this.ctx.insertImage({ src: url, width: '100%' }) } })
+    S.chooseImage().then(function (url) { if (url && $this.ctx) { $this.touch(); $this.ctx.insertImage({ src: url, width: '100%' }) } })
   },
   back: function () { wx.navigateBack() },
   save: function () {

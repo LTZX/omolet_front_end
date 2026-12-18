@@ -22,81 +22,63 @@ Page({
     }
    
   },
+  // 当前选中的日期（YYYY-MM-D，和 Home/loading 用的一样）
+  curDate:function(){
+    var r = this.data.riqi[this.data.index];
+    var date = r.m;
+    for(var i=0;i<r.days.length;i++){
+      if(r.days[i].active==" active"){
+        date=date+"-"+r.days[i].day;
+      }
+    }
+    return date;
+  },
   select:function(e){
     var on = e.currentTarget.dataset.on;
     if(on=='disabled'){
       return;
     }
-    var date = this.data.riqi[this.data.index].m;
-    for(var i=0;i<this.data.riqi[this.data.index].days.length;i++){
-      if(this.data.riqi[this.data.index].days[i].active==" active"){
-        date=date+"-"+this.data.riqi[this.data.index].days[i].day;
-      }
-    }
-
+    var date = this.curDate();
     var id = e.currentTarget.dataset.id;
-    for(var i=0;i<this.data.times.length;i++){
-      if(id == this.data.times[i].id){
-        if(this.data.times[i].on=="active"){
-          this.data.times[i].on="";
-          for(var i=0;i<this.data.yuding.length;i++){
-            if(id == this.data.yuding[i].id){
-              this.data.yuding.splice(i,1);
-            }
-          }
-          this.setData({
-            yuding:this.data.yuding
-          })
-
-        }else{
-          this.data.times[i].on="active";
-          if(this.data.weekend==1){
-            var price = this.data.times[i].zhoumo
-          }else{
-            var price = this.data.times[i].zhouzhong
-          }
-          var t={
-            id:this.data.times[i].id,
-            date:date,
-            start:this.data.times[i].start,
-            end:this.data.times[i].end,
-            price:price
-          };
-          this.data.yuding.push(t);
-          this.setData({
-            yuding:this.data.yuding
-          })
-        }
+    var times = this.data.times;
+    var yuding = this.data.yuding;
+    for(var i=0;i<times.length;i++){
+      if(id != times[i].id){
+        continue;
       }
-      
+      if(times[i].on=="active"){
+        times[i].on="";
+        // 同一个时段可以在不同日期各订一次：按时段 + 日期删
+        yuding = yuding.filter(function(y){ return !(y.id == id && y.date == date); });
+      }else{
+        times[i].on="active";
+        yuding.push({
+          id:times[i].id,
+          date:date,
+          start:times[i].start,
+          end:times[i].end,
+          price:this.data.weekend==1 ? times[i].zhoumo : times[i].zhouzhong
+        });
+      }
     }
-    this.setData({
-      times:this.data.times
-    })
+    this.setData({ times:times, yuding:yuding })
   },
   close:function(e){
     var id = e.currentTarget.dataset.id;
-    for(var i=0;i<this.data.yuding.length;i++){
-      if(id == this.data.yuding[i].id){
-        this.data.yuding.splice(i,1);
-      }
-    }
-    this.setData({
-      yuding:this.data.yuding
-    })
-
-    for(var i=0;i<this.data.times.length;i++){
-      if(id == this.data.times[i].id){
-        if(this.data.times[i].on=="active"){
-          this.data.times[i].on="";
-        }else{
-          this.data.times[i].on="active";
+    var date = e.currentTarget.dataset.date;
+    var yuding = this.data.yuding.filter(function(y){ return !(y.id == id && y.date == date); });
+    var set = { yuding:yuding };
+    // 删的是当前这天的，时段格子也取消选中
+    if(date == this.curDate()){
+      var times = this.data.times;
+      for(var i=0;i<times.length;i++){
+        if(id == times[i].id && times[i].on=="active"){
+          times[i].on="";
         }
       }
+      set.times = times;
     }
-    this.setData({
-      times:this.data.times
-    })
+    this.setData(set)
   },
   label:function(e){
     var label = e.currentTarget.dataset.label;
@@ -105,21 +87,18 @@ Page({
   },
   loading:function(){
     wx.showLoading({ title: '加载中...'})
-    var date = this.data.riqi[this.data.index].m;
-    for(var i=0;i<this.data.riqi[this.data.index].days.length;i++){
-      if(this.data.riqi[this.data.index].days[i].active==" active"){
-        date=date+"-"+this.data.riqi[this.data.index].days[i].day;
-      }
-    }
+    var date = this.curDate();
     this.setData({ now:date })
     var $this = this;
     app.util.json("Home/loading",{id:this.data.id,date:date,tab:this.data.tab,yuding:JSON.stringify(this.data.yuding)}).then((res) => {
+      wx.hideLoading()
       if(res.data.errno==0){
         $this.setData({
           times:res.data.data.times,
           weekend:res.data.data.w,
         })
-        wx.hideLoading()
+      }else{
+        app.util.fail(res)
       }
     });
   },
@@ -173,6 +152,8 @@ Page({
           now:res.data.data.now
         })
         wx.hideLoading()
+      }else{
+        app.util.fail(res)
       }
     });
   },

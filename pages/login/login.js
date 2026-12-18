@@ -9,6 +9,10 @@ Page({
   },
   getUserProfile(e) {
     var $this = this;
+    // 连点登录会同时发两个 user/openid，以前库里因此多出重复用户：没结束前再点无效
+    if ($this._logging) return;
+    $this._logging = true;
+    var done = function () { $this._logging = false; };
     wx.getUserInfo({
       desc: '用于完善会员资料',
       success: (res) => {
@@ -22,6 +26,7 @@ Page({
             var code = res.code;
             if (res.code) {
               app.util.json("user/openid", {code:code,"avatar": info.userInfo.avatarUrl, "nickname":info.userInfo.nickName}).then((res) => {
+                done();
                 if (res.data.message=="success"){
                   wx.removeStorageSync('sessionid');
                   wx.setStorageSync("openid", res.data.data.openid);
@@ -38,15 +43,15 @@ Page({
                 }
               })
             } else {
+              done();
               wx.hideLoading({});
               app.util.alert('获取用户登录态失败！' + res.errMsg)
             }
-          }
+          },
+          fail: done
         })
       },
-      complete: function() {
-
-      }
+      fail: done
     })
   },
   /**

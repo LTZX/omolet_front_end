@@ -84,6 +84,9 @@ Page({
           start: options.start,
           end: options.end
         })
+      }else{
+        $this.setData({ hideLoading:true });
+        app.util.fail(res);
       }
     });
   },
@@ -113,6 +116,8 @@ Page({
             jibie:alias,
             total:"0.00"
           })
+        }else{
+          app.util.fail(res);
         }
       });
     }else{

@@ -2,6 +2,7 @@ var S = require('../../utils/staff.js')
 
 Page({
   data: { item: null, cates: [], cateOpts: [], units: [], css: [], cur: 0 },
+  alertOnEdit: true, // 改过没保存，返回前提示（见 S.dirty）
   onLoad: function (o) {
     this.id = o.id || 0
     wx.setNavigationBarTitle({ title: this.id ? '编辑卡种' : '新建卡种' })

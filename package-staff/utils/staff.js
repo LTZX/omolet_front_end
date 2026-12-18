@@ -91,6 +91,7 @@ function uploadOne(path, retried) {
 }
 
 function chooseImage() {
+  var pages = getCurrentPages(), from = pages[pages.length - 1]
   return new Promise(function (resolve) {
     wx.chooseImage({
       count: 1,
@@ -99,6 +100,7 @@ function chooseImage() {
         wx.showLoading({ title: '上传中', mask: true })
         uploadOne(r.tempFilePaths[0], false).then(function (url) {
           wx.hideLoading()
+          if (url) dirty(from)
           resolve(url)
         })
       },
@@ -108,17 +110,30 @@ function chooseImage() {
 }
 
 // 分页列表：page.data 里用 list / pageNo / hasMore / loading；params 由页面给（函数，返回请求参数）
+// reset（换 tab、搜索、下拉刷新）不等上一次：每次请求带递增序号，回来时不是最新一次就丢掉，
+// 免得慢的旧请求盖掉新 tab 的列表；翻页（reset=false）在加载中时不重复发
 function loadList(page, url, params, reset, onData) {
-  if (page.data.loading) return Promise.resolve()
-  if (!reset && !page.data.hasMore) return Promise.resolve()
+  if (!reset && (page.data.loading || !page.data.hasMore)) return Promise.resolve()
+  var seq = (page._listSeq || 0) + 1
+  page._listSeq = seq
   var no = reset ? 1 : (page.data.pageNo || 1) + 1
   page.setData({ loading: true })
   return load(url, Object.assign({ page: no }, params || {})).then(function (data) {
+    if (seq !== page._listSeq) return
     if (!data) { page.setData({ loading: false }); return }
     var list = reset ? data.list : (page.data.list || []).concat(data.list)
     var set = { list: list, pageNo: no, hasMore: !!data.has_more, loading: false, loaded: true }
     if (onData) Object.assign(set, onData(data) || {})
     page.setData(set)
+  })
+}
+
+// 列表里的上下架开关：关掉前先确认，取消就把开关拨回去。打开不用确认。返回 Promise<boolean>（要不要继续提交）
+function confirmOff(page, i, on, msg, okText) {
+  if (on) return Promise.resolve(true)
+  return confirm(msg, okText || '确定').then(function (y) {
+    if (!y) { var s = {}; s['list[' + i + '].on'] = true; page.setData(s) }
+    return y
   })
 }
 
@@ -129,8 +144,17 @@ function takeDirty() {
   return d
 }
 
+// 编辑页改过东西后，左上角返回 / 手势返回先提示「还没保存」（保存后 navigateBack 不会触发）。
+// 只对 page.alertOnEdit 为 true 的编辑页生效；列表页里的小表单不开
+function dirty(page) {
+  if (!page || !page.alertOnEdit || page._alertOn || !wx.enableAlertBeforeUnload) return
+  page._alertOn = true
+  wx.enableAlertBeforeUnload({ message: '改动还没保存，确定离开？' })
+}
+
 // 表单：data-k 指字段（item 下），输入框 / 开关 / textarea 通用
 function field(page, e) {
+  dirty(page)
   var k = e.currentTarget.dataset.k
   var v = e.detail.value
   var set = {}
@@ -144,6 +168,7 @@ function pick(page, e) {
   var list = page.data[e.currentTarget.dataset.list] || []
   var o = list[parseInt(e.detail.value)]
   if (!o) return
+  dirty(page)
   var set = {}
   set['item.' + k] = o.value
   page.setData(set)
@@ -159,16 +184,20 @@ function indexOf(list, v) {
   return 0
 }
 
+// 页面栈最多 10 层，满了 navigateTo 会失败：深了就用 redirectTo 换掉当前页
 function go(e) {
   var url = e.currentTarget.dataset.url
-  if (url) wx.navigateTo({ url: url })
+  if (!url) return
+  if (getCurrentPages().length >= 9) wx.redirectTo({ url: url })
+  else wx.navigateTo({ url: url })
 }
 
 // 打开图文编辑页，保存后回调新的 HTML
 function editRich(title, html, onDone) {
+  var pages = getCurrentPages(), from = pages[pages.length - 1]
   wx.navigateTo({
     url: '/package-staff/pages/rich-edit/rich-edit?title=' + encodeURIComponent(title || '图文'),
-    events: { done: function (d) { onDone(d.html || '') } },
+    events: { done: function (d) { if ((d.html || '') !== (html || '')) dirty(from); onDone(d.html || '') } },
     success: function (res) { res.eventChannel.emit('init', { html: html || '' }) }
   })
 }
@@ -183,5 +212,5 @@ function plain(html, n) {
 module.exports = {
   toast: toast, prompt: prompt, api: api, load: load, act: act, confirm: confirm,
   chooseImage: chooseImage, loadList: loadList, go: go, editRich: editRich, plain: plain,
-  takeDirty: takeDirty, field: field, pick: pick, nameOf: nameOf, indexOf: indexOf
+  takeDirty: takeDirty, confirmOff: confirmOff, dirty: dirty, field: field, pick: pick, nameOf: nameOf, indexOf: indexOf
 }

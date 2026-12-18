@@ -11,6 +11,8 @@ Page({
   confirm:function(){
     wx.navigateBack({
       delta: this.data.cancel,
+      // 从分享 / 通知直接进来时页面栈不够退：回首页
+      fail: function () { wx.reLaunch({ url: '/pages/index/index' }) }
     })
   },
   /**

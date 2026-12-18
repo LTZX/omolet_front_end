@@ -27,6 +27,9 @@ Page({
           list:$this.data.cards[$this.data.tab],
           hideLoading:true
         })
+      }else{
+        $this.setData({ hideLoading:true });
+        app.util.fail(res);
       }
     });
   },

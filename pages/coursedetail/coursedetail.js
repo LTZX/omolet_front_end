@@ -40,6 +40,9 @@ Page({
           wx.redirectTo({
             url: '/pages/coursepay/coursepay?id='+this.data.list.id,
           })
+        }else{
+          $this.setData({ hideLoading:true });
+          app.util.fail(res);
         }
       })
     }
@@ -66,6 +69,9 @@ Page({
                 url: '/pages/coursepay/coursepay?id='+this.data.list.id,
               })
             }
+          }else{
+            $this.setData({ hideLoading:true });
+            app.util.fail(res);
           }
         })
       }
@@ -86,6 +92,9 @@ Page({
           list: data,
           hideLoading:true
         })
+      }else{
+        $this.setData({ hideLoading:true });
+        app.util.fail(res);
       }
     });
   },

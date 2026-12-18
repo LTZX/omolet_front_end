@@ -69,6 +69,8 @@ Page({
         if(res.data.errno==0){
           wx.setStorageSync('profile', 1);
           app.util.alert("保存成功","/pages/user/user");
+        }else{
+          app.util.fail(res);
         }
       });
     }
@@ -119,6 +121,8 @@ Page({
           avatar:res.data.data.avatar,
         })
         wx.hideLoading({ })
+      }else{
+        app.util.fail(res);
       }
     });
   },

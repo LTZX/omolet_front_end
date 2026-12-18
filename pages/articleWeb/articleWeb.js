@@ -15,6 +15,8 @@ Page({
         this.setData({
           link:res.data.data.content
         })
+      }else{
+        app.util.fail(res);
       }
     });
   },

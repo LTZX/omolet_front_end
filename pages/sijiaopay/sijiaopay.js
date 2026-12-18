@@ -87,6 +87,8 @@ Page({
         this.setData({
           user:res.data.data
         })
+      }else{
+        app.util.fail(res);
       }
     })    
 
@@ -100,8 +102,8 @@ Page({
       total+=Number(obj[i].price);
     }
     this.setData({
-      total:total,
-      ori_total:total
+      total:total.toFixed(2),
+      ori_total:total.toFixed(2)
     })
     var $this = this;
     // 退订说明在首页数据里；从别处直接进来（没走过首页）时先补拉，不然读 config 会报错卡住

@@ -24,6 +24,9 @@ Page({
     app.util.json("activity/list",{type:this.data.type}).then((res) => {
       if(res.data.errno==0){
         $this.setData({list:res.data.data, hideLoading:true});
+      }else{
+        $this.setData({ hideLoading:true });
+        app.util.fail(res);
       }
     });
   },

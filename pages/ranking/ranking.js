@@ -30,6 +30,9 @@ Page({
         wx.hideLoading({
           success: (res) => {},
         })
+      }else{
+        $this.setData({ hideLoading:true });
+        app.util.fail(res);
       }
     });
   },

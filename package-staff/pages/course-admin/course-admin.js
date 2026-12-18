@@ -18,10 +18,13 @@ Page({
   go: S.go,
   toggle: function (e) {
     var i = e.currentTarget.dataset.i, it = this.data.list[i], on = e.detail.value, $this = this
-    S.act('staff.schedule/toggle', { type: this.data.type, id: it.id, on: on ? 1 : 0 }).then(function (ok) {
-      var set = {}
-      set['list[' + i + '].on'] = ok ? on : !on
-      $this.setData(set)
+    S.confirmOff(this, i, on, '下架「' + it.name + '」？下架后顾客看不到、不能报名，已报名的不受影响。', '下架').then(function (y) {
+      if (!y) return
+      S.act('staff.schedule/toggle', { type: $this.data.type, id: it.id, on: on ? 1 : 0 }).then(function (ok) {
+        var set = {}
+        set['list[' + i + '].on'] = ok ? on : !on
+        $this.setData(set)
+      })
     })
   },
   remove: function (e) {

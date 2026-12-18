@@ -2,6 +2,7 @@ var S = require('../../utils/staff.js')
 
 Page({
   data: { item: null, types: [], seg_note: '' },
+  alertOnEdit: true, // 改过没保存，返回前提示（见 S.dirty）
   onLoad: function (o) {
     this.id = o.id || 0
     wx.setNavigationBarTitle({ title: this.id ? '编辑活动' : '新建活动' })

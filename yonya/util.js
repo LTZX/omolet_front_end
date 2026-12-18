@@ -82,6 +82,16 @@ util.staff = function(url, data){
 		return d;
 	});
 };
+// 接口返回 errno≠0 时：收起加载框、提示服务器给的原因（服务器出错/断网时 util.json 已经提示过）
+util.toast = function(msg){
+	wx.hideLoading();
+	wx.showToast({ title: String(msg || '加载失败，请稍后再试').slice(0, 40), icon: 'none', duration: 2500 });
+};
+util.fail = function(res){
+	var d = (res && res.data) || {};
+	if(d.errno == -1){ wx.hideLoading(); return; }
+	util.toast(d.message);
+};
 util.alert=function(str,url="",back=0){
 	wx.showModal({
 	title: '提示',

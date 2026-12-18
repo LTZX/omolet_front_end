@@ -14,6 +14,13 @@ Page({
     if($this.data.youhuima){
       var openid = wx.getStorageSync('openid')
       app.util.json("order/CheckYouhuima",{openid:openid,youhuima:$this.data.youhuima,type:"vip"}).then((res) => {
+        // 服务器出错 / 断网时 res.data.data 是空对象，没有 has：别当成优惠码可用
+        var d = (res.data && res.data.errno == 0 && res.data.data) || null;
+        if(!d || d.has === undefined){
+          $this.setData({ youhuima:"", money:0, total:$this.data.ori_total });
+          if(res.data && res.data.errno != -1) app.util.fail(res);
+          return;
+        }
         if(res.data.data.has==0){
           $this.setData({
             youhuima:"",
@@ -74,6 +81,9 @@ Page({
           total:res.data.data.total,
           hideLoading:true,
         })
+      }else{
+        $this.setData({ hideLoading:true });
+        app.util.fail(res);
       }
     });
   },

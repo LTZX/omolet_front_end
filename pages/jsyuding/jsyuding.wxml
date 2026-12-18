@@ -48,7 +48,7 @@
     <view class="ytimecont">
       <block wx:for="{{yuding}}" wx:key="k">
       <view class="ytime_dl disabled">
-        <view class="ytime_close" bindtap="close" data-id="{{item.id}}"></view>
+        <view class="ytime_close" bindtap="close" data-id="{{item.id}}" data-date="{{item.date}}"></view>
         <view class="ytime_date">{{item.date}}</view>
         <view class="ytime_dt col8">{{item.start}}-{{item.end}}</view>
         <view class="ytime_dd">￥{{item.price}}</view>
