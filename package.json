@@ -1,0 +1,11 @@
+{
+  "name": "omolet_front_end",
+  "private": true,
+  "description": "omolet 小程序；package.json 只为装上传工具 miniprogram-ci，不参与小程序运行",
+  "scripts": {
+    "upload": "node scripts/ci_upload.js"
+  },
+  "devDependencies": {
+    "miniprogram-ci": "^2.1.31"
+  }
+}
