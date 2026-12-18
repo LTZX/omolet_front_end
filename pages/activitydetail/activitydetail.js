@@ -138,19 +138,6 @@ Page({
       urls: this.data.list.thumb // 需要预览的图片http链接列表  
     })
   },
-  callme: function (e) {
-    wx.makePhoneCall({
-      phoneNumber: this.data.list.mobile
-    })
-  },
-  gomap: function() {
-    wx.openLocation({
-      latitude: Number(this.data.list.weidu),
-      longitude: Number(this.data.list.jingdu),
-      address: this.data.list.address,
-      name: this.data.list.name
-    })
-  },
     /**
    * 隐藏模态对话框
    */

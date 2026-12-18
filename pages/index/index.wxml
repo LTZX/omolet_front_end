@@ -46,7 +46,7 @@
     </view>
     <view class="ilink_li fr">
       <navigator hover-class="none" url="/pages/article/article?id=9">
-        <image src="/images/li3.png" mode="widthFix"></image>
+        <image src="/images/li2.png" mode="widthFix"></image>
         <text class='itext'>店铺路线</text>
       </navigator>
     </view>
