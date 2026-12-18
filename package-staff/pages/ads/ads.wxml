@@ -1,0 +1,43 @@
+<view class="body">
+  <view class="seg">
+    <view class="seg-i {{tab=='ad'?'on':''}}" data-k="ad" bindtap="setTab">首页广告</view>
+    <view class="seg-i {{tab=='notice'?'on':''}}" data-k="notice" bindtap="setTab">公告</view>
+  </view>
+  <block wx:if="{{tab=='ad'}}">
+    <view class="card" wx:for="{{ads}}" wx:key="id">
+      <image src="{{item.image}}" mode="widthFix" style="width:100%;border-radius:16rpx" data-i="{{index}}" bindtap="editAd" lazy-load />
+      <view class="row" style="margin-top:12rpx">
+        <view class="grow"><view class="t2" style="margin:0">{{item.title || '（无标题）'}} · {{item.sub}}</view></view>
+        <view class="mv" data-i="{{index}}" data-d="-1" bindtap="moveAd">↑</view>
+        <view class="mv" data-i="{{index}}" data-d="1" bindtap="moveAd">↓</view>
+        <view class="mv" style="color:#c9534f" data-i="{{index}}" bindtap="delAd">删除</view>
+      </view>
+    </view>
+    <view class="empty" wx:if="{{!ads.length}}">没有广告图</view>
+    <view class="note">{{adNote}}</view>
+  </block>
+  <block wx:else>
+    <view class="card">
+      <view class="li" wx:for="{{list}}" wx:key="id">
+        <view class="grow" data-url="/package-staff/pages/notice-edit/notice-edit?id={{item.id}}" bindtap="go"><view class="t1">{{item.title}}</view><view class="t2">{{item.sub}}</view></view>
+        <switch checked="{{item.on}}" color="#36718c" data-i="{{index}}" bindchange="toggleNotice" style="transform:scale(.8)" />
+      </view>
+      <view class="empty" wx:if="{{loaded && !list.length}}">没有公告</view>
+    </view>
+    <view class="more" wx:if="{{hasMore}}">加载中…</view>
+    <view class="note">{{noticeNote}}</view>
+  </block>
+  <view class="fab" bindtap="add">+</view>
+</view>
+<block wx:if="{{ad}}">
+  <view class="mask" bindtap="close"></view>
+  <view class="sheet">
+    <view class="sheet-t">{{ad.id ? '编辑广告' : '加广告'}}</view>
+    <view class="f"><text class="f-l"><text class="req">*</text>图片</text>
+      <image wx:if="{{ad.image}}" src="{{ad.image}}" mode="widthFix" style="width:100%;border-radius:16rpx" bindtap="upAd" />
+      <view class="pic-add" wx:else bindtap="upAd">+</view>
+    </view>
+    <view class="f"><text class="f-l">标题</text><view class="in"><input value="{{ad.title}}" data-k="title" bindinput="adField" /></view></view>
+    <view class="row" style="margin-top:12rpx"><view class="btn ghost" bindtap="close">取消</view><view class="btn" bindtap="save">保存</view></view>
+  </view>
+</block>

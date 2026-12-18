@@ -1,0 +1,47 @@
+<view class="body has-foot" wx:if="{{d}}">
+  <view class="card">
+    <view class="row">
+      <view class="grow">
+        <view class="t1">{{d.title}}</view>
+        <view class="t2">{{d.store}} · 单号 {{d.orderid}}</view>
+      </view>
+      <text class="badge {{d.badge.tone}}">{{d.badge.text}}</text>
+    </view>
+    <view class="kv" wx:if="{{d.user}}"><text class="k">顾客</text><text class="v" style="color:#36718c" data-url="/package-staff/pages/user/user?id={{d.user.id}}" bindtap="go">{{d.user.nickname}}（ID {{d.user.id}}） ›</text></view>
+    <view class="kv"><text class="k">付款</text><text class="v">{{d.pay}}</text></view>
+    <view class="kv"><text class="k">金额</text><text class="v">{{d.money}}</text></view>
+    <view class="kv" wx:if="{{d.paytime}}"><text class="k">下单</text><text class="v">{{d.paytime}}</text></view>
+  </view>
+  <view class="sec">时段</view>
+  <view class="card">
+    <view class="li" wx:for="{{d.slots}}" wx:key="id">
+      <view class="grow">
+        <view class="t1">{{item.label}}</view>
+        <view class="t2" wx:if="{{item.pwd}}">门锁密码 {{item.pwd}}</view>
+      </view>
+      <view class="btn sm ghost" wx:if="{{item.can_move}}" data-i="{{index}}" bindtap="openMove">改时段</view>
+    </view>
+  </view>
+  <view class="note" wx:if="{{d.note}}">{{d.note}}</view>
+  <view class="foot" wx:if="{{d.can_cancel || d.can_activate}}">
+    <view class="btn danger" wx:if="{{d.can_cancel}}" bindtap="cancel">取消订单</view>
+    <view class="btn" wx:if="{{d.can_activate}}" bindtap="activate">恢复订单</view>
+  </view>
+</view>
+<block wx:if="{{move}}">
+  <view class="mask" bindtap="closeMove"></view>
+  <view class="sheet">
+    <view class="sheet-t">改时段 · 原 {{move.from}}</view>
+    <picker mode="date" value="{{move.date}}" start="{{today}}" bindchange="moveDate">
+      <view class="in f"><text>{{move.date_label}}（{{move.date}}）</text><text class="arrow">换日期 ›</text></view>
+    </picker>
+    <view class="grid3">
+      <view wx:for="{{move.times}}" wx:key="id" class="opt {{item.current?'cur':''}} {{item.disabled && !item.current?'dis':''}} {{move.pick==item.id?'on':''}}" data-id="{{item.id}}" data-dis="{{item.disabled}}" bindtap="movePick">
+        {{item.label}}<view wx:if="{{item.tip}}" style="font-size:20rpx">{{item.tip}}</view>
+      </view>
+    </view>
+    <view class="empty" wx:if="{{!move.times.length}}">这天没有可用时段</view>
+    <view class="note">只能换到同一间教室没被占的时段；顾客那边的订单会同步显示新时间。</view>
+    <view class="btn {{move.pick?'':'off'}}" bindtap="moveSave">确认改到这个时段</view>
+  </view>
+</block>

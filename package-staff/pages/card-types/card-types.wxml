@@ -1,0 +1,22 @@
+<view class="body {{sorting?'has-foot':''}}">
+  <scroll-view scroll-x class="chips" wx:if="{{!sorting}}">
+    <view class="chip {{cate==c.id?'on':''}}" wx:for="{{cates}}" wx:for-item="c" wx:key="id" data-id="{{c.id}}" bindtap="setCate">{{c.name}}</view>
+  </scroll-view>
+  <view class="row" style="margin-bottom:16rpx">
+    <view class="note" style="margin:0">{{sorting ? '点 ↑ ↓ 调顺序，完成后保存' : note}}</view>
+    <view class="mv" wx:if="{{!sorting && cate==0}}" bindtap="startSort">调顺序</view>
+  </view>
+  <view class="card">
+    <view class="li" wx:for="{{list}}" wx:key="id">
+      <view class="grow" data-url="/package-staff/pages/card-type-edit/card-type-edit?id={{item.id}}" bindtap="{{sorting?'':'go'}}"><view class="t1">{{item.name}}</view><view class="t2">{{item.sub}}</view></view>
+      <block wx:if="{{sorting}}">
+        <view class="mv" data-i="{{index}}" data-d="-1" bindtap="move">↑</view>
+        <view class="mv" data-i="{{index}}" data-d="1" bindtap="move">↓</view>
+      </block>
+      <switch wx:else checked="{{item.on}}" color="#36718c" data-i="{{index}}" bindchange="toggle" style="transform:scale(.8)" />
+    </view>
+    <view class="empty" wx:if="{{!list.length}}">没有卡种</view>
+  </view>
+  <view class="fab" wx:if="{{!sorting}}" data-url="/package-staff/pages/card-type-edit/card-type-edit" bindtap="go">+</view>
+  <view class="foot" wx:if="{{sorting}}"><view class="btn ghost" bindtap="cancelSort">取消</view><view class="btn" bindtap="saveSort">保存顺序</view></view>
+</view>

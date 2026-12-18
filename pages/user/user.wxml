@@ -4,11 +4,61 @@
     <view class="user_info">
       <view class="user_img"><image src="{{avatar}}"></image></view>
       <view class="user_txt">
-        <view class="user_name">{{nickname}}<text>{{vipname}}</text></view>
+        <view class="user_name">{{nickname}}<text>{{vipname}}</text><text class="stf-badge" wx:if="{{staffLevel>=2}}">{{staffLabel}}</text></view>
         <view class="user_id">用户ID：{{id}}</view>
         <view class="user_p">{{sign}}</view>
       </view>
     </view>
+  </view>
+  <!-- 员工工作台开关（照猫匿）：等级 2 员工、3 管理才有；开着时这一页就是工作台 -->
+  <view class="stf-switch" wx:if="{{staffLevel>=2}}">
+    <view class="stf-switch-ic">▦</view>
+    <view class="stf-switch-txt">
+      <view class="stf-switch-t">员工工作台</view>
+      <view class="stf-switch-s">{{staffOn ? '已开启 · 往下滑还是自己的会员卡和订单' : '打开后在这一页处理订单、开门、排课'}}</view>
+    </view>
+    <switch checked="{{staffOn}}" color="#36718c" bindchange="toggleStaff"/>
+  </view>
+  <view class="stf" wx:if="{{staffOn && dash}}">
+    <view class="stf-kpis">
+      <view class="stf-kpi" wx:for="{{dash.kpis}}" wx:key="label">
+        <view class="stf-k">{{item.label}}</view>
+        <view class="stf-n">{{item.value}}<text>{{item.unit}}</text></view>
+      </view>
+    </view>
+    <view class="stf-sec">日常</view>
+    <view class="stf-tiles">
+      <view class="stf-tile" wx:for="{{dash.daily}}" wx:key="key" data-url="{{item.url}}" bindtap="go">
+        <view class="stf-ic {{item.warm ? 'warm' : ''}}">{{item.icon}}</view>{{item.name}}
+      </view>
+    </view>
+    <block wx:if="{{dash.manage.length}}">
+      <view class="stf-fold" bindtap="toggleManage">
+        <text class="stf-fold-t">{{dash.manage_summary}}</text>
+        <text class="stf-fold-a">{{manageOpen ? '收起 ▴' : '展开 ▾'}}</text>
+      </view>
+      <view class="stf-tiles" wx:if="{{manageOpen}}">
+        <view class="stf-tile" wx:for="{{dash.manage}}" wx:key="key" data-url="{{item.url}}" bindtap="go">
+          <view class="stf-ic warm">{{item.icon}}</view>{{item.name}}
+        </view>
+      </view>
+    </block>
+    <view class="stf-sec">接下来 7 天</view>
+    <view class="stf-card">
+      <view class="stf-empty" wx:if="{{!dash.upcoming.length}}">接下来 7 天还没有预约</view>
+      <block wx:for="{{dash.upcoming}}" wx:for-item="day" wx:key="date">
+        <view class="stf-day">{{day.label}}</view>
+        <view class="stf-slot" wx:for="{{day.items}}" wx:key="url" data-url="{{item.url}}" bindtap="go">
+          <view class="stf-tm">{{item.time}}<text>{{item.place}}</text></view>
+          <view class="stf-grow">
+            <view class="stf-t1">{{item.title}}</view>
+            <view class="stf-t2">{{item.sub}}</view>
+          </view>
+          <text class="stf-badge2 {{item.badge.tone}}">{{item.badge.text}}</text>
+        </view>
+      </block>
+    </view>
+    <view class="stf-sec">我自己</view>
   </view>
   <view class="uservip">
     <image src="/images/vipbg.png" mode="widthFix"></image>
@@ -46,7 +96,8 @@
     </view> -->
     <!-- </navigator> -->
   </view>
-  <view class="userbottom" style="padding-bottom: {{tabBar.bottom}}px;">
+  <view class="stf-spacer" wx:if="{{staffOn}}"></view>
+  <view class="userbottom" wx:if="{{!staffOn}}" style="padding-bottom: {{tabBar.bottom}}px;">
     <text>客服微信: omoletdance</text>
     <view class="fuzibtn" bindtap="copy" data-kefu="omoletdance">复制</view>
   </view>

@@ -1,0 +1,18 @@
+<view class="body">
+  <search-bar placeholder="{{type=='kecheng'?'搜课程名或老师':'搜活动名'}}" value="{{keyword}}" bind:search="onSearch" />
+  <view class="seg">
+    <view class="seg-i {{tab==t.key?'on':''}}" wx:for="{{tabs}}" wx:for-item="t" wx:key="key" data-k="{{t.key}}" bindtap="setTab">{{t.name}}</view>
+  </view>
+  <view class="card row" wx:for="{{list}}" wx:key="id" data-url="/package-staff/pages/roster/roster?type={{type}}&id={{item.id}}" bindtap="go">
+    <image class="thumb" wx:if="{{item.image}}" src="{{item.image}}" mode="aspectFill" lazy-load />
+    <view class="thumb" wx:else></view>
+    <view class="grow">
+      <view class="t1">{{item.name}}</view>
+      <view class="t2">{{item.sub}}</view>
+      <view class="t3">{{item.count}} <text class="badge n" wx:if="{{item.off}}">已下架</text></view>
+    </view>
+    <text class="arrow">›</text>
+  </view>
+  <view class="empty" wx:if="{{loaded && !list.length}}">没有{{type=='kecheng'?'课程':'活动'}}</view>
+  <view class="more" wx:if="{{hasMore}}">加载中…</view>
+</view>

@@ -25,6 +25,7 @@ Page({
                 if (res.data.message=="success"){
                   wx.removeStorageSync('sessionid');
                   wx.setStorageSync("openid", res.data.data.openid);
+                  wx.setStorageSync("token", res.data.data.token || "");
                   wx.setStorageSync("sessionid", res.header["Set-Cookie"]);
                   wx.hideLoading({});
                   wx.navigateTo({

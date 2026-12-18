@@ -1,0 +1,10 @@
+<view class="rt-bar">
+  <view class="rt-b" data-name="bold" bindtap="fmt"><text style="font-weight:bold">B</text></view>
+  <view class="rt-b" data-name="header" data-value="h3" bindtap="fmt">标题</view>
+  <view class="rt-b" data-name="list" data-value="bullet" bindtap="fmt">• 列表</view>
+  <view class="rt-b" data-name="color" data-value="#c9534f" bindtap="fmt"><text style="color:#c9534f">红字</text></view>
+  <view class="rt-b" bindtap="image">图片</view>
+  <view class="rt-b" bindtap="undo">撤销</view>
+</view>
+<editor id="ed" class="rt-ed" placeholder="在这里写…" show-img-size show-img-resize bindready="onReady"></editor>
+<view class="foot"><view class="btn ghost" bindtap="back">不保存</view><view class="btn" bindtap="save">完成</view></view>

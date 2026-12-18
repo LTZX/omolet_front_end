@@ -1,0 +1,71 @@
+/* 员工工作台公共样式（照示意图 mock.html）：店蓝 #36718c、浅蓝 #eaf3f7、奶黄 #fbf5df、底色 #f3f7f8 */
+page{background: #f3f7f8; color: #1f2d33; font-size: 28rpx;}
+.body{padding: 24rpx 24rpx 40rpx;}
+.body.has-foot{padding-bottom: 200rpx;}
+.card{background: #fff; border-radius: 28rpx; padding: 24rpx 28rpx; margin-bottom: 20rpx; box-shadow: 0 2rpx 4rpx rgba(31,45,51,.04);}
+.row{display: flex; align-items: center; justify-content: space-between;}
+.grow{flex: 1; min-width: 0;}
+.t1{font-size: 29rpx; font-weight: bold; color: #1f2d33; line-height: 42rpx;}
+.t2{font-size: 24rpx; color: #93a3aa; margin-top: 6rpx; line-height: 34rpx;}
+.t3{font-size: 26rpx; color: #5d6f77; margin-top: 8rpx; line-height: 38rpx;}
+.k{color: #93a3aa; font-size: 25rpx;}
+.v{font-size: 28rpx;}
+.badge{display: inline-block; font-size: 22rpx; padding: 2rpx 16rpx; border-radius: 20rpx; background: #eaf3f7; color: #36718c; font-weight: bold; white-space: nowrap; line-height: 36rpx;}
+.badge.g{background: #e6f4ec; color: #3f9a6b;}
+.badge.r{background: #f9e6e5; color: #c9534f;}
+.badge.a{background: #faf1dc; color: #b7862b;}
+.badge.n{background: #eef1f2; color: #5d6f77;}
+.badge.b{background: #eaf3f7; color: #36718c;}
+.chips{white-space: nowrap; margin-bottom: 20rpx;}
+.chip{display: inline-block; padding: 10rpx 24rpx; border-radius: 32rpx; background: #fff; border: 2rpx solid #e3eaed; font-size: 26rpx; color: #5d6f77; margin-right: 14rpx;}
+.chip.on{background: #36718c; color: #fff; border-color: #36718c;}
+.sec{font-size: 25rpx; color: #5d6f77; font-weight: bold; margin: 24rpx 8rpx 16rpx;}
+.li{display: flex; align-items: center; padding: 22rpx 0; border-top: 2rpx solid #edf2f4;}
+.li:first-child{border-top: 0;}
+.av{width: 80rpx; height: 80rpx; border-radius: 50%; background: linear-gradient(135deg,#abcfdf,#f3e7b7); flex: none; margin-right: 22rpx;}
+.thumb{width: 124rpx; height: 124rpx; border-radius: 20rpx; background: linear-gradient(135deg,#7499aa,#abcfdf); flex: none; margin-right: 22rpx;}
+.arrow{color: #93a3aa; margin-left: 12rpx;}
+.note{font-size: 23rpx; color: #93a3aa; line-height: 36rpx; margin: 8rpx 4rpx 20rpx;}
+.warn{background: #fdf6e3; border: 2rpx solid #f0e2b6; color: #8a6a1f; font-size: 24rpx; border-radius: 20rpx; padding: 16rpx 20rpx; margin-bottom: 20rpx; line-height: 36rpx;}
+.empty{text-align: center; color: #93a3aa; font-size: 26rpx; padding: 60rpx 0;}
+.more{text-align: center; color: #93a3aa; font-size: 24rpx; padding: 20rpx 0;}
+.foot{position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 2rpx solid #e3eaed; padding: 20rpx 24rpx calc(20rpx + env(safe-area-inset-bottom)); display: flex; z-index: 50;}
+.btn{flex: 1; height: 88rpx; line-height: 88rpx; border-radius: 24rpx; text-align: center; font-size: 30rpx; font-weight: bold; background: #36718c; color: #fff; margin: 0 10rpx;}
+.btn.ghost{background: #fff; color: #36718c; border: 2rpx solid #abcfdf; line-height: 84rpx;}
+.btn.danger{background: #fff; color: #c9534f; border: 2rpx solid #efc9c7; line-height: 84rpx;}
+.btn.sm{flex: none; height: 60rpx; line-height: 60rpx; font-size: 25rpx; border-radius: 18rpx; padding: 0 26rpx; margin: 0;}
+.btn.sm.ghost, .btn.sm.danger{line-height: 56rpx;}
+.btn.off{background: #cfd8dc; color: #fff;}
+.f{margin-bottom: 24rpx;}
+.f-l{display: block; font-size: 25rpx; color: #5d6f77; margin-bottom: 10rpx;}
+.f-l .req{color: #c9534f; margin-right: 4rpx;}
+.in{min-height: 84rpx; background: #fff; border: 2rpx solid #e3eaed; border-radius: 20rpx; display: flex; align-items: center; padding: 0 24rpx; font-size: 28rpx; justify-content: space-between; box-sizing: border-box;}
+.in input{flex: 1; height: 84rpx; font-size: 28rpx;}
+.in .ph, .ph{color: #93a3aa;}
+.in textarea{width: 100%; height: 160rpx; padding: 18rpx 0; font-size: 28rpx;}
+.two{display: flex; justify-content: space-between;}
+.two > .f{width: 48.5%;}
+.seg{display: flex; background: #e7eef1; border-radius: 20rpx; padding: 6rpx; margin-bottom: 20rpx;}
+.seg-i{flex: 1; text-align: center; font-size: 26rpx; padding: 12rpx 0; border-radius: 16rpx; color: #5d6f77;}
+.seg-i.on{background: #fff; color: #36718c; font-weight: bold; box-shadow: 0 2rpx 4rpx rgba(0,0,0,.06);}
+.fab{position: fixed; right: 32rpx; bottom: calc(60rpx + env(safe-area-inset-bottom)); width: 104rpx; height: 104rpx; border-radius: 50%; background: #36718c; color: #fff; font-size: 56rpx; line-height: 100rpx; text-align: center; box-shadow: 0 12rpx 32rpx rgba(54,113,140,.35); z-index: 40;}
+.mask{position: fixed; left: 0; top: 0; right: 0; bottom: 0; background: rgba(20,30,35,.38); z-index: 90;}
+.sheet{position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-radius: 36rpx 36rpx 0 0; padding: 32rpx 28rpx calc(32rpx + env(safe-area-inset-bottom)); z-index: 100; max-height: 82vh; overflow-y: auto; box-sizing: border-box;}
+.sheet-t{font-size: 30rpx; font-weight: bold; margin-bottom: 24rpx;}
+.sheet .btn{margin: 0;}
+.grid3{display: flex; flex-wrap: wrap; justify-content: space-between;}
+.grid3 .opt{width: 31.5%; box-sizing: border-box; margin-bottom: 16rpx; text-align: center; padding: 16rpx 0; border-radius: 20rpx; border: 2rpx solid #e3eaed; font-size: 26rpx; color: #1f2d33;}
+.grid3 .opt.on{background: #36718c; color: #fff; border-color: #36718c;}
+.grid3 .opt.cur{background: #eaf3f7; color: #36718c; border-color: #abcfdf;}
+.grid3 .opt.dis{color: #c3ccd0; background: #f6f8f9;}
+.grid3::after{content: ''; width: 31.5%;}
+.kv{display: flex; font-size: 27rpx; line-height: 44rpx; margin-top: 10rpx;}
+.kv .k{width: 120rpx; flex: none; line-height: 44rpx;}
+.kv .v{flex: 1; min-width: 0; word-break: break-all;}
+.pics{display: flex; flex-wrap: wrap;}
+.pic{width: 150rpx; height: 150rpx; border-radius: 20rpx; margin: 0 16rpx 16rpx 0; position: relative; background: #eaf3f7;}
+.pic image{width: 150rpx; height: 150rpx; border-radius: 20rpx;}
+.pic-x{position: absolute; right: -12rpx; top: -12rpx; width: 40rpx; height: 40rpx; line-height: 36rpx; text-align: center; border-radius: 50%; background: #c9534f; color: #fff; font-size: 28rpx;}
+.pic-add{width: 150rpx; height: 150rpx; border-radius: 20rpx; border: 2rpx dashed #abcfdf; color: #36718c; font-size: 56rpx; line-height: 146rpx; text-align: center; box-sizing: border-box; margin-bottom: 16rpx;}
+.drag{color: #c3ccd0; font-size: 30rpx; padding: 0 16rpx 0 0;}
+.mv{color: #36718c; font-size: 26rpx; padding: 6rpx 12rpx;}

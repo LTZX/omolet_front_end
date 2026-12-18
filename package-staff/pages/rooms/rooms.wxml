@@ -1,0 +1,22 @@
+<view class="body">
+  <search-bar placeholder="搜昵称或单号" value="{{keyword}}" bind:search="onSearch" />
+  <scroll-view scroll-x class="chips">
+    <view class="chip {{range==r.key?'on':''}}" wx:for="{{ranges}}" wx:for-item="r" wx:key="key" data-k="{{r.key}}" bindtap="setRange">{{r.name}}</view>
+  </scroll-view>
+  <scroll-view scroll-x class="chips">
+    <view class="chip {{roomId==0?'on':''}}" data-id="0" bindtap="setRoom">全部教室</view>
+    <view class="chip {{roomId==r.id?'on':''}}" wx:for="{{rooms}}" wx:for-item="r" wx:key="id" data-id="{{r.id}}" bindtap="setRoom">{{r.roomname}}</view>
+  </scroll-view>
+  <view class="card" wx:for="{{list}}" wx:key="orderid" data-url="/package-staff/pages/room-order/room-order?orderid={{item.orderid}}" bindtap="go">
+    <view class="row">
+      <view class="grow">
+        <view class="t1">{{item.when}}</view>
+        <view class="t2">{{item.room}} · {{item.who}}</view>
+        <view class="t2">{{item.pay}}</view>
+      </view>
+      <text class="badge {{item.badge.tone}}">{{item.badge.text}}</text>
+    </view>
+  </view>
+  <view class="empty" wx:if="{{loaded && !list.length}}">没有订单</view>
+  <view class="more" wx:if="{{hasMore}}">加载中…</view>
+</view>

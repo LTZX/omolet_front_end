@@ -47,6 +47,8 @@ App({
       _pagePath = '/' + _pagePath;
     }
     var tabBar = this.globalData.tabBar;
+    // 员工工作台开着时，底栏「我的」改叫「工作台」（开关存本机，见 pages/user/user.js）
+    tabBar.list[3].text = wx.getStorageSync('staff_mode') ? '工作台' : '我的主页';
     for (var i = 0; i < tabBar.list.length; i++) {
       tabBar.list[i].active = false;
       if (tabBar.list[i].pagePath == _pagePath || tabBar.list[i].pagePath2 == _pagePath) {
@@ -172,7 +174,7 @@ App({
         wx.request({
           url: util.apiurl() + o.api,
           data: o.data,
-          header: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          header: util.headers({ 'Content-Type': 'application/x-www-form-urlencoded' }),
           method: 'post',
           success: function (res) {
             wx.hideLoading()

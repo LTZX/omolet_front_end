@@ -1,0 +1,17 @@
+<view class="body">
+  <scroll-view scroll-x class="chips">
+    <view class="chip {{cat==c.key?'on':''}}" wx:for="{{cats}}" wx:for-item="c" wx:key="key" data-k="{{c.key}}" bindtap="setCat">{{c.name}}</view>
+  </scroll-view>
+  <view class="warn" wx:if="{{userId}}">只看 {{userName}} 的操作 <text style="color:#36718c" bindtap="clearUser">看全部</text></view>
+  <view class="card">
+    <view class="li" wx:for="{{list}}" wx:key="id">
+      <view class="grow">
+        <view class="t1" style="font-weight:normal">{{item.summary}}</view>
+        <view class="t2"><text data-id="{{item.user_id}}" data-name="{{item.who}}" bindtap="onlyUser" style="color:#36718c">{{item.who}}</text> · {{item.time}}</view>
+        <view class="t2" wx:if="{{item.detail}}">{{item.detail}}</view>
+      </view>
+    </view>
+    <view class="empty" wx:if="{{loaded && !list.length}}">没有记录</view>
+  </view>
+  <view class="more" wx:if="{{hasMore}}">加载中…</view>
+</view>

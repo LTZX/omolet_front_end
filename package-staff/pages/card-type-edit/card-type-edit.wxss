@@ -1,0 +1,6 @@
+@import "../../common.wxss";
+
+.css-o{width:200rpx;margin:0 16rpx 16rpx 0;border-radius:16rpx;border:4rpx solid transparent;overflow:hidden;background:#eaf3f7;}
+.css-o.on{border-color:#36718c;}
+.css-o image{width:200rpx;height:120rpx;display:block;}
+.css-n{text-align:center;font-size:24rpx;padding:6rpx 0;}

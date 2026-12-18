@@ -1,0 +1,17 @@
+<view class="body">
+  <block wx:for="{{groups}}" wx:for-item="g" wx:key="title">
+    <view class="sec">{{g.title}}</view>
+    <view class="card">
+      <view class="li" wx:for="{{g.items}}" wx:key="id" data-url="/package-staff/pages/user/user?id={{item.id}}" bindtap="go">
+        <image class="av" wx:if="{{item.avatar}}" src="{{item.avatar}}" lazy-load />
+        <view class="av" wx:else></view>
+        <view class="grow"><view class="t1">{{item.nickname}}</view><view class="t2">ID {{item.id}}</view></view>
+        <text class="badge {{item.level==3?'a':(item.level==2?'b':'n')}}">{{item.tag}}</text><text class="arrow">›</text>
+      </view>
+      <view class="empty" wx:if="{{!g.items.length}}">没有</view>
+    </view>
+  </block>
+  <view class="note">{{note}}</view>
+  <view class="note">加员工：在「用户」里搜到他，进详情改等级。</view>
+  <view class="fab" data-url="/package-staff/pages/users/users" bindtap="go">+</view>
+</view>

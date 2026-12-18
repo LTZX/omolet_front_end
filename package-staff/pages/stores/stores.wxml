@@ -1,0 +1,12 @@
+<view class="body">
+  <view class="card" wx:for="{{list}}" wx:key="id">
+    <view class="row" data-url="/package-staff/pages/store-edit/store-edit?id={{item.id}}" bindtap="go">
+      <image class="thumb" wx:if="{{item.image}}" src="{{item.image}}" mode="aspectFill" lazy-load />
+      <view class="thumb" wx:else></view>
+      <view class="grow"><view class="t1">{{item.name}}</view><view class="t2">{{item.sub}}</view><view class="t2">{{item.rooms}}</view></view>
+    </view>
+    <view class="row" style="margin-top:12rpx"><view class="t2" style="margin:0">{{item.on ? '营业中' : '已关闭'}}</view><switch checked="{{item.on}}" color="#36718c" data-i="{{index}}" bindchange="toggle" style="transform:scale(.8)" /></view>
+  </view>
+  <view class="note">{{note}}</view>
+  <view class="fab" data-url="/package-staff/pages/store-edit/store-edit" bindtap="go">+</view>
+</view>

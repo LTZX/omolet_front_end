@@ -1,0 +1,6 @@
+<view class="body has-foot" wx:if="{{item}}">
+  <view class="f"><text class="f-l"><text class="req">*</text>标题</text><view class="in"><input value="{{item.title}}" data-k="title" bindinput="onField" /></view></view>
+  <view class="f"><text class="f-l">内容</text><view class="in" bindtap="rich"><text class="{{item.content?'':'ph'}}">{{contentText || '点这里编辑图文'}}</text><text class="arrow">›</text></view></view>
+  <view class="f"><view class="in"><text>显示</text><switch checked="{{item.status==1}}" color="#36718c" data-k="status" bindchange="onField" /></view></view>
+  <view class="foot"><view class="btn" bindtap="save">保存</view></view>
+</view>

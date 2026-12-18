@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "用户",
+  "navigationBarBackgroundColor": "#ffffff",
+  "backgroundColor": "#f3f7f8",
+  "usingComponents": {
+    "search-bar": "/package-staff/components/search-bar/search-bar"
+  }
+}

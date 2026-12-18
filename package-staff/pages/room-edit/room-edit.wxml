@@ -1,0 +1,30 @@
+<view class="body has-foot" wx:if="{{item}}">
+  <view class="f"><text class="f-l"><text class="req">*</text>教室名</text><view class="in"><input value="{{item.roomname}}" data-k="roomname" bindinput="onField" /></view></view>
+  <view class="two">
+    <view class="f"><text class="f-l">门店</text><picker range="{{stores}}" range-key="name" data-k="roomcate" data-list="stores" bindchange="onPick"><view class="in">{{storeName}}<text class="arrow">›</text></view></picker></view>
+    <view class="f"><text class="f-l">大小</text><picker range="{{types}}" range-key="name" data-k="type" data-list="types" bindchange="onPick"><view class="in">{{typeName}}<text class="arrow">›</text></view></picker></view>
+  </view>
+  <view class="note">大小决定哪种会员卡能订这间（教室卡分大/小教室）。</view>
+  <view class="f"><text class="f-l">门锁</text><picker range="{{locks}}" range-key="name" data-k="lock_id" data-list="locks" bindchange="onPick"><view class="in"><text>{{lockName}}</text><text class="arrow">›</text></view></picker></view>
+  <view class="two">
+    <view class="f"><text class="f-l">门锁密码{{item.id ? '（空 = 不改）' : ''}}</text><view class="in"><input type="number" value="{{item.lock_pwd=='0'?'':item.lock_pwd}}" data-k="lock_pwd" bindinput="onField" /></view></view>
+    <view class="f"><text class="f-l">排序（大的在前）</text><view class="in"><input type="number" value="{{item.orderby}}" data-k="orderby" bindinput="onField" /></view></view>
+  </view>
+  <view class="f"><text class="f-l">联系电话</text><view class="in"><input type="number" value="{{item.mobile}}" data-k="mobile" bindinput="onField" /></view></view>
+  <view class="f"><text class="f-l">封面</text>
+    <view class="pics">
+      <view class="pic" wx:if="{{item.image}}"><image src="{{item.image}}" mode="aspectFill" /><view class="pic-x" bindtap="clearImg">×</view></view>
+      <view class="pic-add" wx:else bindtap="upImg">+</view>
+    </view>
+  </view>
+  <view class="f"><text class="f-l">详情图（最多 3 张）</text>
+    <view class="pics">
+      <view class="pic" wx:for="{{item.photos}}" wx:key="*this"><image src="{{item}}" mode="aspectFill" /><view class="pic-x" data-i="{{index}}" bindtap="delPhoto">×</view></view>
+      <view class="pic-add" wx:if="{{item.photos.length<3}}" bindtap="addPhoto">+</view>
+    </view>
+  </view>
+  <view class="f"><text class="f-l">视频地址</text><view class="in"><input value="{{item.video}}" data-k="video" bindinput="onField" placeholder="可不填" /></view></view>
+  <view class="f"><view class="in"><text>开放预约</text><switch checked="{{item.status==1}}" color="#36718c" data-k="status" bindchange="onField" /></view></view>
+  <view class="note">时段和价格在「时段」里改。</view>
+  <view class="foot"><view class="btn" bindtap="save">保存</view></view>
+</view>
