@@ -11,6 +11,6 @@ Page({
     var it = this.data.list[e.currentTarget.dataset.i], $this = this
     var save = function (v) { S.act('staff.settings/presetsave', { id: it.id, value: v }).then(function (ok) { if (ok) $this.load() }) }
     if (it.rich) { S.editRich(it.title, it.value, save); return }
-    wx.showModal({ title: it.title, editable: true, content: it.value, success: function (r) { if (r.confirm) save(r.content) } })
+    S.prompt({ title: it.title, content: it.value }).then(function (c) { if (c !== null) save(c) })
   }
 })

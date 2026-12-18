@@ -52,7 +52,7 @@ util.relogin = function(){
 		wx.login({
 			success: function(r){
 				if(!r.code){ resolve(false); return; }
-				util.json("user/openid", { code: r.code }).then(function(res){
+				util.json("user/openid", { code: r.code, relogin: 1 }).then(function(res){
 					var d = res.data || {};
 					if(d.errno == 0 && d.data && d.data.openid){
 						wx.setStorageSync("openid", d.data.openid);
