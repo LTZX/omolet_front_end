@@ -24,7 +24,7 @@ cd /c/Dev/omolet_front_end
 node scripts/ci_upload.js --bump patch --desc "说明"
 ```
 
-- 第一次用 `--version <线上版本的下一个>`；之后按 `scripts/mp_version.json` 自动递增，上传成功才写回，记得 commit。
+- 按 `scripts/mp_version.json` 自动递增，上传成功才写回，记得 commit。
 - 密钥：`C:\Dev\Config\omolet\private.wx3bda1155b6a5fa6e.key`。
 - IP 白名单只加了这台机器的 IPv4（家宽会变）。报 `-10008 invalid ip` 就去小程序后台「开发管理 → 开发设置 → 小程序代码上传」更新白名单。
 - 上传后是开发版，要在小程序后台「版本管理」提交审核、发布。
