@@ -71,7 +71,8 @@ Page({
       lock_pwd:lock_pwd,
       lockid:lockid,
       orderid:orderid,
-      door_pwd:app.globalData.stores[app.globalData.dic[store_id]].door_pwd
+      // 大门密码改由 order/kaimen 按本人预约返回；首页接口不再下发（以前任何人打开首页都能拿到）
+      door_pwd:e.currentTarget.dataset.door_pwd || ""
     })
     if(now < start) {
       app.util.alert("预定时段开始前10分钟才可开门\n大门密码: " + this.data.door_pwd)
