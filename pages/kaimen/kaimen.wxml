@@ -8,7 +8,7 @@
         <view class="kmlist_dt">
           <view class="kmlist_tit">{{item.roomname}}</view>
           <view class="kmlist_map">{{item.name + " - " + item.address}}</view>
-          <view class="kmlist_btn" bindtap='kaimenbtn' data-start="{{item.date + ' ' + item.start}}" data-lock_pwd="{{item.lock_pwd}}" data-lockid="{{item.lockid}}" data-orderid="{{item.orderid}}" data-store_id="{{item.store_id}}" data-door_pwd="{{item.door_pwd}}">开门</view>
+          <view class="kmlist_btn" bindtap='kaimenbtn' data-start="{{item.date + ' ' + item.start}}" data-lock_pwd="{{item.lock_pwd}}" data-lockid="{{item.lockid}}" data-orderid="{{item.orderid}}" data-store_id="{{item.store_id}}" data-door_pwd="{{item.door_pwd}}" data-id="{{item.id}}">开门</view>
         </view>
         <view class="kmlist_dd">预订时间：{{item.date}} {{item.start}}-{{item.end}}</view>
       </view>
