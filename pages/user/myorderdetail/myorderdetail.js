@@ -29,6 +29,10 @@ Page({
           status:options.status,
           hideLoading:true
         })
+      } else {
+        // 订单不存在等：别一直转圈
+        $this.setData({ hideLoading:true })
+        app.util.alert(res.data.message || "订单不存在", "/pages/user/myorder/myorder")
       }
     });
   },
