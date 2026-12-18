@@ -1,0 +1,31 @@
+<view class="body">
+  <view class="card">
+    <view class="li" wx:for="{{list}}" wx:key="id" data-i="{{index}}" bindtap="edit">
+      <image class="av" wx:if="{{item.image}}" src="{{item.image}}" mode="aspectFill" lazy-load />
+      <view class="av" wx:else></view>
+      <view class="grow"><view class="t1">{{item.name}}</view><view class="t2">{{item.sub}}</view></view>
+      <text class="arrow">›</text>
+    </view>
+  </view>
+  <view class="note">{{note}}</view>
+  <view class="fab" bindtap="add">+</view>
+</view>
+<block wx:if="{{item}}">
+  <view class="mask" bindtap="close"></view>
+  <view class="sheet">
+    <view class="sheet-t">{{item.id ? '编辑老师' : '新建老师'}}</view>
+    <view class="f"><text class="f-l">头像</text>
+      <view class="pics">
+        <view class="pic" wx:if="{{item.image}}"><image src="{{item.image}}" mode="aspectFill" /><view class="pic-x" bindtap="clearImg">×</view></view>
+        <view class="pic-add" wx:else bindtap="upImg">+</view>
+      </view>
+    </view>
+    <view class="f"><text class="f-l"><text class="req">*</text>名字（最多 10 字）</text><view class="in"><input value="{{item.name}}" data-k="name" bindinput="onField" /></view></view>
+    <view class="f"><text class="f-l">标签（舞种等）</text><view class="in"><input value="{{item.tags}}" data-k="tags" bindinput="onField" /></view></view>
+    <view class="two">
+      <view class="f"><text class="f-l">状态</text><picker range="{{statuses}}" range-key="name" data-k="status" data-list="statuses" bindchange="onPick"><view class="in">{{statusName}}<text class="arrow">›</text></view></picker></view>
+      <view class="f"><text class="f-l">私教价（元/节）</text><view class="in"><input type="number" value="{{item.price}}" data-k="price" bindinput="onField" /></view></view>
+    </view>
+    <view class="row" style="margin-top:12rpx"><view class="btn ghost" bindtap="close">取消</view><view class="btn" bindtap="save">保存</view></view>
+  </view>
+</block>

@@ -1,0 +1,25 @@
+<view class="body has-foot" wx:if="{{item}}">
+  <view class="f"><text class="f-l"><text class="req">*</text>卡名</text><view class="in"><input value="{{item.alias}}" data-k="alias" bindinput="onField" /></view></view>
+  <view class="f"><text class="f-l"><text class="req">*</text>分类（决定能订什么）</text><picker range="{{cates}}" range-key="name" data-k="cateid" data-list="cateOpts" bindchange="onPick"><view class="in"><text class="{{cateName?'':'ph'}}">{{cateName || '请选'}}</text><text class="arrow">›</text></view></picker></view>
+  <view class="two">
+    <view class="f"><text class="f-l">价格（元）</text><view class="in"><input type="digit" value="{{item.price}}" data-k="price" bindinput="onField" /></view></view>
+    <view class="f"><text class="f-l">次数</text><view class="in"><input type="number" value="{{item.num}}" data-k="num" bindinput="onField" /></view></view>
+  </view>
+  <view class="two">
+    <view class="f"><text class="f-l">有效期</text><view class="in"><input type="number" value="{{item.date}}" data-k="date" bindinput="onField" /></view></view>
+    <view class="f"><text class="f-l">单位</text><picker range="{{units}}" range-key="name" data-k="unit" data-list="units" bindchange="onPick"><view class="in">{{unitName}}<text class="arrow">›</text></view></picker></view>
+  </view>
+  <view class="f"><text class="f-l">卡面</text>
+    <view class="pics">
+      <view wx:for="{{css}}" wx:key="value" class="css-o {{item.value==cur?'on':''}}" data-v="{{item.value}}" bindtap="setCss">
+        <image src="{{item.image}}" mode="aspectFill" binderror="noImg" data-i="{{index}}" wx:if="{{!item.noimg}}" />
+        <view class="css-n">{{item.name}}</view>
+      </view>
+    </view>
+  </view>
+  <view class="f"><text class="f-l">排序（大的在前）</text><view class="in"><input type="number" value="{{item.orderby}}" data-k="orderby" bindinput="onField" /></view></view>
+  <view class="f"><text class="f-l">说明</text><view class="in" bindtap="rich"><text class="{{item.content?'':'ph'}}">{{contentText || '点这里编辑图文'}}</text><text class="arrow">›</text></view></view>
+  <view class="f"><view class="in"><text>上架</text><switch checked="{{item.status==1}}" color="#36718c" data-k="status" bindchange="onField" /></view></view>
+  <view class="note">改价格、次数只影响以后办的卡，已办的卡不变。</view>
+  <view class="foot"><view class="btn" bindtap="save">保存</view></view>
+</view>

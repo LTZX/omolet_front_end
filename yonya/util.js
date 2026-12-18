@@ -3,6 +3,14 @@ var apiurl = "https://manage.omolet.com/api/";
 util.apiurl = function(){
 	return apiurl;
 };
+// 登录凭证（user/openid 时服务器发的，30 天）：所有请求都带在请求头 X-Omolet-Token。
+// 员工接口只认它；顾客老接口暂时还认 openid，带上不影响。
+util.headers = function(extra){
+	return Object.assign({
+		'cookie': wx.getStorageSync("sessionid"),
+		'X-Omolet-Token': wx.getStorageSync("token") || ''
+	}, extra || {});
+};
 util.json = function(url,data={}){
 	var openid = wx.getStorageSync("openid");
 	/*if(!userInfo.openid){
@@ -11,12 +19,10 @@ util.json = function(url,data={}){
 		})
 	}*/
 	return new Promise((resolve, reject) =>{
-		
+
 		wx.request({
 		  url: apiurl+url,
-		  header: {
-				'cookie': wx.getStorageSync("sessionid")
-		  },
+		  header: util.headers(),
 		  data: Object.assign({}, data),
 		  method: 'post',
 		  success: function (res) {
@@ -37,6 +43,45 @@ util.json = function(url,data={}){
 		});
 	})
 };
+// 悄悄重新登录换一个新凭证（已注册用户不用点授权：wx.login 拿 code 换 openid 就行）。
+// 同一时刻只跑一次，几个请求同时 401 时共用这一次。
+var reloginTask = null;
+util.relogin = function(){
+	if(reloginTask) return reloginTask;
+	reloginTask = new Promise(function(resolve){
+		wx.login({
+			success: function(r){
+				if(!r.code){ resolve(false); return; }
+				util.json("user/openid", { code: r.code }).then(function(res){
+					var d = res.data || {};
+					if(d.errno == 0 && d.data && d.data.openid){
+						wx.setStorageSync("openid", d.data.openid);
+						wx.setStorageSync("token", d.data.token || '');
+						resolve(!!d.data.token);
+					} else {
+						resolve(false);
+					}
+				});
+			},
+			fail: function(){ resolve(false); }
+		});
+	}).then(function(ok){ reloginTask = null; return ok; });
+	return reloginTask;
+};
+// 员工接口：没有凭证或凭证过期（errno 401）先自动重新登录再试一次。
+// 返回 res.data（{errno, message, data}）。403 = 没权限，页面自己处理。
+util.staff = function(url, data){
+	var go = function(){ return util.json(url, data || {}).then(function(res){ return res.data; }); };
+	var first = wx.getStorageSync("token") ? go() : Promise.resolve({ errno: 401 });
+	return first.then(function(d){
+		if(d && d.errno == 401){
+			return util.relogin().then(function(ok){
+				return ok ? go() : { errno: 401, message: '请重新登录', data: {} };
+			});
+		}
+		return d;
+	});
+};
 util.alert=function(str,url="",back=0){
 	wx.showModal({
 	title: '提示',
@@ -54,6 +99,6 @@ util.alert=function(str,url="",back=0){
       }
 	  }
 	}
-  })  
+  })
 };
 module.exports = util;

@@ -1,0 +1,44 @@
+<view class="body {{d.can_edit?'has-foot':''}}" wx:if="{{d}}">
+  <view class="card">
+    <view class="row">
+      <view class="grow"><view class="t1">{{d.name}}</view><view class="t2" data-url="{{d.uid ? '/package-staff/pages/user/user?id=' + d.uid : ''}}" bindtap="go">{{d.sub}}</view></view>
+      <text class="badge {{d.badge.tone}}">{{d.badge.text}}</text>
+    </view>
+    <view class="kv"><text class="k">剩余</text><text class="v">{{d.sheng}}<text wx:if="{{d.total}}"> / {{d.total}}</text> 次</text></view>
+    <view class="kv"><text class="k">到期</text><text class="v">{{d.exptime}}</text></view>
+    <view class="kv" wx:if="{{d.paused}}"><text class="k">暂停到</text><text class="v">{{d.paused_until}}</text></view>
+  </view>
+  <block wx:if="{{d.can_edit}}">
+    <view class="sec">修改（管理）</view>
+    <view class="card">
+      <view class="f">
+        <text class="f-l">剩余次数</text>
+        <view class="row">
+          <view class="btn sm ghost" bindtap="minus">－</view>
+          <view class="in" style="flex:1;margin:0 16rpx;justify-content:center"><input type="number" value="{{sheng}}" bindinput="onSheng" style="text-align:center" /></view>
+          <view class="btn sm ghost" bindtap="plus">＋</view>
+        </view>
+      </view>
+      <view class="f" wx:if="{{!d.paused}}">
+        <text class="f-l">暂停</text>
+        <picker range="{{pauseOpts}}" range-key="name" bindchange="onPause">
+          <view class="in"><text class="{{pause?'':'ph'}}">{{pause ? '暂停 ' + pause + ' 个月' : '不暂停'}}</text><text class="arrow">›</text></view>
+        </picker>
+      </view>
+      <view class="f" wx:else>
+        <text class="f-l">提前恢复</text>
+        <view class="in"><text>现在就恢复使用</text><switch checked="{{resume}}" color="#36718c" bindchange="onResume" /></view>
+      </view>
+      <view class="f">
+        <text class="f-l"><text class="req">*</text>原因</text>
+        <view class="in"><input value="{{reason}}" placeholder="会记在操作日志里" bindinput="onReason" /></view>
+      </view>
+      <view class="note">{{d.pause_note}}</view>
+    </view>
+  </block>
+  <view class="sec" wx:if="{{d.used.length}}">最近使用</view>
+  <view class="card" wx:if="{{d.used.length}}">
+    <view class="li" wx:for="{{d.used}}" wx:key="*this"><view class="t2" style="margin:0">{{item}}</view></view>
+  </view>
+  <view class="foot" wx:if="{{d.can_edit}}"><view class="btn" bindtap="save">保存</view></view>
+</view>

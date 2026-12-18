@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "课程订单",
+  "navigationBarBackgroundColor": "#ffffff",
+  "backgroundColor": "#f3f7f8",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "search-bar": "/package-staff/components/search-bar/search-bar"
+  }
+}

@@ -23,7 +23,7 @@
       <view class="jspay_formdt">优惠码</view>
       <view class="jspay_formdd"><input class="jspay_forminp" type="text" placeholder="请输入优惠码" bindinput="youhuima" bindblur="CheckYouhuima" value="{{youhuima}}" /></view>
     </view>
-    <view class="jspay_formdl" wx:if="{{user==2}}">
+    <view class="jspay_formdl" wx:if="{{user>=2}}">
       <view class="jspay_formdt">{{buynickname}}</view>
       <view class="jspay_formdd"><input class="jspay_forminp" type="text" placeholder="用户ID" bindinput="buyid" bindblur="CheckBuyID" value="{{buyid}}" /></view>
     </view>

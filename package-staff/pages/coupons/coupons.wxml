@@ -1,0 +1,26 @@
+<view class="body">
+  <search-bar placeholder="搜优惠码" value="{{keyword}}" bind:search="onSearch" />
+  <view class="card">
+    <view class="li" wx:for="{{list}}" wx:key="id">
+      <view class="grow" data-i="{{index}}" bindtap="edit"><view class="t1">{{item.code}}</view><view class="t2">{{item.sub}} · {{item.used}}</view></view>
+      <switch checked="{{item.on}}" color="#36718c" data-i="{{index}}" bindchange="toggle" style="transform:scale(.8)" />
+    </view>
+    <view class="empty" wx:if="{{loaded && !list.length}}">没有优惠码</view>
+  </view>
+  <view class="more" wx:if="{{hasMore}}">加载中…</view>
+  <view class="note">{{note}}</view>
+  <view class="fab" bindtap="add">+</view>
+</view>
+<block wx:if="{{item}}">
+  <view class="mask" bindtap="close"></view>
+  <view class="sheet">
+    <view class="sheet-t">{{item.id ? '编辑优惠码' : '新建优惠码'}}</view>
+    <view class="f"><text class="f-l"><text class="req">*</text>优惠码（2-10 位字母或数字）</text><view class="in"><input value="{{item.youhuima}}" data-k="youhuima" bindinput="onField" maxlength="10" /></view></view>
+    <view class="two">
+      <view class="f"><text class="f-l">减多少（元）</text><view class="in"><input type="digit" value="{{item.money}}" data-k="money" bindinput="onField" /></view></view>
+      <view class="f"><text class="f-l">用在</text><picker range="{{types}}" range-key="name" data-k="type" data-list="types" bindchange="onPick"><view class="in">{{typeName}}<text class="arrow">›</text></view></picker></view>
+    </view>
+    <view class="f"><view class="in"><text>启用</text><switch checked="{{item.status==1}}" color="#36718c" data-k="status" bindchange="onField" /></view></view>
+    <view class="row" style="margin-top:12rpx"><view class="btn ghost" bindtap="close">取消</view><view class="btn" bindtap="save">保存</view></view>
+  </view>
+</block>

@@ -7,39 +7,94 @@ Page({
   /**
    * 生命周期函数--监听页面加载
    */
+  data: {
+    staffLevel: 0,
+    staffLabel: '',
+    staffOn: false,
+    dash: null,
+    manageOpen: false
+  },
   onLoad: function (options) {
-    wx.showLoading({ title: '加载中...'})
-
+  },
+  // 每次回到「我的」都重新拉：等级以服务器为准（被降级后开关自动关掉）
+  onShow: function () {
     app.editTabBar();
     var $this = this;
     var openid = wx.getStorageSync('openid')
     if(!openid){
-      var avatar = wx.getStorageSync('avatar')
-      var nickname = wx.getStorageSync('nickname')
+      wx.removeStorageSync('staff_mode')
+      app.editTabBar();
       $this.setData({
         avatar:"/images/userimg.jpg",
         nickname:"未登录",
         sign:"ta很懒，什么也没留下~",
         vipname:"普通会员",
-        config:app.globalData.config
+        config:app.globalData.config,
+        staffLevel: 0,
+        staffOn: false
       })
-      wx.hideLoading()
     }else{
+      if(!$this.data.user) wx.showLoading({ title: '加载中...'})
       app.util.json("user/info",{openid:openid}).then((res) => {
+        wx.hideLoading()
         if(res.data.errno==0){
+          var u = res.data.data
+          var level = parseInt(u.staff_level || 0)
+          var on = level >= 2 && wx.getStorageSync('staff_mode') == 1
+          if(level < 2) wx.removeStorageSync('staff_mode')
           $this.setData({
-            user:res.data.data,
-            avatar:res.data.data.avatar,
-            nickname:res.data.data.nickname,
-            sign:res.data.data.sign,
-            vipname:res.data.data.vipname,
+            user:u,
+            avatar:u.avatar,
+            nickname:u.nickname,
+            sign:u.sign,
+            vipname:u.vipname,
             config:app.globalData.config,
-            id:res.data.data.id
+            id:u.id,
+            staffLevel: level,
+            staffLabel: u.staff_label || '',
+            staffOn: on
           })
-          wx.hideLoading()
+          app.editTabBar();
+          if(on) $this.loadDash()
         }
       });
     }
+  },
+  // 员工工作台开关：存本机，下次打开保持
+  toggleStaff: function (e) {
+    var on = !!e.detail.value
+    if(on) wx.setStorageSync('staff_mode', 1)
+    else wx.removeStorageSync('staff_mode')
+    this.setData({ staffOn: on })
+    app.editTabBar()
+    if(on) this.loadDash()
+  },
+  loadDash: function () {
+    var $this = this
+    app.util.staff('staff.dashboard/index').then(function (d) {
+      if(d.errno == 0){
+        $this.setData({ dash: d.data })
+      } else if(d.errno == 403){
+        // 服务器说不是员工了：关掉开关
+        wx.removeStorageSync('staff_mode')
+        $this.setData({ staffOn: false, staffLevel: 0 })
+        app.editTabBar()
+        wx.showToast({ title: d.message || '没有权限', icon: 'none' })
+      } else if(d.errno != -1){
+        wx.showToast({ title: d.message || '加载失败', icon: 'none' })
+      }
+    })
+  },
+  toggleManage: function () {
+    this.setData({ manageOpen: !this.data.manageOpen })
+  },
+  go: function (e) {
+    var url = e.currentTarget.dataset.url
+    if(url) wx.navigateTo({ url: url })
+  },
+  onPullDownRefresh: function () {
+    if(this.data.staffOn) this.loadDash()
+    wx.stopPullDownRefresh()
   },
   iinfo:function(){
     var openid = wx.getStorageSync('openid')
@@ -104,12 +159,6 @@ Page({
 
   },
 
-  /**
-   * 生命周期函数--监听页面显示
-   */
-  onShow: function () {
-
-  },
 
   /**
    * 生命周期函数--监听页面隐藏
@@ -125,12 +174,6 @@ Page({
 
   },
 
-  /**
-   * 页面相关事件处理函数--监听用户下拉动作
-   */
-  onPullDownRefresh: function () {
-
-  },
 
   /**
    * 页面上拉触底事件的处理函数

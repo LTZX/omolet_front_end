@@ -1,0 +1,27 @@
+<view class="body">
+  <scroll-view scroll-x class="chips">
+    <view class="chip {{lid==t.id?'on':''}}" wx:for="{{teachers}}" wx:for-item="t" wx:key="id" data-id="{{t.id}}" bindtap="setTeacher">{{t.name}}</view>
+  </scroll-view>
+  <view class="card">
+    <view class="li" wx:for="{{list}}" wx:key="id" data-i="{{index}}" bindtap="edit">
+      <view class="grow"><view class="t1">{{item.label}}</view></view>
+      <text class="badge {{item.badge.tone}}">{{item.badge.text}}</text>
+      <view class="mv" style="color:#c9534f" wx:if="{{item.editable}}" data-i="{{index}}" catchtap="remove">删除</view>
+    </view>
+    <view class="empty" wx:if="{{!list.length}}">没有时段（只显示一周前到以后的）</view>
+  </view>
+  <view class="note">{{note}}</view>
+  <view class="fab" wx:if="{{lid}}" bindtap="add">+</view>
+</view>
+<block wx:if="{{item}}">
+  <view class="mask" bindtap="close"></view>
+  <view class="sheet">
+    <view class="sheet-t">{{item.id ? '改私教时段' : '加私教时段'}}</view>
+    <view class="f"><text class="f-l">日期</text><picker mode="date" value="{{item.date}}" data-k="date" bindchange="onField"><view class="in">{{item.date}}<text class="arrow">›</text></view></picker></view>
+    <view class="two">
+      <view class="f"><text class="f-l">开始</text><picker mode="time" value="{{item.start}}" data-k="start" bindchange="onField"><view class="in">{{item.start}}<text class="arrow">›</text></view></picker></view>
+      <view class="f"><text class="f-l">结束</text><picker mode="time" value="{{item.end}}" data-k="end" bindchange="onField"><view class="in">{{item.end}}<text class="arrow">›</text></view></picker></view>
+    </view>
+    <view class="row" style="margin-top:12rpx"><view class="btn ghost" bindtap="close">取消</view><view class="btn" bindtap="save">保存</view></view>
+  </view>
+</block>

@@ -1,0 +1,16 @@
+<view class="body">
+  <view class="warn" wx:if="{{uid}}">要替「{{name}}」下单：他的用户 ID 是 {{uid}}，已复制。到付款页「用户ID」一栏粘贴。</view>
+  <view class="card">
+    <view class="t1">怎么替顾客下单</view>
+    <view class="t3">1. 从下面进入正常的预约页，选好时段 / 课程 / 活动。</view>
+    <view class="t3">2. 付款页最下面有「用户ID」一栏（只有员工能看到），填顾客的用户 ID，会显示他的昵称。</view>
+    <view class="t3">3. 可以用顾客的会员卡付；订单算在顾客名下。</view>
+    <view class="t3">用户 ID 在「用户」里搜他的昵称或手机号就能看到。</view>
+  </view>
+  <view class="card">
+    <view class="li" wx:for="{{links}}" wx:key="url" data-url="{{item.url}}" bindtap="go">
+      <view class="grow"><view class="t1">{{item.name}}</view><view class="t2">{{item.sub}}</view></view>
+      <text class="arrow">›</text>
+    </view>
+  </view>
+</view>

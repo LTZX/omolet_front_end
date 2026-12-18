@@ -1,0 +1,11 @@
+<view class="body has-foot">
+  <view class="card">
+    <view class="li" wx:for="{{list}}" wx:key="id" data-i="{{index}}" bindtap="rename">
+      <view class="grow"><view class="t1">{{item.name}}</view><view class="t2">{{item.sub}}</view></view>
+      <text class="arrow">改名 ›</text>
+    </view>
+    <view class="empty" wx:if="{{!list.length}}">还没有门锁</view>
+  </view>
+  <view class="note">{{note}}</view>
+  <view class="foot"><view class="btn" bindtap="sync">从门锁平台同步</view></view>
+</view>

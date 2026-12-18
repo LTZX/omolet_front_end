@@ -1,0 +1,17 @@
+<view class="body">
+  <view class="card" wx:for="{{stores}}" wx:for-item="s" wx:key="id">
+    <view class="row">
+      <view class="grow"><view class="t1">{{s.title}}</view></view>
+      <view class="btn sm ghost" wx:if="{{s.door_pwd}}" data-k="s{{s.id}}" bindtap="toggle">{{shown['s'+s.id] ? '大门 ' + s.door_pwd : '大门密码'}}</view>
+    </view>
+    <view class="li" wx:for="{{s.doors}}" wx:key="room_id">
+      <view class="grow">
+        <view class="t1">{{item.name}}</view>
+        <view class="t2">{{item.sub}}</view>
+        <view class="t2" wx:if="{{item.has_lock && item.lock_pwd!='0' && item.lock_pwd}}" data-k="r{{item.room_id}}" catchtap="toggle" style="color:#36718c">{{shown['r'+item.room_id] ? '门锁密码 ' + item.lock_pwd : '点这里看门锁密码'}}</view>
+      </view>
+      <view class="btn sm {{item.has_lock?'':'off'}}" data-id="{{item.room_id}}" data-name="{{item.name}}" data-lock="{{item.has_lock}}" bindtap="unlock">开门</view>
+    </view>
+  </view>
+  <view class="note">{{note}}</view>
+</view>

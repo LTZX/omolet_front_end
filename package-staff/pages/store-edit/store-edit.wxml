@@ -1,0 +1,23 @@
+<view class="body has-foot" wx:if="{{item}}">
+  <view class="f"><text class="f-l"><text class="req">*</text>门店名</text><view class="in"><input value="{{item.name}}" data-k="name" bindinput="onField" /></view></view>
+  <view class="f"><text class="f-l"><text class="req">*</text>地址</text><view class="in"><input value="{{item.address}}" data-k="address" bindinput="onField" /></view></view>
+  <view class="two">
+    <view class="f"><text class="f-l">纬度（导航用）</text><view class="in"><input type="digit" value="{{item.weidu}}" data-k="weidu" bindinput="onField" placeholder="如 30.55" /></view></view>
+    <view class="f"><text class="f-l">经度</text><view class="in"><input type="digit" value="{{item.jingdu}}" data-k="jingdu" bindinput="onField" placeholder="如 114.33" /></view></view>
+  </view>
+  <view class="note">经纬度可以在腾讯地图网页版右键「坐标拾取」查。</view>
+  <view class="two">
+    <view class="f"><text class="f-l">电话</text><view class="in"><input type="number" value="{{item.mobile}}" data-k="mobile" bindinput="onField" /></view></view>
+    <view class="f"><text class="f-l">大门密码</text><view class="in"><input value="{{item.door_pwd}}" data-k="door_pwd" bindinput="onField" maxlength="6" /></view></view>
+  </view>
+  <view class="f"><text class="f-l">门店图</text>
+    <view class="pics">
+      <view class="pic" wx:if="{{item.image}}"><image src="{{item.image}}" mode="aspectFill" /><view class="pic-x" bindtap="clearImg">×</view></view>
+      <view class="pic-add" wx:else bindtap="upImg">+</view>
+    </view>
+  </view>
+  <view class="f"><text class="f-l">门店介绍</text><view class="in" data-k="intro" data-t="门店介绍" bindtap="rich"><text class="{{item.intro?'':'ph'}}">{{introText || '点这里编辑图文'}}</text><text class="arrow">›</text></view></view>
+  <view class="f"><text class="f-l">注意事项</text><view class="in" data-k="attention" data-t="注意事项" bindtap="rich"><text class="{{item.attention?'':'ph'}}">{{attentionText || '点这里编辑图文'}}</text><text class="arrow">›</text></view></view>
+  <view class="f"><view class="in"><text>营业中</text><switch checked="{{item.status==1}}" color="#36718c" data-k="status" bindchange="onField" /></view></view>
+  <view class="foot"><view class="btn" bindtap="save">保存</view></view>
+</view>

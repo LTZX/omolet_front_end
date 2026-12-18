@@ -1,0 +1,25 @@
+<view class="body has-foot" wx:if="{{d}}">
+  <view class="card">
+    <view class="t1">{{d.title}}</view>
+    <view class="t2">{{d.sub}}</view>
+    <view class="t3">{{d.count}}<text wx:if="{{d.per_card}}"> · {{d.per_card}}</text></view>
+  </view>
+  <view class="card">
+    <view class="li" wx:for="{{d.list}}" wx:key="orderid">
+      <image class="av" wx:if="{{item.avatar}}" src="{{item.avatar}}" />
+      <view class="av" wx:else></view>
+      <view class="grow" data-url="{{item.uid ? '/package-staff/pages/user/user?id=' + item.uid : ''}}" bindtap="go">
+        <view class="t1">{{item.nickname}} <text class="badge {{item.badge.tone}}">{{item.badge.text}}</text></view>
+        <view class="t2">{{item.pay}}</view>
+      </view>
+      <view class="btn sm danger" wx:if="{{item.can_cancel}}" data-id="{{item.orderid}}" data-name="{{item.nickname}}" bindtap="cancel">取消</view>
+      <view class="btn sm ghost" wx:if="{{item.can_activate}}" data-id="{{item.orderid}}" data-name="{{item.nickname}}" bindtap="activate">恢复</view>
+    </view>
+    <view class="empty" wx:if="{{!d.list.length}}">还没有人报名</view>
+  </view>
+  <view class="note">取消会退回会员卡次数、名额放回；微信支付的钱要在商户后台退款。</view>
+  <view class="foot">
+    <view class="btn ghost" bindtap="copy">复制名单</view>
+    <view class="btn" data-url="{{d.proxy_url}}" bindtap="go">替顾客报名</view>
+  </view>
+</view>

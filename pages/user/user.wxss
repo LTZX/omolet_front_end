@@ -28,3 +28,39 @@
 .userbottom text{color: #888; padding-right: 10rpx;}
 .fuzibtn{display: inline-block; color: #2ecc71; padding-left: 5rpx;}
 /* .mymenu text { margin-left: 10rpx; margin-bottom: 20rpx; } */
+/* 员工工作台（开关卡 + 打开后的工作台），配色：店蓝 #36718c、浅蓝 #eaf3f7、奶黄 #fbf5df */
+.user_name text.stf-badge{background: #ecdc99; color: #6b5512; font-weight: bold;}
+.stf-switch{margin: 0 28rpx 24rpx; background: #fff; border-radius: 28rpx; padding: 26rpx 28rpx; display: flex; align-items: center; box-shadow: 0 4rpx 20rpx rgba(31,45,51,.08);}
+.stf-switch-ic{width: 80rpx; height: 80rpx; border-radius: 22rpx; background: #eaf3f7; color: #36718c; font-size: 40rpx; line-height: 80rpx; text-align: center; margin-right: 22rpx;}
+.stf-switch-txt{flex: 1; min-width: 0;}
+.stf-switch-t{font-size: 30rpx; font-weight: bold; color: #1f2d33;}
+.stf-switch-s{font-size: 23rpx; color: #93a3aa; margin-top: 4rpx; line-height: 32rpx;}
+.stf{padding: 0 28rpx; background: #f3f7f8; padding-top: 4rpx; padding-bottom: 4rpx;}
+.stf-kpis{display: flex; flex-wrap: wrap; justify-content: space-between; margin-top: 20rpx;}
+.stf-kpi{width: 48.5%; box-sizing: border-box; background: #fff; border-radius: 28rpx; padding: 24rpx 28rpx; margin-bottom: 20rpx;}
+.stf-k{font-size: 24rpx; color: #93a3aa;}
+.stf-n{font-size: 52rpx; font-weight: bold; color: #36718c; line-height: 70rpx;}
+.stf-n text{font-size: 24rpx; color: #93a3aa; font-weight: normal; margin-left: 6rpx;}
+.stf-sec{font-size: 25rpx; color: #5d6f77; font-weight: bold; margin: 24rpx 8rpx 16rpx;}
+.stf-tiles{display: flex; flex-wrap: wrap; background: #fff; border-radius: 28rpx; padding: 24rpx 0 4rpx; margin-bottom: 20rpx;}
+.stf-tile{width: 25%; display: flex; flex-direction: column; align-items: center; font-size: 24rpx; color: #1f2d33; margin-bottom: 20rpx;}
+.stf-ic{width: 80rpx; height: 80rpx; border-radius: 24rpx; background: #eaf3f7; color: #36718c; font-size: 38rpx; line-height: 80rpx; text-align: center; margin-bottom: 10rpx;}
+.stf-ic.warm{background: #fbf5df; color: #b7862b;}
+.stf-fold{display: flex; align-items: center; justify-content: space-between; background: #fff; border-radius: 28rpx; padding: 26rpx 28rpx; margin-bottom: 20rpx;}
+.stf-fold-t{font-size: 27rpx; font-weight: bold; color: #1f2d33;}
+.stf-fold-a{font-size: 24rpx; color: #93a3aa;}
+.stf-card{background: #fff; border-radius: 28rpx; padding: 8rpx 28rpx 12rpx; overflow: hidden;}
+.stf-empty{font-size: 26rpx; color: #93a3aa; padding: 30rpx 0; text-align: center;}
+.stf-day{font-size: 24rpx; font-weight: bold; color: #36718c; background: #eaf3f7; margin: 12rpx -28rpx 0; padding: 12rpx 28rpx;}
+.stf-slot{display: flex; align-items: flex-start; padding: 20rpx 0; border-top: 2rpx solid #edf2f4;}
+.stf-day + .stf-slot{border-top: 0;}
+.stf-tm{width: 120rpx; font-weight: bold; font-size: 30rpx; color: #1f2d33; line-height: 40rpx;}
+.stf-tm text{display: block; font-size: 22rpx; color: #93a3aa; font-weight: normal; margin-top: 4rpx;}
+.stf-grow{flex: 1; min-width: 0;}
+.stf-t1{font-size: 28rpx; font-weight: bold; color: #1f2d33; line-height: 40rpx;}
+.stf-t2{font-size: 23rpx; color: #93a3aa; margin-top: 4rpx; line-height: 32rpx;}
+.stf-badge2{font-size: 22rpx; padding: 2rpx 16rpx; border-radius: 20rpx; background: #eaf3f7; color: #36718c; font-weight: bold; white-space: nowrap; line-height: 36rpx;}
+.stf-badge2.g{background: #e6f4ec; color: #3f9a6b;}
+.stf-badge2.n{background: #eef1f2; color: #5d6f77;}
+.stf-badge2.a{background: #faf1dc; color: #b7862b;}
+.stf-spacer{height: 160rpx;}

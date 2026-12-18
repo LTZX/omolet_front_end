@@ -39,5 +39,45 @@
     "navigationBarTextStyle": "black"
   },
   "style": "v2",
-  "sitemapLocation": "sitemap.json"
+  "sitemapLocation": "sitemap.json",
+  "subPackages": [
+    {
+      "root": "package-staff",
+      "name": "staff",
+      "pages": [
+        "pages/activity-edit/activity-edit",
+        "pages/ads/ads",
+        "pages/advice/advice",
+        "pages/card/card",
+        "pages/card-type-edit/card-type-edit",
+        "pages/card-types/card-types",
+        "pages/cards/cards",
+        "pages/coupons/coupons",
+        "pages/course-admin/course-admin",
+        "pages/course-edit/course-edit",
+        "pages/courses/courses",
+        "pages/doors/doors",
+        "pages/locks/locks",
+        "pages/logs/logs",
+        "pages/notice-edit/notice-edit",
+        "pages/presets/presets",
+        "pages/proxy/proxy",
+        "pages/rich-edit/rich-edit",
+        "pages/room-admin/room-admin",
+        "pages/room-edit/room-edit",
+        "pages/room-order/room-order",
+        "pages/rooms/rooms",
+        "pages/roster/roster",
+        "pages/sijiao-times/sijiao-times",
+        "pages/staff/staff",
+        "pages/store-edit/store-edit",
+        "pages/stores/stores",
+        "pages/tags/tags",
+        "pages/teachers/teachers",
+        "pages/times/times",
+        "pages/user/user",
+        "pages/users/users"
+      ]
+    }
+  ]
 }

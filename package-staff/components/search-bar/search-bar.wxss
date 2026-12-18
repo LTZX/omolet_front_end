@@ -1,0 +1,5 @@
+.sb{height: 76rpx; background: #fff; border-radius: 38rpx; display: flex; align-items: center; padding: 0 12rpx 0 28rpx; border: 2rpx solid #e3eaed; margin-bottom: 20rpx;}
+.sb-ic{color: #93a3aa; font-size: 32rpx; margin-right: 12rpx;}
+.sb-in{flex: 1; font-size: 28rpx; color: #1f2d33; height: 76rpx;}
+.sb-ph{color: #93a3aa;}
+.sb-x{width: 56rpx; height: 56rpx; line-height: 52rpx; text-align: center; font-size: 36rpx; color: #93a3aa;}

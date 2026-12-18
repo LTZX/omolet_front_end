@@ -1,0 +1,34 @@
+<view class="body">
+  <view class="seg">
+    <view class="seg-i on">教室时段</view>
+    <view class="seg-i" data-url="/package-staff/pages/sijiao-times/sijiao-times" bindtap="go">私教时段</view>
+  </view>
+  <scroll-view scroll-x class="chips">
+    <view class="chip {{roomId==r.id?'on':''}}" wx:for="{{rooms}}" wx:for-item="r" wx:key="id" data-id="{{r.id}}" bindtap="setRoom">{{r.name}}</view>
+  </scroll-view>
+  <view class="card">
+    <view class="li" wx:for="{{list}}" wx:key="id">
+      <view class="grow" data-i="{{index}}" bindtap="edit"><view class="t1">{{item.title}}</view><view class="t2">{{item.sub}}</view></view>
+      <switch checked="{{item.on}}" color="#36718c" data-i="{{index}}" bindchange="toggle" style="transform:scale(.8)" />
+    </view>
+    <view class="empty" wx:if="{{!list.length}}">这间教室还没有时段</view>
+  </view>
+  <view class="note">{{note}}</view>
+  <view class="fab" bindtap="add">+</view>
+</view>
+<block wx:if="{{item}}">
+  <view class="mask" bindtap="close"></view>
+  <view class="sheet">
+    <view class="sheet-t">{{item.id ? '编辑时段' : '加时段'}}</view>
+    <view class="two">
+      <view class="f"><text class="f-l">开始</text><picker mode="time" value="{{item.start}}" data-k="start" bindchange="onField"><view class="in">{{item.start}}<text class="arrow">›</text></view></picker></view>
+      <view class="f"><text class="f-l">结束</text><picker mode="time" value="{{item.end}}" data-k="end" bindchange="onField"><view class="in">{{item.end}}<text class="arrow">›</text></view></picker></view>
+    </view>
+    <view class="f"><text class="f-l">属于</text><picker range="{{labels}}" range-key="name" data-k="label" data-list="labels" bindchange="onPick"><view class="in">{{labelName}}<text class="arrow">›</text></view></picker></view>
+    <view class="two">
+      <view class="f"><text class="f-l">周中价（元）</text><view class="in"><input type="digit" value="{{item.zhouzhong}}" data-k="zhouzhong" bindinput="onField" /></view></view>
+      <view class="f"><text class="f-l">周末价（元）</text><view class="in"><input type="digit" value="{{item.zhoumo}}" data-k="zhoumo" bindinput="onField" /></view></view>
+    </view>
+    <view class="row" style="margin-top:12rpx"><view class="btn ghost" bindtap="close">取消</view><view class="btn" bindtap="save">保存</view></view>
+  </view>
+</block>

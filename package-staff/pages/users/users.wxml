@@ -1,0 +1,17 @@
+<view class="body">
+  <search-bar placeholder="搜昵称、手机号或用户 ID" value="{{keyword}}" bind:search="onSearch" />
+  <view class="card" wx:if="{{list.length}}">
+    <view class="li" wx:for="{{list}}" wx:key="id" data-url="/package-staff/pages/user/user?id={{item.id}}" bindtap="go">
+      <image class="av" wx:if="{{item.avatar}}" src="{{item.avatar}}" lazy-load />
+      <view class="av" wx:else></view>
+      <view class="grow">
+        <view class="t1">{{item.nickname}}</view>
+        <view class="t2">{{item.sub}}</view>
+      </view>
+      <text class="arrow">›</text>
+    </view>
+  </view>
+  <view class="empty" wx:if="{{!keyword}}">输入昵称、手机号或用户 ID 搜索</view>
+  <view class="empty" wx:elif="{{loaded && !list.length}}">没找到</view>
+  <view class="more" wx:if="{{hasMore && list.length}}">加载中…</view>
+</view>

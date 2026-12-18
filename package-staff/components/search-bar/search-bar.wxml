@@ -1,0 +1,5 @@
+<view class="sb">
+  <text class="sb-ic">⌕</text>
+  <input class="sb-in" value="{{text}}" placeholder="{{placeholder}}" placeholder-class="sb-ph" confirm-type="search" bindinput="onInput" bindconfirm="onConfirm" />
+  <view class="sb-x" wx:if="{{text}}" catchtap="onClear">×</view>
+</view>
