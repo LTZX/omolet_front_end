@@ -20,6 +20,7 @@
       <view class="f"><text class="f-l">减多少（元）</text><view class="in"><input type="digit" value="{{item.money}}" data-k="money" bindinput="onField" /></view></view>
       <view class="f"><text class="f-l">用在</text><picker range="{{types}}" range-key="name" data-k="type" data-list="types" bindchange="onPick"><view class="in">{{typeName}}<text class="arrow">›</text></view></picker></view>
     </view>
+    <view class="f"><text class="f-l"><text class="req">*</text>可用人数（最多几个人能用，每人一次）</text><view class="in"><input type="number" value="{{item.num}}" data-k="num" bindinput="onField" /></view></view>
     <view class="f"><view class="in"><text>启用</text><switch checked="{{item.status==1}}" color="#36718c" data-k="status" bindchange="onField" /></view></view>
     <view class="row" style="margin-top:12rpx"><view class="btn ghost" bindtap="close">取消</view><view class="btn" bindtap="save">保存</view></view>
   </view>
