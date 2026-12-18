@@ -10,7 +10,7 @@
   </view>
   <view class="warn" wx:if="{{d.blacklist}}">拉黑原因：{{d.blacklist_reason}}</view>
   <view class="row" style="margin-bottom:20rpx">
-    <view class="btn ghost" wx:if="{{d.mobile}}" bindtap="call">打电话</view>
+    <view class="btn ghost" wx:if="{{d.can_call}}" bindtap="call">打电话</view>
     <view class="btn ghost" bindtap="proxy">替他代订</view>
   </view>
   <view class="sec">有效会员卡</view>
