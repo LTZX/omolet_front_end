@@ -15,7 +15,7 @@
     <view class="stf-switch-ic">▦</view>
     <view class="stf-switch-txt">
       <view class="stf-switch-t">员工工作台</view>
-      <view class="stf-switch-s">{{staffOn ? '已开启 · 关掉回到我的主页' : '打开后这一页换成工作台'}}</view>
+      <view class="stf-switch-s">{{staffOn ? '已开启 · 关掉回到「我的」' : '打开后这一页换成工作台'}}</view>
     </view>
     <switch checked="{{staffOn}}" color="#36718c" bindchange="toggleStaff"/>
   </view>

@@ -1,4 +1,4 @@
-<!-- 主页（A）：轮播、公告、我的近期（登录且有才出）、4 宫格、门店教室、近期课程、活动和约舞 -->
+<!-- 主页（A）：轮播、公告、我的近期（登录且有才出）、4 宫格、门店教室、近期课程、活动和约舞、老师 -->
 <view class="container hm" style="padding-bottom: {{tabBar.bottom}}px;">
   <loading hidden="{{hideLoading}}">加载中...</loading>
   <view class="banner" wx:if="{{ad.length}}">
@@ -37,19 +37,21 @@
     <navigator class="gi" hover-class="none" url="/pages/article/article?id=9"><view class="gic">➤</view>店铺路线</navigator>
   </view>
 
-  <view class="hcard store" wx:for="{{stores}}" wx:for-item="st" wx:key="id">
-    <navigator class="st-h" hover-class="none" url="/pages/jslist/jslist?store_id={{st.id}}">
-      <view class="st-g"><view class="st-n">{{st.name}}</view><view class="st-a">{{st.address}}</view></view>
-      <view class="hbtn">立即预约</view>
-    </navigator>
-    <scroll-view scroll-x class="rooms" enhanced show-scrollbar="{{false}}">
-      <navigator class="room" hover-class="none" wx:for="{{st.rooms}}" wx:key="id" url="/pages/jsdetail/jsdetail?store_id={{st.id}}&room_id={{item.id}}">
-        <image class="room-im" src="{{item.image}}" mode="aspectFill"></image>
-        <view class="room-n">{{item.roomname}}</view>
-        <view class="room-s" wx:if="{{item.typename}}">{{item.typename}}</view>
+  <!-- 每个门店一栏：和下面几栏一样是「标题 + 横拉卡片」 -->
+  <block wx:for="{{stores}}" wx:for-item="st" wx:key="id">
+    <view class="hsec">{{st.name}}<navigator class="hmore" hover-class="none" url="/pages/jslist/jslist?store_id={{st.id}}">立即预约 ›</navigator></view>
+    <view class="hsub" wx:if="{{st.address}}">{{st.address}}</view>
+    <scroll-view scroll-x class="hs" enhanced show-scrollbar="{{false}}">
+      <navigator class="cc sm" hover-class="none" wx:for="{{st.rooms}}" wx:key="id" url="/pages/jsdetail/jsdetail?store_id={{st.id}}&room_id={{item.id}}">
+        <image class="cc-im" src="{{item.image}}" mode="aspectFill" wx:if="{{item.image}}"></image>
+        <view class="cc-im ph" wx:else>⌂</view>
+        <view class="cc-t">
+          <view class="cc-n">{{item.roomname}}</view>
+          <view class="cc-s">{{item.typename}}</view>
+        </view>
       </navigator>
     </scroll-view>
-  </view>
+  </block>
 
   <block wx:if="{{courses.length}}">
     <view class="hsec">近期课程<text class="hmore" bindtap="goCourses">全部 ›</text></view>
@@ -66,18 +68,6 @@
     </scroll-view>
   </block>
 
-  <block wx:if="{{teachers.length}}">
-    <view class="hsec">老师</view>
-    <scroll-view scroll-x class="hs" enhanced show-scrollbar="{{false}}">
-      <view class="tc" wx:for="{{teachers}}" wx:key="id" data-url="{{item.url}}" bindtap="go">
-        <image class="tc-im" src="{{item.image}}" mode="aspectFill" wx:if="{{item.image}}" lazy-load></image>
-        <view class="tc-im ph" wx:else>{{item.name[0]}}</view>
-        <view class="tc-n"><text class="htag a" wx:if="{{item.tag}}">{{item.tag}}</text>{{item.name}}</view>
-        <view class="tc-s" wx:if="{{item.tags}}">{{item.tags}}</view>
-      </view>
-    </scroll-view>
-  </block>
-
   <block wx:if="{{acts.list.length}}">
     <view class="hsec">{{acts.title}}<text class="hmore" bindtap="goActs">全部 ›</text></view>
     <scroll-view scroll-x class="hs" enhanced show-scrollbar="{{false}}">
@@ -89,6 +79,18 @@
           <view class="cc-s">{{item.when}}</view>
         </view>
       </navigator>
+    </scroll-view>
+  </block>
+
+  <block wx:if="{{teachers.length}}">
+    <view class="hsec">老师</view>
+    <scroll-view scroll-x class="hs" enhanced show-scrollbar="{{false}}">
+      <view class="tc" wx:for="{{teachers}}" wx:key="id" data-url="{{item.url}}" bindtap="go">
+        <image class="tc-im" src="{{item.image}}" mode="aspectFill" wx:if="{{item.image}}" lazy-load></image>
+        <view class="tc-im ph" wx:else>{{item.name[0]}}</view>
+        <view class="tc-n"><text class="htag a" wx:if="{{item.tag}}">{{item.tag}}</text>{{item.name}}</view>
+        <view class="tc-s">{{item.tags}}</view>
+      </view>
     </scroll-view>
   </block>
   <view class="hfoot"></view>

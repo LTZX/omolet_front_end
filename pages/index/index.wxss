@@ -27,17 +27,7 @@ page{padding-bottom:100rpx;background:#f6f8f9}
 .grid{display:flex;margin:20rpx 28rpx 0;background:#fff;border-radius:24rpx;padding:24rpx 0}
 .gi{flex:1;text-align:center;font-size:24rpx;color:#333}
 .gic{width:80rpx;height:80rpx;line-height:80rpx;border-radius:24rpx;margin:0 auto 10rpx;background:#e3f0f6;color:#36718c;font-size:36rpx}
-.store{margin-top:24rpx}
-.st-h{display:flex;align-items:center;padding:24rpx 24rpx 0}
-.st-g{flex:1;min-width:0}
-.st-n{font-size:30rpx;font-weight:bold}
-.st-a{font-size:23rpx;color:#888;margin-top:6rpx;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hbtn{flex:none;padding:12rpx 28rpx;border-radius:40rpx;font-size:26rpx;font-weight:bold;color:#fff;background:linear-gradient(to right,#accedf,#92c5df)}
-.rooms{white-space:nowrap;padding:20rpx 24rpx 24rpx;box-sizing:border-box}
-.room{display:inline-block;width:240rpx;margin-right:16rpx;vertical-align:top;white-space:normal}
-.room-im{width:240rpx;height:160rpx;border-radius:16rpx;background:#e3f0f6}
-.room-n{font-size:24rpx;margin-top:8rpx;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.room-s{font-size:21rpx;color:#8aa}
+.hsub{margin:-8rpx 28rpx 16rpx;font-size:23rpx;color:#888;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hs{white-space:nowrap;padding:0 28rpx;box-sizing:border-box}
 .cc{display:inline-block;width:400rpx;margin-right:20rpx;background:#fff;border-radius:24rpx;overflow:hidden;vertical-align:top;white-space:normal}
 .cc.sm{width:300rpx}
@@ -45,12 +35,12 @@ page{padding-bottom:100rpx;background:#f6f8f9}
 .cc-im.ph{text-align:center;line-height:192rpx;color:#8bc0db;font-size:56rpx}
 .cc-t{padding:16rpx 20rpx 20rpx}
 .cc-n{font-size:26rpx;font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cc-s{font-size:22rpx;color:#888;margin-top:6rpx;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-/* 老师：竖版头像卡，私教的点进私教页 */
-.tc{display:inline-block;width:200rpx;margin-right:20rpx;vertical-align:top;white-space:normal}
-.tc-im{width:200rpx;height:250rpx;border-radius:24rpx;display:block;background:#e3f0f6}
+.cc-s{font-size:22rpx;color:#888;margin-top:6rpx;min-height:40rpx;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 老师：竖版头像卡，和其他栏一样是白卡片；私教的点进私教页 */
+.tc{display:inline-block;width:200rpx;margin-right:20rpx;vertical-align:top;white-space:normal;background:#fff;border-radius:24rpx;overflow:hidden;padding-bottom:18rpx}
+.tc-im{width:200rpx;height:250rpx;display:block;background:#e3f0f6}
 .tc-im.ph{text-align:center;line-height:250rpx;color:#6fa6c0;font-size:64rpx;font-weight:bold}
-.tc-n{font-size:26rpx;font-weight:bold;margin-top:12rpx;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tc-s{font-size:22rpx;color:#888;margin-top:4rpx;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tc-n{font-size:26rpx;font-weight:bold;margin:14rpx 16rpx 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tc-s{font-size:22rpx;color:#888;margin:4rpx 16rpx 0;min-height:40rpx;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cc-p{color:#e0794f;font-weight:bold;font-size:25rpx}
 .hfoot{height:40rpx}
