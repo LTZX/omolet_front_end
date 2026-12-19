@@ -1,4 +1,5 @@
 <view class="container">
+  <page-state state="{{ps}}" msg="{{psMsg}}" fatal="{{psFatal}}" bind:retry="psRetry" bind:cancel="psCancel" />
   <view class="ydjsinfo" bindtap="fhbtn">
     <view class="ydjsinfo_dt">{{list.roomname}}（{{list.typename}}）</view>
     <view class="ydjsinfo_dd">{{list.address}}</view>

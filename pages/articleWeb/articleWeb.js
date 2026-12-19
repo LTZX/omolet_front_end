@@ -1,5 +1,5 @@
 const app = getApp()
-Page({
+Page(app.util.page({
   /**
    * 页面的初始数据
    */
@@ -10,15 +10,12 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad: function () {
-    app.util.json("Home/article",{id:0}).then((res) => {
-      if(res.data.errno==0){
-        this.setData({
-          link:res.data.data.content
-        })
-      }else{
-        app.util.fail(res);
-      }
-    });
+    var $this = this
+    app.util.boot(this, function () {
+      return app.util.get($this, "Home/article", {id:0}).then(function (d) {
+        $this.setData({ link:d.content })
+      })
+    })
   },
   /**
    * 生命周期函数--监听页面初次渲染完成
@@ -56,4 +53,4 @@ Page({
   onReachBottom: function () {
 
   }
-})
+}))

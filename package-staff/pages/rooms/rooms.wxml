@@ -1,3 +1,4 @@
+<page-state state="{{ps}}" msg="{{psMsg}}" fatal="{{psFatal}}" bind:retry="psRetry" bind:cancel="psCancel" />
 <view class="body">
   <search-bar placeholder="搜昵称或单号" value="{{keyword}}" bind:search="onSearch" />
   <scroll-view scroll-x enhanced show-scrollbar="{{false}}" class="chips">

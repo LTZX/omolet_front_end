@@ -1,6 +1,6 @@
 var S = require('../../utils/staff.js')
 
-Page({
+Page(S.page({
   data: { type: 'kecheng', tab: 'upcoming', keyword: '', tabs: [], list: [], hasMore: true },
   onLoad: function (o) {
     var type = o.type === 'activity' ? 'activity' : 'kecheng'
@@ -18,4 +18,4 @@ Page({
   onSearch: function (e) { this.setData({ keyword: e.detail.value }); this.reload() },
   setTab: function (e) { this.setData({ tab: e.currentTarget.dataset.k }); this.reload() },
   go: S.go
-})
+}))

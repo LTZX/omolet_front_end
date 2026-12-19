@@ -1,3 +1,4 @@
+<page-state state="{{ps}}" msg="{{psMsg}}" fatal="{{psFatal}}" bind:retry="psRetry" bind:cancel="psCancel" />
 <view class="body {{sorting?'has-foot':'has-fab'}}">
   <scroll-view scroll-x enhanced show-scrollbar="{{false}}" class="chips" wx:if="{{!sorting}}">
     <view class="chip {{cate==c.id?'on':''}}" wx:for="{{cates}}" wx:for-item="c" wx:key="id" data-id="{{c.id}}" bindtap="setCate">{{c.name}}</view>

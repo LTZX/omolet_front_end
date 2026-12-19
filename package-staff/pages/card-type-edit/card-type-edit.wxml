@@ -1,3 +1,4 @@
+<page-state state="{{ps}}" msg="{{psMsg}}" fatal="{{psFatal}}" bind:retry="psRetry" bind:cancel="psCancel" />
 <view class="body has-foot" wx:if="{{item}}">
   <view class="f"><text class="f-l"><text class="req">*</text>卡名</text><view class="in"><input value="{{item.alias}}" data-k="alias" bindinput="onField" /></view></view>
   <view class="f"><text class="f-l"><text class="req">*</text>分类（决定能订什么）</text><picker range="{{cates}}" range-key="name" data-k="cateid" data-list="cateOpts" bindchange="onPick"><view class="in"><text class="{{cateName?'':'ph'}}">{{cateName || '请选'}}</text><text class="arrow">›</text></view></picker></view>

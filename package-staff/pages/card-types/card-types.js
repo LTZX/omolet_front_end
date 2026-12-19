@@ -1,6 +1,6 @@
 var S = require('../../utils/staff.js')
 
-Page({
+Page(S.page({
   data: { cate: 0, cates: [], list: [], note: '', sorting: false },
   onLoad: function () { this.load() },
   onShow: function () { if (this.data.cates.length && S.takeDirty()) this.load() },
@@ -27,4 +27,4 @@ Page({
     var $this = this
     S.act('staff.cards/typesort', { ids: this.data.list.map(function (x) { return x.id }).join(',') }).then(function (ok) { if (ok) { $this.setData({ sorting: false }); $this.load() } })
   }
-})
+}))

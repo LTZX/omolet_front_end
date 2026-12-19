@@ -1,6 +1,6 @@
 var S = require('../../utils/staff.js')
 
-Page({
+Page(S.page({
   data: { item: null, cates: [], cateOpts: [], units: [], css: [], cur: 0 },
   alertOnEdit: true, // 改过没保存，返回前提示（见 S.dirty）
   onLoad: function (o) {
@@ -27,4 +27,4 @@ Page({
     if (!it.alias) { S.toast('请填卡名'); return }
     S.act('staff.cards/typesave', it).then(function (d) { if (d) wx.navigateBack() })
   }
-})
+}))

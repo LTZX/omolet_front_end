@@ -1,6 +1,6 @@
 var S = require('../../utils/staff.js')
 
-Page({
+Page(S.page({
   data: { kind: 'interest', list: [], note: '', item: null },
   onLoad: function () { this.load() },
   load: function () { var $this = this; return S.load('staff.content/tags', { kind: this.data.kind }).then(function (d) { if (d) $this.setData({ list: d.list, note: d.note }) }) },
@@ -17,4 +17,4 @@ Page({
     var i = e.currentTarget.dataset.i, it = this.data.list[i], on = e.detail.value, $this = this
     S.act('staff.content/tagtoggle', { kind: this.data.kind, id: it.id, on: on ? 1 : 0 }).then(function (ok) { var s = {}; s['list[' + i + '].on'] = ok ? on : !on; $this.setData(s) })
   }
-})
+}))

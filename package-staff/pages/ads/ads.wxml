@@ -1,3 +1,4 @@
+<page-state state="{{ps}}" msg="{{psMsg}}" fatal="{{psFatal}}" bind:retry="psRetry" bind:cancel="psCancel" />
 <view class="body has-fab">
   <view class="seg">
     <view class="seg-i {{tab=='ad'?'on':''}}" data-k="ad" bindtap="setTab">首页广告</view>

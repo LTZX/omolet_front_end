@@ -1,5 +1,5 @@
 <view class="container" style="padding-bottom: {{tabBar.bottom}}px;">
-  <loading hidden="{{hideLoading}}">加载中...</loading>
+  <page-state state="{{ps}}" msg="{{psMsg}}" fatal="{{psFatal}}" bind:retry="psRetry" bind:cancel="psCancel" tabbar bottom="{{tabBar.bottom}}" />
     <view class="yday">
       <scroll-view class="ydaybox" scroll-x style='width: 100%'>
         <block wx:for="{{dates}}" wx:key="k">

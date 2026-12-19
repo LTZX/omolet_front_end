@@ -1,12 +1,11 @@
 const app = getApp();
-Page({
+Page(app.util.page({
 
   /**
    * 页面的初始数据
    */
   data: {
     youhuima:"",
-    hideLoading:false,
     money:0 //优惠金额
   },
   // 校验优惠码并算好合计；返回 Promise，结果是 true（可付）/ false（码不能用，已清掉）
@@ -82,19 +81,11 @@ Page({
    */
   onLoad: function (options) {
     var $this = this;
-    app.util.json("vip/detail",{id:options.id}).then((res) => {
-      if(res.data.errno==0){
-        $this.setData({
-          list:res.data.data,
-          ori_total:res.data.data.total,
-          total:res.data.data.total,
-          hideLoading:true,
-        })
-      }else{
-        $this.setData({ hideLoading:true });
-        app.util.fail(res);
-      }
-    });
+    app.util.boot(this, function () {
+      return app.util.get($this, "vip/detail", {id:options.id}).then(function (d) {
+        $this.setData({ list:d, ori_total:d.total, total:d.total })
+      })
+    })
   },
   /**
    * 生命周期函数--监听页面初次渲染完成
@@ -144,4 +135,4 @@ Page({
     var l = this.data.list || {}
     return { title: (l.alias || l.name) || "omolet", query: "id=" + o.id }
   }
-})
+}))

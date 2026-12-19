@@ -1,6 +1,6 @@
 var S = require('../../utils/staff.js')
 
-Page({
+Page(S.page({
   data: { list: [], shown: [], keyword: '', loaded: false, statuses: [], note: '', item: null },
   onLoad: function () { this.load() },
   load: function () {
@@ -38,4 +38,4 @@ Page({
     if (!this.data.item.name) { S.toast('请填名字'); return }
     S.act('staff.schedule/teachersave', this.data.item).then(function (d) { if (d) { $this.setData({ item: null }); $this.load() } })
   }
-})
+}))

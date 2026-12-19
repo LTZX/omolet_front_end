@@ -1,6 +1,5 @@
 <view class="container">
-  <loading hidden="{{hideLoadingKaisuo}}">开锁中 请等待...</loading>
-  <loading hidden="{{hideLoading}}">加载中...</loading>
+  <page-state state="{{ps}}" msg="{{psMsg}}" fatal="{{psFatal}}" bind:retry="psRetry" bind:cancel="psCancel" />
   <view class="kmlist">
     <view class='kmlist_no' wx:if="{{list.length==0}}">暂无开门</view>
     <block wx:for="{{list}}" wx:key="key">

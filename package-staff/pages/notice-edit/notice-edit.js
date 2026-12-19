@@ -1,6 +1,6 @@
 var S = require('../../utils/staff.js')
 
-Page({
+Page(S.page({
   data: { item: null },
   alertOnEdit: true, // 改过没保存，返回前提示（见 S.dirty）
   onLoad: function (o) {
@@ -15,4 +15,4 @@ Page({
     if (!this.data.item.title) { S.toast('请填标题'); return }
     S.act('staff.content/noticesave', this.data.item).then(function (d) { if (d) wx.navigateBack() })
   }
-})
+}))

@@ -1,4 +1,5 @@
 <view class="yw">
+  <page-state state="{{ps}}" msg="{{psMsg}}" fatal="{{psFatal}}" bind:retry="psRetry" bind:cancel="psCancel" />
   <view class="seg">
     <view class="seg-i {{tab=='start' ? 'on' : ''}}" data-t="start" bindtap="switchTab">我发起的</view>
     <view class="seg-i {{tab=='join' ? 'on' : ''}}" data-t="join" bindtap="switchTab">我加入的</view>

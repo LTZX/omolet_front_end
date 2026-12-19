@@ -1,3 +1,4 @@
+<page-state state="{{ps}}" msg="{{psMsg}}" fatal="{{psFatal}}" bind:retry="psRetry" bind:cancel="psCancel" />
 <view class="body has-foot" wx:if="{{item}}">
   <view class="f"><text class="f-l"><text class="req">*</text>教室名</text><view class="in"><input value="{{item.roomname}}" data-k="roomname" bindinput="onField" /></view></view>
   <view class="two">

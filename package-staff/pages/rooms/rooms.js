@@ -1,6 +1,6 @@
 var S = require('../../utils/staff.js')
 
-Page({
+Page(S.page({
   data: { range: 'today', roomId: 0, keyword: '', list: [], ranges: [], rooms: [], hasMore: true },
   onLoad: function () { this.reload() },
   onShow: function () { if (this.data.loaded && S.takeDirty()) this.reload() },
@@ -20,4 +20,4 @@ Page({
   setRange: function (e) { this.setData({ range: e.currentTarget.dataset.k }); this.reload() },
   setRoom: function (e) { this.setData({ roomId: parseInt(e.currentTarget.dataset.id) }); this.reload() },
   go: S.go
-})
+}))

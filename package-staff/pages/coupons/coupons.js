@@ -1,6 +1,6 @@
 var S = require('../../utils/staff.js')
 
-Page({
+Page(S.page({
   data: { keyword: '', list: [], hasMore: true, note: '', item: null, types: [] },
   onLoad: function () {
     this.reload()
@@ -27,4 +27,4 @@ Page({
       S.act('staff.cards/coupontoggle', { id: it.id, on: on ? 1 : 0 }).then(function (ok) { var s = {}; s['list[' + i + '].on'] = ok ? on : !on; $this.setData(s) })
     })
   }
-})
+}))

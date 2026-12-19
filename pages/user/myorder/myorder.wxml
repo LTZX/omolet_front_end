@@ -1,5 +1,5 @@
 <view class="container">
-  <loading hidden="{{hideLoading}}">加载中...</loading>
+  <page-state state="{{ps}}" msg="{{psMsg}}" fatal="{{psFatal}}" bind:retry="psRetry" bind:cancel="psCancel" />
   <view class='myorder_tit'>
     <view class='myorder_tul'>
       <view class='myorder_tli{{tab=="all"?" active":""}}' data-tab="all" bindtap="tab">全部</view>

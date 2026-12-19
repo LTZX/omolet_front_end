@@ -1,11 +1,10 @@
 const app = getApp()
-Page({
+Page(app.util.page({
 
   /**
    * 页面的初始数据
    */
   data: {
-    hideLoading:false,
     viewType:1,
   },
   viewType:function(e) {
@@ -37,20 +36,20 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad: function (options) {
-    var $this = this;
     app.editTabBar();
-    app.util.json("kecheng/listcal").then((res) => {
-      if(res.data.errno==0){
-        $this.setData({
-          list:res.data.data.list, 
-          dates:res.data.data.dates,
-          curList:res.data.data.curList,
-          curDate:res.data.data.curDate,
-          hideLoading:true});
-      }else{
-        $this.setData({ hideLoading:true });
-        app.util.fail(res);
-      }
+    app.util.boot(this, this.load);
+  },
+  load: function () {
+    var $this = this;
+    return app.util.get(this, "kecheng/listcal").then(function (d) {
+      var list = d.list || {};
+      $this.setData({
+        list: list,
+        dates: d.dates || [],
+        // 当天的课以前单独再发一份（curList），现在直接从 list 里取
+        curList: d.curList || list[d.curDate] || [],
+        curDate: d.curDate
+      });
     });
   },
 
@@ -86,7 +85,7 @@ Page({
    * 页面相关事件处理函数--监听用户下拉动作
    */
   onPullDownRefresh: function () {
-
+    app.util.boot(this, this.load, { soft: true }).then(function () { wx.stopPullDownRefresh() });
   },
 
   /**
@@ -102,4 +101,4 @@ Page({
     var l = this.data.list || {}
     return app.share("omolet 课程", "/pages/course-cal/course-cal")
   }
-})
+}))

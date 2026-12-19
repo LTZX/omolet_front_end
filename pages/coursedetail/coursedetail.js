@@ -1,11 +1,10 @@
 const app = getApp();
-Page({
+Page(app.util.page({
 
   /**
    * 页面的初始数据
    */
   data: {
-    hideLoading:false,
     phonenumber:""
   },
   phonenumber:function(e){
@@ -33,15 +32,15 @@ Page({
     if(phonenumber.length != 11) {
       app.util.alert("请输入正确手机号");
     } else {
-      $this.setData({ hideLoading:false })
+      wx.showLoading({ title: '请稍候', mask: true })
       app.util.json("user/setphone",{openid:openid, mobile:phonenumber}).then((res) => {
         if(res.data.errno==0){
-          $this.setData({ hideLoading:true, showModal:false });
+          wx.hideLoading(); $this.setData({ showModal:false });
           wx.redirectTo({
             url: '/pages/coursepay/coursepay?id='+this.data.list.id,
           })
         }else{
-          $this.setData({ hideLoading:true });
+          wx.hideLoading();
           app.util.fail(res);
         }
       })
@@ -58,11 +57,16 @@ Page({
       if(!course.can_book) {
         app.util.alert(course.book_text || "暂不能报名")
       } else {
-        $this.setData({ hideLoading:false })
+        // 详情里已经说了有手机号：直接去付款，不用再问一次服务器
+        if(course.has_phone) {
+          wx.redirectTo({ url: '/pages/coursepay/coursepay?id='+course.id })
+          return
+        }
+        wx.showLoading({ title: '请稍候', mask: true })
         app.util.json("user/getphone",{openid:openid}).then((res) => {
           if(res.data.errno==0){
             var phone = res.data.data;
-            $this.setData({ hideLoading:true });
+            wx.hideLoading();
             if(phone === "") {
               $this.setData({ showModal:true });
             } else {
@@ -71,7 +75,7 @@ Page({
               })
             }
           }else{
-            $this.setData({ hideLoading:true });
+            wx.hideLoading();
             app.util.fail(res);
           }
         })
@@ -84,23 +88,14 @@ Page({
   onLoad: function (options) {
     var $this = this;
     $this.setData({ kefu: (app.globalData.config && app.globalData.config.kefu) || "omoletdance" })
-    app.util.json("kecheng/coursedetail",{id:options.id,openid:wx.getStorageSync('openid')}).then((res) => {
-      if(res.data.errno==0){
-        var data = res.data.data;
+    app.util.boot(this, function () {
+      return app.util.get($this, "kecheng/coursedetail", {id:options.id,openid:wx.getStorageSync('openid')}).then(function (data) {
         data.shijian = data.start + " " + app.getDay(data.start) + " "
         + data.start_hour + ":" + data.start_minute + "-"
         + data.end_hour + ":" + data.end_minute;
-        $this.setData({
-          list: data,
-          hideLoading:true
-        })
-      }else{
-        $this.setData({ hideLoading:true });
-        // 课程不存在或已下架：提示后返回
-        if(res.data.errno == 2) app.util.alert(res.data.message || "课程不存在或已下架", "back", 1);
-        else app.util.fail(res);
-      }
-    });
+        $this.setData({ list: data })
+      })
+    })
   },
   //预览图片
   previewImage: function (e) {
@@ -194,4 +189,4 @@ Page({
     var l = this.data.list || {}
     return { title: (l.name) || "omolet", query: "id=" + o.id }
   }
-})
+}))

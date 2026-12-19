@@ -1,12 +1,11 @@
 const app = getApp()
-Page({
+Page(app.util.page({
 
   /**
    * 页面的初始数据
    */
   data: {
     type:"",
-    hideLoading:false,
     viewType:0,
   },
   viewType:function(e) {
@@ -17,25 +16,23 @@ Page({
     })
   },
   type:function(e){
-    var $this = this;
-    $this.setData({hideLoading:false});
     var type = e.currentTarget.dataset.type;
-    $this.setData({type:type})
-    $this.onLoad();
+    if(type === this.data.type) return
+    this.setData({type:type})
+    // 换分类：不盖住页面，旧列表先留着，回来再换（快速连点时只认最后一次）
+    app.util.boot(this, this.load, { soft: true });
   },
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad: function (options) {
-    var $this = this;
     app.editTabBar();
-    app.util.json("kecheng/list",{type:$this.data.type}).then((res) => {
-      if(res.data.errno==0){
-        $this.setData({list:res.data.data, hideLoading:true});
-      }else{
-        $this.setData({ hideLoading:true });
-        app.util.fail(res);
-      }
+    app.util.boot(this, this.load);
+  },
+  load: function () {
+    var $this = this;
+    return app.util.get(this, "kecheng/list", {type:this.data.type}).then(function (list) {
+      $this.setData({ list: list || [] });
     });
   },
 
@@ -71,7 +68,7 @@ Page({
    * 页面相关事件处理函数--监听用户下拉动作
    */
   onPullDownRefresh: function () {
-
+    app.util.boot(this, this.load, { soft: true }).then(function () { wx.stopPullDownRefresh() });
   },
 
   /**
@@ -87,4 +84,4 @@ Page({
     var l = this.data.list || {}
     return app.share("omolet 课程", "/pages/course/course")
   }
-})
+}))

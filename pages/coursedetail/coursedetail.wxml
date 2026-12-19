@@ -1,5 +1,5 @@
 <view class="container">
-  <loading hidden="{{hideLoading}}">加载中...</loading>
+  <page-state state="{{ps}}" msg="{{psMsg}}" fatal="{{psFatal}}" bind:retry="psRetry" bind:cancel="psCancel" />
   <!-- <view class="content kbanner"> -->
     <!-- <swiper class="swiper" indicator-dots="true" autoplay="true" interval="5000" duration="1000" indicator-color="rgba(255,255,255,.4)" indicator-active-color="#ffffff"> 
       <block wx:for="{{list.thumb}}" wx:key="key">

@@ -1,4 +1,5 @@
 <view class="container">
+  <page-state state="{{ps}}" msg="{{psMsg}}" fatal="{{psFatal}}" bind:retry="psRetry" bind:cancel="psCancel" />
   <view class="mapform">
     <view class='mapform_dl'>
       <view class='mapform_dt'>头像：</view>

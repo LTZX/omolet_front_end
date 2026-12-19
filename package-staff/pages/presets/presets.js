@@ -1,6 +1,6 @@
 var S = require('../../utils/staff.js')
 
-Page({
+Page(S.page({
   data: { list: [], note: '' },
   onLoad: function () { this.load() },
   load: function () {
@@ -13,4 +13,4 @@ Page({
     if (it.rich) { S.editRich(it.title, it.value, save); return }
     S.prompt({ title: it.title, content: it.value }).then(function (c) { if (c !== null) save(c) })
   }
-})
+}))

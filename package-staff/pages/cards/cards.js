@@ -1,6 +1,6 @@
 var S = require('../../utils/staff.js')
 
-Page({
+Page(S.page({
   data: { tab: 'using', keyword: '', tabs: [], list: [], hasMore: true },
   onLoad: function () { this.reload() },
   onShow: function () { if (this.data.loaded && S.takeDirty()) this.reload() },
@@ -11,4 +11,4 @@ Page({
   onSearch: function (e) { this.setData({ keyword: e.detail.value }); this.reload() },
   setTab: function (e) { this.setData({ tab: e.currentTarget.dataset.k }); this.reload() },
   go: S.go
-})
+}))

@@ -1,6 +1,6 @@
 var S = require('../../utils/staff.js')
 
-Page({
+Page(S.page({
   data: { stores: [], note: '', shown: {} },
   onLoad: function () { this.load() },
   load: function () {
@@ -20,4 +20,4 @@ Page({
       if (y) S.act('staff.doors/unlock', { room_id: ds.id }).then(function (ok) { if (ok) $this.load() })
     })
   }
-})
+}))

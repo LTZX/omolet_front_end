@@ -1,5 +1,5 @@
 const app = getApp()
-Page({
+Page(app.util.page({
 
   /**
    * 页面的初始数据
@@ -9,32 +9,22 @@ Page({
   },
   tab:function(e){
     var type = e.currentTarget.dataset.type;
+    if(type === this.data.type) return
     this.setData({ type:type })
-    this.onLoad();
+    app.util.boot(this, this.load, { soft:true });
   },
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad: function (options) {
-    wx.showLoading({ title: '加载中' })
     app.editTabBar();
+    app.util.boot(this, this.load);
+  },
+  load: function () {
     var $this = this;
-    var openid = wx.getStorageSync('openid');
-    app.util.json("Home/ranking",{openid:openid, type:$this.data.type}).then((res) => {
-      if(res.data.errno==0){
-        $this.setData({
-          user:res.data.data.user,
-          paiming:res.data.data.paiming,
-          hideLoading:true
-        })
-        wx.hideLoading({
-          success: (res) => {},
-        })
-      }else{
-        $this.setData({ hideLoading:true });
-        app.util.fail(res);
-      }
-    });
+    return app.util.get(this, "Home/ranking", {openid:wx.getStorageSync('openid'), type:this.data.type}).then(function (d) {
+      $this.setData({ user:d.user, paiming:d.paiming })
+    })
   },
   /**
    * 弹窗
@@ -105,4 +95,4 @@ Page({
   onReachBottom: function () {
 
   }
-})
+}))

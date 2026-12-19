@@ -1,3 +1,4 @@
+<page-state state="{{ps}}" msg="{{psMsg}}" fatal="{{psFatal}}" bind:retry="psRetry" bind:cancel="psCancel" />
 <view class="body has-fab">
   <scroll-view scroll-x enhanced show-scrollbar="{{false}}" class="chips">
     <view class="chip {{lid==t.id?'on':''}}" wx:for="{{teachers}}" wx:for-item="t" wx:key="id" data-id="{{t.id}}" bindtap="setTeacher">{{t.name}}</view>

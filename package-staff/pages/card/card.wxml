@@ -1,3 +1,4 @@
+<page-state state="{{ps}}" msg="{{psMsg}}" fatal="{{psFatal}}" bind:retry="psRetry" bind:cancel="psCancel" />
 <view class="body {{d.can_edit?'has-foot':''}}" wx:if="{{d}}">
   <view class="card">
     <view class="row">

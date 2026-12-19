@@ -1,6 +1,6 @@
 var S = require('../../utils/staff.js')
 
-Page({
+Page(S.page({
   data: { type: 'kecheng', tab: 'on', keyword: '', tabs: [], list: [], hasMore: true, editUrl: '' },
   onLoad: function (o) {
     var type = o.type === 'activity' ? 'activity' : 'kecheng'
@@ -33,4 +33,4 @@ Page({
       if (y) S.act('staff.schedule/remove', { type: $this.data.type, id: it.id }).then(function (ok) { if (ok) $this.reload() })
     })
   }
-})
+}))

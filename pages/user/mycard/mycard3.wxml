@@ -1,5 +1,5 @@
 <view class="container">
-  <loading hidden="{{hideLoading}}">加载中...</loading>
+  <page-state state="{{ps}}" msg="{{psMsg}}" fatal="{{psFatal}}" bind:retry="psRetry" bind:cancel="psCancel" />
   <view class="cardlist">
     <block wx:for="{{list}}" wx:key="key">
       <view class="card_li" bindtap="back" data-orderid="{{item.id}}" data-vipalias="{{item.alias}} 卡号: {{item.id}}" data-sheng="{{item.sheng}}">

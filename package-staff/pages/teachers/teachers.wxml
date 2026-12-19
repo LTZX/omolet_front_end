@@ -1,3 +1,4 @@
+<page-state state="{{ps}}" msg="{{psMsg}}" fatal="{{psFatal}}" bind:retry="psRetry" bind:cancel="psCancel" />
 <view class="body has-fab">
   <search-bar placeholder="搜名字或标签" value="{{keyword}}" bind:input="onSearch" bind:search="onSearch" />
   <view class="card" wx:if="{{shown.length}}">

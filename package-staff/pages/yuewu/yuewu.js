@@ -1,7 +1,7 @@
 // 员工管约舞：下架违规的（要写原因，发起人看得到）、恢复误下架的
 var S = require('../../utils/staff.js')
 
-Page({
+Page(S.page({
   data: { list: [], hasMore: true, tab: 'open', tabs: [{ key: 'open', name: '进行中' }, { key: 'ended', name: '已结束' }, { key: 'off', name: '已下架' }] },
   onLoad: function () { this.reload() },
   reload: function () {
@@ -26,4 +26,4 @@ Page({
       if (y) S.act('staff.yuewu/on', { id: it.id }).then(function (ok) { if (ok) $this.reload() })
     })
   }
-})
+}))

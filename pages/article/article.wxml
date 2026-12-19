@@ -1,4 +1,5 @@
 <view class="container">
+  <page-state state="{{ps}}" msg="{{psMsg}}" fatal="{{psFatal}}" bind:retry="psRetry" bind:cancel="psCancel" />
   <view class='pad28'>
     <view class='atitle'>{{list.title}}</view>
     <view class='ainfo'>{{list.add_date || list.add_time}}</view>

@@ -1,3 +1,4 @@
+<page-state state="{{ps}}" msg="{{psMsg}}" fatal="{{psFatal}}" bind:retry="psRetry" bind:cancel="psCancel" />
 <view class="body has-foot" wx:if="{{item}}">
   <view class="warn" wx:if="{{item.yiding>0}}">已有 {{item.yiding}} 人报名。改时间、地点后要通知已报名的顾客。</view>
   <view class="f"><text class="f-l"><text class="req">*</text>活动名</text><view class="in"><input value="{{item.name}}" data-k="name" bindinput="onField" /></view></view>

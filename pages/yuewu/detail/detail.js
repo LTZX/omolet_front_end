@@ -1,24 +1,28 @@
 // 约舞详情：显示什么、按钮是什么全由 yuewu/detail 给，这里只照着做。
 const app = getApp()
-Page({
+Page(app.util.page({
   data: { d: null, err: '' },
-  onLoad: function (o) { this.id = o.id; this.load() },
-  onShow: function () { if (this.data.d && this._ver !== (app.globalData.yuewuVer || 0)) this.load() },
-  onPullDownRefresh: function () { this.load().then(function () { wx.stopPullDownRefresh() }) },
+  onLoad: function (o) { this.id = o.id; app.util.boot(this, this.load) },
+  onShow: function () { if (this.data.d && this._ver !== (app.globalData.yuewuVer || 0)) app.util.boot(this, this.load, { soft: true }) },
+  onPullDownRefresh: function () { app.util.boot(this, this.load, { soft: true }).then(function () { wx.stopPullDownRefresh() }) },
   load: function () {
     var $this = this
     $this._ver = app.globalData.yuewuVer || 0
     // 用 util.staff：登录凭证过期会先悄悄重新登录，发起人不会被当成路人
     // 没注册过的人（比如从分享点进来）重新登录不了，就不带身份按路人看
     var id = this.id
-    return app.util.staff('yuewu/detail', { id: id }).then(function (d) {
-      if (d && d.errno == 401) return app.util.json('yuewu/detail', { id: id }).then(function (res) { return res.data })
+    var opt = { page: this, quiet: true, retry: 1 }
+    return app.util.staff('yuewu/detail', { id: id }, opt).then(function (d) {
+      if (d && d.errno == 401) return app.util.json('yuewu/detail', { id: id }, opt).then(function (res) { return res.data })
       return d
     }).then(function (d) {
       d = d || {}
-      if (d.errno == 0) $this.setData({ d: d.data, err: '' })
-      else if (d.errno != -1) $this.setData({ err: d.message || '加载失败' })
-      else if (!$this.data.d) $this.setData({ err: '加载失败，下拉刷新试试' })
+      if (d.errno == 0) { $this.setData({ d: d.data, err: '' }); return }
+      var e = new Error(d.message || '加载失败，请稍后重试')
+      e.errno = d.errno
+      // 不存在 / 已下架之类：重试也没用
+      e.fatal = d.errno != -1
+      throw e
     })
   },
   preview: function (e) { wx.previewImage({ urls: this.data.d.images, current: this.data.d.images[e.currentTarget.dataset.i] }) },
@@ -91,4 +95,4 @@ Page({
     var d = this.data.d || {}
     return app.share(d.share_title || '一起来约舞', '/pages/yuewu/detail/detail?id=' + this.id, (d.images && d.images[0]) || '')
   }
-})
+}))
