@@ -1,0 +1,14 @@
+<view class="yw">
+  <view class="seg">
+    <view class="seg-i {{tab=='start' ? 'on' : ''}}" data-t="start" bindtap="switchTab">我发起的</view>
+    <view class="seg-i {{tab=='join' ? 'on' : ''}}" data-t="join" bindtap="switchTab">我加入的</view>
+  </view>
+  <view class="yw-card" wx:if="{{list.length}}">
+    <navigator class="yw-li" hover-class="none" wx:for="{{list}}" wx:key="id" url="{{item.url}}">
+      <view class="yw-grow"><view class="yw-t1">{{item.title}}</view><view class="yw-t2">{{item.sub}}</view></view>
+      <text class="yw-tag {{item.badge.tone}}">{{item.badge.text}}</text>
+    </navigator>
+  </view>
+  <view class="yw-empty" wx:elif="{{loaded}}">{{empty}}</view>
+  <view class="yw-bottom"><navigator class="yw-btn" hover-class="none" url="/pages/yuewu/create/create">＋ 发起约舞</navigator></view>
+</view>

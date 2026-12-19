@@ -1,8 +1,21 @@
-<view class="container">
-  <view class="login_ct">
-    <view class="login_img"><image src="/images/logo.png" mode="widthFix"></image></view>
-    <view class="login_title">获取头像、昵称授权</view>
-    <view class="login_txt">设置你的omolet账户信息</view>
-    <view class="login_btn"><button bindtap="getUserProfile"></button><view>授权设置</view></view>
+<view class="lg">
+  <view wx:if="{{phase=='loading'}}" class="lg-silent">正在登录…</view>
+  <block wx:elif="{{phase=='profile'}}">
+    <image class="lg-logo" src="/images/logo.png" mode="widthFix"></image>
+    <view class="lg-title">欢迎来到 omolet</view>
+    <view class="lg-hint">设个头像和昵称，老师和舞友就认得你</view>
+    <button class="lg-av" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+      <image class="lg-av-img" src="{{avatar || '/images/userimg.jpg'}}" mode="aspectFill"></image>
+      <view class="lg-av-plus">+</view>
+    </button>
+    <view class="lg-tip">{{uploading ? '头像上传中…' : '点头像，用微信头像'}}</view>
+    <input class="lg-nick" type="nickname" value="{{nickname}}" placeholder="点击填写昵称" maxlength="16" bindinput="onNick" bindchange="onNick" bindblur="onNick"/>
+    <view class="lg-tip lg-left">不能用「微信用户」，最多 16 个字</view>
+    <button class="lg-btn" loading="{{submitting}}" disabled="{{submitting || uploading}}" bindtap="submit">完成</button>
+    <view class="lg-later">手机号、生日这些以后可以在「我的 → 设置」里填</view>
+  </block>
+  <view wx:else class="lg-silent">
+    <view>登录没有成功，请检查网络后重试</view>
+    <button class="lg-btn" bindtap="start">重试</button>
   </view>
 </view>

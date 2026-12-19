@@ -1,76 +1,85 @@
-<!--index.wxml-->
-<view class="container" style="padding-bottom: {{tabBar.bottom}}px;">
+<!-- 主页（A）：轮播、公告、我的近期（登录且有才出）、4 宫格、门店教室、近期课程、活动和约舞 -->
+<view class="container hm" style="padding-bottom: {{tabBar.bottom}}px;">
   <loading hidden="{{hideLoading}}">加载中...</loading>
-  <!--轮播-->
-  <view class="banner">
-  <swiper class="swiper" indicator-dots="true" autoplay="true" interval="5000" duration="1000" indicator-color="rgba(255,255,255,.4)" indicator-active-color="#ffffff">
-    <block wx:for="{{ad}}" wx:key="key" wx:for-index="index">  
-      <swiper-item>
-        <image src="{{item.image}}" class="slide-image" mode="aspectFill"/>  
-      </swiper-item>  
-    </block>  
-  </swiper>
+  <view class="banner" wx:if="{{ad.length}}">
+    <swiper class="swiper" indicator-dots="{{ad.length>1}}" autoplay="true" circular interval="5000" duration="800" indicator-color="rgba(255,255,255,.4)" indicator-active-color="#ffffff">
+      <swiper-item wx:for="{{ad}}" wx:key="image"><image src="{{item.image}}" class="slide-image" mode="aspectFill"/></swiper-item>
+    </swiper>
   </view>
-  <!--轮播end-->
-  <!--公告信息-->
-  <view class='gongg'>
-    <view class='gongg_box'>
-      <view class='gongg_tit'><image src="/images/ggico.png"></image>公告：</view>
-      <view class='gonggui'>
-        <swiper class="ggswiper" vertical="true" circular="true" autoplay="true" interval="6000" duration="1000">  
-          <block wx:for="{{notice}}" wx:key="key">  
-            <swiper-item>
-              <navigator hover-class="none" url="/pages/article/article?id={{item.id}}">
-              <view class='gonggui_li'>{{item.title}}</view>
-              </navigator>
-            </swiper-item>  
-          </block>  
-        </swiper>
-      </view>
-    </view>
-  </view>
-  <!--公告信息end-->
-  <!--图标-->
-  <view class="ilink">
-    <view class="ilink_li fl">
-      <navigator hover-class="none" url="/pages/card/card">
-        <image src="/images/li1.png" mode="widthFix"></image>
-        <text class='itext'>会员优惠</text>
-      </navigator>
-    </view>
-    <view class="ilink_li fr">
-      <navigator hover-class="none" url="/pages/articleWeb/articleWeb">
-        <image src="/images/li2.png" mode="widthFix"></image>
-        <text class='itext'>教室介绍</text>
-      </navigator>
-    </view>
-    <view class="ilink_li fr">
-      <navigator hover-class="none" url="/pages/article/article?id=9">
-        <image src="/images/li2.png" mode="widthFix"></image>
-        <text class='itext'>店铺路线</text>
-      </navigator>
-    </view>
-  </view>
-  <!--图标end-->
-  <view class="content pad28">
-    <!-- <view class="ictitle">预约教室</view> -->
-    <view class="lxslist">
-      <block wx:for="{{stores}}" wx:key="key">
-        <navigator hover-class="none" url="/pages/jslist/jslist?store_id={{item.id}}">
-        <view class="lxslist_li">
-          <view class="lxslist_liimg"><image src='{{item.image}}' mode="aspectFill"></image></view>
-          <view class="lxslist_libox">
-            <view class="lxslist_litit">{{item.name}}</view>
-            <view class="lxslist_litxt">{{item.address}}</view>
-          </view>
-          <view class="lxslist_libtn">立即预约</view>
-        </view>
-        </navigator>
-      </block>
-    </view>
+  <view class="gongg" wx:if="{{notice.length}}">
+    <view class="gongg_tit"><image src="/images/ggico.png"></image>公告</view>
+    <swiper class="ggswiper" vertical="true" circular="true" autoplay="{{notice.length>1}}" interval="6000" duration="800">
+      <swiper-item wx:for="{{notice}}" wx:key="id">
+        <navigator hover-class="none" url="/pages/article/article?id={{item.id}}"><view class="gonggui_li">{{item.title}}</view></navigator>
+      </swiper-item>
+    </swiper>
   </view>
 
+  <block wx:if="{{mine.length}}">
+    <view class="hsec">我的近期<navigator class="hmore" hover-class="none" url="/pages/user/myorder/myorder">全部订单 ›</navigator></view>
+    <view class="hcard">
+      <view class="mi" wx:for="{{mine}}" wx:key="key" data-url="{{item.url}}" bindtap="go">
+        <view class="mi-tm">{{item.day}}<text>{{item.time}}</text></view>
+        <view class="mi-g">
+          <view class="mi-t"><text class="htag {{item.tag=='约舞' ? 'y' : ''}}" wx:if="{{item.tag}}">{{item.tag}}</text>{{item.title}}</view>
+          <view class="mi-s" wx:if="{{item.sub}}">{{item.sub}}</view>
+        </view>
+        <view wx:if="{{item.btn}}" class="mi-btn {{item.btn.tone || ''}}" data-url="{{item.btn.url}}" catchtap="go">{{item.btn.text}}</view>
+        <text wx:else class="mi-arr">›</text>
+      </view>
+    </view>
+  </block>
+
+  <view class="grid">
+    <view class="gi" bindtap="goRooms"><view class="gic">⌂</view>预约教室</view>
+    <view class="gi" bindtap="goCourses"><view class="gic">♪</view>课程</view>
+    <navigator class="gi" hover-class="none" url="/pages/card/card"><view class="gic">◇</view>会员优惠</navigator>
+    <navigator class="gi" hover-class="none" url="/pages/article/article?id=9"><view class="gic">➤</view>店铺路线</navigator>
+  </view>
+
+  <view class="hcard store" wx:for="{{stores}}" wx:for-item="st" wx:key="id">
+    <navigator class="st-h" hover-class="none" url="/pages/jslist/jslist?store_id={{st.id}}">
+      <view class="st-g"><view class="st-n">{{st.name}}</view><view class="st-a">{{st.address}}</view></view>
+      <view class="hbtn">立即预约</view>
+    </navigator>
+    <scroll-view scroll-x class="rooms" enhanced show-scrollbar="{{false}}">
+      <navigator class="room" hover-class="none" wx:for="{{st.rooms}}" wx:key="id" url="/pages/jsdetail/jsdetail?store_id={{st.id}}&room_id={{item.id}}">
+        <image class="room-im" src="{{item.image}}" mode="aspectFill"></image>
+        <view class="room-n">{{item.roomname}}</view>
+        <view class="room-s" wx:if="{{item.typename}}">{{item.typename}}</view>
+      </navigator>
+    </scroll-view>
+  </view>
+
+  <block wx:if="{{courses.length}}">
+    <view class="hsec">近期课程<text class="hmore" bindtap="goCourses">全部 ›</text></view>
+    <scroll-view scroll-x class="hs" enhanced show-scrollbar="{{false}}">
+      <navigator class="cc" hover-class="none" wx:for="{{courses}}" wx:key="id" url="{{item.url}}">
+        <image class="cc-im" src="{{item.image}}" mode="aspectFill" wx:if="{{item.image}}"></image>
+        <view class="cc-im ph" wx:else>♪</view>
+        <view class="cc-t">
+          <view class="cc-n">{{item.name}}</view>
+          <view class="cc-s"><text class="htag" wx:if="{{item.tag}}">{{item.tag}}</text>{{item.when}}</view>
+          <view class="cc-s"><text class="cc-p">{{item.price}}</text><text wx:if="{{item.seat}}"> · {{item.seat}}</text></view>
+        </view>
+      </navigator>
+    </scroll-view>
+  </block>
+
+  <block wx:if="{{acts.list.length}}">
+    <view class="hsec">{{acts.title}}<text class="hmore" bindtap="goActs">全部 ›</text></view>
+    <scroll-view scroll-x class="hs" enhanced show-scrollbar="{{false}}">
+      <navigator class="cc sm" hover-class="none" wx:for="{{acts.list}}" wx:key="url" url="{{item.url}}">
+        <image class="cc-im" src="{{item.image}}" mode="aspectFill" wx:if="{{item.image}}"></image>
+        <view class="cc-im ph" wx:else>✦</view>
+        <view class="cc-t">
+          <view class="cc-n"><text class="htag {{item.tone}}" wx:if="{{item.tag}}">{{item.tag}}</text>{{item.name}}</view>
+          <view class="cc-s">{{item.when}}</view>
+        </view>
+      </navigator>
+    </scroll-view>
+  </block>
+  <view class="hfoot"></view>
 </view>
-<!--这里是底部菜单  -->
 <import src="../template/tabBar.wxml" />
-<template is="tabBar" data="{{tabBar:tabBar}}" /> 
+<template is="tabBar" data="{{tabBar:tabBar}}" />

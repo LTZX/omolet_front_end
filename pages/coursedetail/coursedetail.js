@@ -53,9 +53,10 @@ Page({
     if(!openid){
       app.util.alert("请先登录","/pages/login/login");
     }else{
-      var course = this.data.list;
-      if(course.yiding >= course.total) {
-        app.util.alert("课程已满")
+      var course = this.data.list || {};
+      // 能不能报名由后端给（total<=0 是不限名额，以前被当成已满）
+      if(!course.can_book) {
+        app.util.alert(course.book_text || "暂不能报名")
       } else {
         $this.setData({ hideLoading:false })
         app.util.json("user/getphone",{openid:openid}).then((res) => {
@@ -82,7 +83,8 @@ Page({
    */
   onLoad: function (options) {
     var $this = this;
-    app.util.json("kecheng/coursedetail",{id:options.id}).then((res) => {
+    $this.setData({ kefu: (app.globalData.config && app.globalData.config.kefu) || "omoletdance" })
+    app.util.json("kecheng/coursedetail",{id:options.id,openid:wx.getStorageSync('openid')}).then((res) => {
       if(res.data.errno==0){
         var data = res.data.data;
         data.shijian = data.start + " " + app.getDay(data.start) + " "
@@ -94,7 +96,9 @@ Page({
         })
       }else{
         $this.setData({ hideLoading:true });
-        app.util.fail(res);
+        // 课程不存在或已下架：提示后返回
+        if(res.data.errno == 2) app.util.alert(res.data.message || "课程不存在或已下架", "back", 1);
+        else app.util.fail(res);
       }
     });
   },

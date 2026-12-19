@@ -130,6 +130,7 @@ App({
       g.ad = res.data.data.ad
       g.notice = res.data.data.notice
       g.stores = res.data.data.roomcate
+      g.home = res.data.data
       // dic[store_id] = store_idx；room_dic[store_id][room_id] = room_idx
       var data = g.stores
       for(var i=0; i<data.length; i++) {

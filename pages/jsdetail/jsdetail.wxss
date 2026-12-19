@@ -18,3 +18,4 @@
 .ctitle text{ width: 6rpx; height: 28rpx; border-radius: 6rpx; background: #accedf; display: inline-block; margin-right: 20rpx;}
 .ctdetail{padding:20rpx 28rpx 30rpx; line-height: 48rpx;}
 .fuzibtn{ position: absolute; right: 28rpx; top: 40rpx; color:#8bc0db;}
+.jsprice{padding: 0 28rpx 20rpx; font-size: 30rpx; color: #e74c3c;}

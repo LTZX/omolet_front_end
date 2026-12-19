@@ -12,9 +12,9 @@
   <!-- </view> -->
   <view class="xtitle">{{list.name}}</view>
   <view class="xinfo_dl">{{list.shijian}}</view>
-  <view class="xtbot">
+  <view class="xtbot" wx:if="{{list && !list.hide_price}}">
     <view class="xprice">￥{{list.price}}</view>
-    <view class="xnum">已定人数：{{list.yiding}}/{{list.total}}</view>
+    <view class="xnum">{{list.seat_text}}</view>
   </view>
   <view class="xinfo bortop20">
     <view class="xinfo_dl">
@@ -26,17 +26,21 @@
     <view class="xinfo_dl">
       <button></button>
       <view class="xinfo_dt">微信客服</view>
-        <view class="xinfo_dd">omoletdance</view>
-        <view class="fuzibtn" bindtap="copy" data-kefu="omoletdance">复制</view>
+        <view class="xinfo_dd">{{kefu}}</view>
+        <view class="fuzibtn" bindtap="copy" data-kefu="{{kefu}}">复制</view>
       <!-- <view class="xinfo_dd">{{list.mobile}}</view> -->
       <!-- <view class="xinfo_ico" bindtap="callme"><image src="/images/icotel.png"></image></view> -->
+    </view>
+    <view class="xinfo_dl" wx:if="{{list.cancel_text && !list.hide_price}}">
+      <view class="xinfo_dt">取消规则</view>
+      <view class="xinfo_dd">{{list.cancel_text}}</view>
     </view>
   </view>
   <view class="content bortop20">
     <view class="ctitle"><text></text>课程介绍</view>
     <view class="ctdetail"><rich-text nodes="{{list.content}}"></rich-text></view>
   </view>
-  <view class="xbottom" bindtap="to"><view class="yudnbtn">我要约课</view></view>
+  <view class="xbottom" wx:if="{{list.book_text}}" bindtap="to"><view class="yudnbtn{{list.can_book ? '' : ' off'}}">{{list.book_text}}</view></view>
 </view>
 <!--选择配件弹窗-->
 <view class="modal-mask" bindtap="hideModal" catchtouchmove="preventTouchMove" wx:if="{{showModal}}"></view>
@@ -49,7 +53,7 @@
     </view>
     <view class="kmpop_form">
       <!-- placeholder="请输入有效手机号" -->
-      <input class="kmpop_forminp" type="text"  bindinput="phonenumber" />
+      <input class="kmpop_forminp" type="number" maxlength="11" placeholder="请输入手机号" bindinput="phonenumber" />
       <view class="kmpop_formbtn" bindtap="save">确定</view>
     </view>
   </view>

@@ -1,44 +1,50 @@
-page{padding-bottom: 100rpx;}
-.banner{margin:6rpx 28rpx; border-radius: 20rpx; overflow: hidden;}
-.swiper{ height:360rpx; overflow: hidden; background: #fff;}
-.swiper image{width: 100%; height: 100%; border-radius: 20rpx;}
-.ilink{padding-left: 10px; padding-right: 10px; overflow: hidden;}
-.ilink_li{
-  width:33.3%; 
-  margin-bottom: 10px;
-}
-.ilink_li navigator{
-  display: block;
-  margin-left: auto;
-  margin-right: auto;
-  width:50%;
-}
-.itext{
-  display: block;
-  text-align: center;
-  margin-left: auto;
-  margin-right: auto;
-  width:100%;
-  font-size: 11px;
-}
-.gongg{background: #fff; overflow: hidden; font-size: 28rpx; margin: 8rpx 36rpx 0rpx 36rpx;}
-.gongg_box{ line-height: 80rpx;}
-.gongg_tit{color: #8bc0db; font-weight: bold; float: left;}
-.gongg_tit image{width: 40rpx; height: 40rpx; float: left; margin: 20rpx 10rpx 0 0;}
-.gonggui{ padding-left: 140rpx; display: block;}
-.gonggui_li{width: 100%; height: 80rpx; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;}
-.ggswiper{ height:80rpx; overflow: hidden;}
-.ictitle{font-size: 32rpx; font-weight: bold; padding: 15rpx 0;}
-.lxslist{text-shadow: 1px 1px gray;}
-.lxslist_li{width: 100%; overflow: hidden; margin-bottom: 24rpx; position: relative; color: #fff;}
-.lxslist_liimg{width: 100%; height: 320rpx; overflow: hidden; border-radius: 20rpx;}
-.lxslist_liimg image{width: 100%; height: 100%;}
-.lxslist_libox{position: absolute; left: 20rpx; right: 20rpx; bottom: 20rpx; line-height: 50rpx;}
-.lxslist_litit{
-  font-size: 35rpx;  
-  font-weight: bold;}
-.lxslist_libtn{position: absolute; right: 20rpx; bottom: 70rpx; border-radius: 40rpx; height: 40rpx; line-height: 40rpx; padding: 0 20rpx; border: 2rpx #fff solid;}
-
-
-
-
+page{padding-bottom:100rpx;background:#f6f8f9}
+.hm{background:#f6f8f9}
+.banner{margin:12rpx 28rpx 0;border-radius:20rpx;overflow:hidden}
+.swiper{height:300rpx;overflow:hidden;background:#fff}
+.swiper image{width:100%;height:100%}
+.gongg{background:#fff;border-radius:20rpx;margin:20rpx 28rpx 0;padding:0 24rpx;display:flex;align-items:center;font-size:26rpx;height:76rpx}
+.gongg_tit{color:#36718c;font-weight:bold;display:flex;align-items:center;flex:none;margin-right:16rpx}
+.gongg_tit image{width:36rpx;height:36rpx;margin-right:8rpx}
+.ggswiper{flex:1;height:76rpx}
+.gonggui_li{line-height:76rpx;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#4c6671}
+.hsec{display:flex;justify-content:space-between;align-items:baseline;margin:36rpx 28rpx 16rpx;font-size:30rpx;font-weight:bold}
+.hmore{font-size:24rpx;color:#8aa;font-weight:normal}
+.hcard{background:#fff;border-radius:24rpx;margin:0 28rpx;overflow:hidden}
+.htag{display:inline-block;font-size:20rpx;padding:0 10rpx;line-height:32rpx;border-radius:8rpx;background:#e3f0f6;color:#36718c;margin-right:8rpx;vertical-align:1rpx;font-weight:normal}
+.htag.y{background:#e9e2f6;color:#6b4fa3}
+.htag.a{background:#36718c;color:#fff}
+.mi{display:flex;align-items:center;gap:20rpx;padding:22rpx 24rpx;border-top:2rpx solid #f0f2f3}
+.mi:first-child{border-top:0}
+.mi-tm{width:96rpx;font-size:26rpx;font-weight:bold;flex:none}
+.mi-tm text{display:block;font-size:21rpx;color:#999;font-weight:normal}
+.mi-g{flex:1;min-width:0}
+.mi-t{font-size:27rpx;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mi-s{font-size:22rpx;color:#999;margin-top:4rpx}
+.mi-btn{flex:none;padding:8rpx 24rpx;border-radius:40rpx;font-size:24rpx;color:#fff;background:linear-gradient(to right,#accedf,#92c5df)}
+.mi-btn.w{background:#fdeee6;color:#c9683e}
+.mi-arr{color:#bbb;font-size:32rpx}
+.grid{display:flex;margin:20rpx 28rpx 0;background:#fff;border-radius:24rpx;padding:24rpx 0}
+.gi{flex:1;text-align:center;font-size:24rpx;color:#333}
+.gic{width:80rpx;height:80rpx;line-height:80rpx;border-radius:24rpx;margin:0 auto 10rpx;background:#e3f0f6;color:#36718c;font-size:36rpx}
+.store{margin-top:24rpx}
+.st-h{display:flex;align-items:center;padding:24rpx 24rpx 0}
+.st-g{flex:1;min-width:0}
+.st-n{font-size:30rpx;font-weight:bold}
+.st-a{font-size:23rpx;color:#888;margin-top:6rpx;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hbtn{flex:none;padding:12rpx 28rpx;border-radius:40rpx;font-size:26rpx;font-weight:bold;color:#fff;background:linear-gradient(to right,#accedf,#92c5df)}
+.rooms{white-space:nowrap;padding:20rpx 24rpx 24rpx;box-sizing:border-box}
+.room{display:inline-block;width:240rpx;margin-right:16rpx;vertical-align:top;white-space:normal}
+.room-im{width:240rpx;height:160rpx;border-radius:16rpx;background:#e3f0f6}
+.room-n{font-size:24rpx;margin-top:8rpx;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.room-s{font-size:21rpx;color:#8aa}
+.hs{white-space:nowrap;padding:0 28rpx;box-sizing:border-box}
+.cc{display:inline-block;width:400rpx;margin-right:20rpx;background:#fff;border-radius:24rpx;overflow:hidden;vertical-align:top;white-space:normal}
+.cc.sm{width:300rpx}
+.cc-im{width:100%;height:192rpx;display:block;background:#e3f0f6}
+.cc-im.ph{text-align:center;line-height:192rpx;color:#8bc0db;font-size:56rpx}
+.cc-t{padding:16rpx 20rpx 20rpx}
+.cc-n{font-size:26rpx;font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cc-s{font-size:22rpx;color:#888;margin-top:6rpx;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cc-p{color:#e0794f;font-weight:bold;font-size:25rpx}
+.hfoot{height:40rpx}

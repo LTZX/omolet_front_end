@@ -23,3 +23,4 @@
 .ytime_dl.active{background: #accedf; color: #fff;}
 .ytime_dl.disabled{background: #edf0f1;}
 .ytime_dt{font-size: 28rpx;}
+.yudnbtn.off{background: #ccc;}

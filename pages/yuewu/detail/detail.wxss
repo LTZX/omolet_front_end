@@ -1,0 +1,23 @@
+@import "../yuewu.wxss";
+.sw{height:440rpx}
+.sw-img{width:100%;height:440rpx}
+.head{padding:26rpx}
+.head.over{margin-top:-30rpx;position:relative;z-index:2}
+.h-title{font-size:34rpx;font-weight:bold}
+.h-tags{margin-top:12rpx}
+.h-row{font-size:26rpx;color:#555;margin-top:14rpx}
+.h-state{font-size:26rpx;color:#36718c;margin-top:14rpx;font-weight:bold}
+.txt{padding:24rpx;font-size:27rpx;color:#444;line-height:1.7;white-space:pre-wrap}
+.av{width:72rpx;height:72rpx;border-radius:50%;background:#cfe2ec;flex:none}
+.note{font-size:24rpx;color:#555;margin-top:8rpx;background:#f6f8f9;border-radius:10rpx;padding:8rpx 12rpx}
+.mini{padding:10rpx 24rpx;border-radius:40rpx;font-size:24rpx;background:linear-gradient(to right,#accedf,#92c5df);color:#fff;flex:none}
+.mini.ghost{background:#f0f2f3;color:#888}
+.mem{display:flex;flex-wrap:wrap;gap:24rpx;padding:24rpx}
+.m{width:110rpx;text-align:center;position:relative}
+.m-av{width:84rpx;height:84rpx;border-radius:50%;background:#cfe2ec}
+.m-n{font-size:22rpx;color:#444;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:6rpx}
+.m-o{font-size:18rpx;color:#36718c}
+.tip{font-size:22rpx;color:#aaa;margin:10rpx 32rpx 0}
+.contact{padding:24rpx;font-size:26rpx}
+.contact.muted{color:#888}
+.copy{color:#8bc0db;margin-left:20rpx}

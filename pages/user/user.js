@@ -52,7 +52,8 @@ Page({
             id:u.id,
             staffLevel: level,
             staffLabel: u.staff_label || '',
-            staffOn: on
+            staffOn: on,
+            yuewuPending: parseInt(u.yuewu_pending || 0)
           })
           app.editTabBar();
           if(on) $this.loadDash()
@@ -73,7 +74,7 @@ Page({
   },
   loadDash: function () {
     var $this = this
-    app.util.staff('staff.dashboard/index').then(function (d) {
+    app.util.staff('staff.dashboard/index', { features: 'yuewu' }).then(function (d) {
       if(d.errno == 0){
         $this.setData({ dash: d.data })
       } else if(d.errno == 403){
@@ -118,6 +119,13 @@ Page({
       app.util.alert("请先登录","/pages/login/login");
     }
     
+  },
+  myyuewu:function(){
+    if(wx.getStorageSync('openid')){
+      wx.navigateTo({ url: '/pages/yuewu/mine/mine' })
+    }else{
+      app.util.alert("请先登录","/pages/login/login");
+    }
   },
   myorder:function(){
     var openid = wx.getStorageSync('openid')

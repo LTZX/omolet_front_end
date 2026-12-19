@@ -46,6 +46,10 @@ Page({
   },
   topay:function(){
     var d = this.data
+    if(!wx.getStorageSync('openid')){
+      app.util.alert("请先登录","/pages/login/login");
+      return
+    }
     // 价格由服务端按老师单价 × 时段数算，不再传 ori_total
     app.payOrder(this, {
       api: "order/buysijiao",
@@ -92,7 +96,12 @@ Page({
       }
     })    
 
-    const obj = JSON.parse(options.obj);
+    // 新详情页会 encodeURIComponent，老的没编码：先按编码过的解，不行再按原样解
+    var raw = options.obj || "[]";
+    var obj = [];
+    try { obj = JSON.parse(decodeURIComponent(raw)); } catch (e) {
+      try { obj = JSON.parse(raw); } catch (e2) { obj = []; }
+    }
     this.setData({
       yuding:obj,
       id:options.id

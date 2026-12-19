@@ -8,11 +8,13 @@ Page({
     yuding:[],
   },
   jspay:function(){
-    if(this.data.yuding.length==0){
+    if(!wx.getStorageSync('openid')){
+      app.util.alert("请先登录","/pages/login/login");
+    }else if(this.data.yuding.length==0){
       app.util.alert("请选择预定的时间段");
     }else{
       wx.redirectTo({
-        url: `/pages/sijiaopay/sijiaopay?id=${this.data.id}&obj=${JSON.stringify(this.data.yuding)}`,
+        url: `/pages/sijiaopay/sijiaopay?id=${this.data.id}&obj=${encodeURIComponent(JSON.stringify(this.data.yuding))}`,
       });
     }
   },
@@ -79,6 +81,8 @@ Page({
           laoshi:res.data.data.laoshi,
           times:res.data.data.times,
         });
+      }else if(res.data.errno==2){
+        app.util.alert(res.data.message || "老师不存在", "back", 1)
       }else{
         app.util.fail(res)
       }

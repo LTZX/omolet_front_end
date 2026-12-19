@@ -10,3 +10,4 @@
 .kmpop_form{padding: 40rpx 40rpx 40rpx;}
 .kmpop_forminp{width: 100%; border: 2rpx #accedf solid; box-sizing: border-box; border-radius: 10rpx; line-height: 90rpx; height: 90rpx; text-align: center; font-size: 32rpx;}
 .kmpop_formbtn{width: 70%; line-height: 90rpx; border-radius: 90rpx; background: #accedf; color: #fff; font-size: 36rpx; margin: 20rpx auto 0; text-align:center;}
+.yudnbtn.off{background: #ccc;}

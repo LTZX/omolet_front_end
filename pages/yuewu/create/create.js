@@ -1,77 +1,143 @@
+// 发起 / 编辑约舞。规则（人数范围、日期范围、内容安全）都在后端 yuewu/save，这里只收集和提示。
 const app = getApp()
+function pad(n) { return n < 10 ? '0' + n : '' + n }
+function ymd(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) }
+var WEEK = ['周日', '周一', '周二', '周三', '周四', '周五', '周六']
+var NEED = []
+for (var i = 2; i <= 30; i++) NEED.push(i + ' 人（含我）')
+
 Page({
-
-  /**
-   * 页面的初始数据
-   */
   data: {
-    hideLoading:false,
-    shenhe:"无需审核",
-    type:"路演"
+    id: 0, title: '', date: '', dateText: '', time_text: '', type: '路演', shenhe: 0, urgent: false,
+    needIdx: 3, needRange: NEED, images: [], content: '', contact: '',
+    types: ['路演', '拍摄', '随舞'],
+    shenheList: ['无需审核', '微审', '严审'],
+    shenheHint: ['点「加入」就直接进来', '别人申请，你同意了才进来', '别人申请要写一句留言，你同意了才进来'],
+    minDate: '', maxDate: '', saving: false, uploading: false
   },
-
-  title: function(e) { this.setData({ title:e.detail.value }) },
-  time: function(e) { this.setData({ time:e.detail.value }) },
-  shenhe: function(e) { this.setData({ shenhe:e.detail.value }) },
-  type: function(e) { this.setData({ type:e.detail.value }) },
-  bindInputText: function(e) {
-    var that = this
-    var value = e.detail.value;
-    var len = parseInt(value.length);
-    if (len > that.data.noteMaxLen) return;
-    that.setData({
-      currentWordNumber: len,
-      detail:value
+  onLoad: function (o) {
+    var now = new Date()
+    var max = new Date(now.getTime() + 90 * 86400000)
+    this.setData({ minDate: ymd(now), maxDate: ymd(max) })
+    if (o.id) {
+      this.setData({ id: parseInt(o.id) })
+      wx.setNavigationBarTitle({ title: '编辑约舞' })
+    }
+    if (!wx.getStorageSync('token')) {
+      // 登录页登好会 navigateBack 回来，onShow 里再接着加载
+      this._needLoad = true
+      app.util.alert('请先登录', '/pages/login/login')
+      return
+    }
+    if (this.data.id) this.loadForm()
+  },
+  onShow: function () {
+    if (this._needLoad && wx.getStorageSync('token')) {
+      this._needLoad = false
+      if (this.data.id) this.loadForm()
+    }
+  },
+  loadForm: function () {
+    var $this = this
+    wx.showLoading({ title: '加载中' })
+    app.util.staff('yuewu/form', { id: this.data.id }).then(function (d) {
+      wx.hideLoading()
+      if (!d || d.errno != 0) { app.util.toast(d && d.message); return }
+      var f = d.data
+      $this.setData({
+        title: f.title, time_text: f.time_text, type: f.type, shenhe: f.shenhe, urgent: !!f.urgent,
+        needIdx: Math.max(0, Math.min(NEED.length - 1, f.need - 2)), images: f.images || [],
+        content: f.content, contact: f.contact
+      })
+      $this.setDate(f.date)
     })
   },
-  /**
-   * 生命周期函数--监听页面加载
-   */
-  onLoad: function (options) {
-    var $this = this;
-    app.editTabBar();
-    $this.setData({hideLoading:true});
+  setDate: function (v) {
+    var p = v.split('-')
+    var d = new Date(parseInt(p[0]), parseInt(p[1]) - 1, parseInt(p[2]))
+    this.setData({ date: v, dateText: (d.getMonth() + 1) + '月' + d.getDate() + '日 ' + WEEK[d.getDay()] })
   },
-
-  /**
-   * 生命周期函数--监听页面初次渲染完成
-   */
-  onReady: function () {
-
+  input: function (e) { var o = {}; o[e.currentTarget.dataset.k] = e.detail.value; this.setData(o) },
+  pickDate: function (e) { this.setDate(e.detail.value) },
+  pickType: function (e) { this.setData({ type: e.currentTarget.dataset.v }) },
+  pickShenhe: function (e) { this.setData({ shenhe: parseInt(e.currentTarget.dataset.v) }) },
+  pickNeed: function (e) { this.setData({ needIdx: parseInt(e.detail.value) }) },
+  pickUrgent: function (e) { this.setData({ urgent: e.detail.value }) },
+  preview: function (e) { wx.previewImage({ urls: this.data.images, current: this.data.images[e.currentTarget.dataset.i] }) },
+  removeImg: function (e) {
+    var a = this.data.images.slice()
+    a.splice(e.currentTarget.dataset.i, 1)
+    this.setData({ images: a })
   },
-
-  /**
-   * 生命周期函数--监听页面显示
-   */
-  onShow: function () {
-
+  addImg: function () {
+    var $this = this
+    if ($this.data.uploading) return
+    wx.chooseMedia({
+      count: 6 - $this.data.images.length,
+      mediaType: ['image'],
+      sizeType: ['compressed'],
+      success: function (r) {
+        var files = r.tempFiles.map(function (f) { return f.tempFilePath })
+        $this.setData({ uploading: true })
+        var next = function (i) {
+          if (i >= files.length) { $this.setData({ uploading: false }); return }
+          $this.upload(files[i], false).then(function (url) {
+            if (url) $this.setData({ images: $this.data.images.concat([url]) })
+            next(i + 1)
+          })
+        }
+        next(0)
+      }
+    })
   },
-
-  /**
-   * 生命周期函数--监听页面隐藏
-   */
-  onHide: function () {
-
+  // 传一张：过期自动重新登录再传一次；没通过检测的提示原因
+  upload: function (path, retried) {
+    var $this = this
+    return new Promise(function (resolve) {
+      wx.uploadFile({
+        url: app.util.apiurl() + 'yuewu/image',
+        filePath: path,
+        name: 'image',
+        header: app.util.headers(),
+        success: function (res) {
+          var d = {}
+          try { d = JSON.parse(res.data) } catch (e) { d = { errno: -1, message: '上传失败' } }
+          if (d.errno == 401 && !retried) {
+            app.util.relogin().then(function (ok) { if (ok) $this.upload(path, true).then(resolve); else resolve('') })
+            return
+          }
+          if (d.errno == 0 && d.data && d.data.url) { resolve(d.data.url); return }
+          wx.showModal({ title: '这张没传上', content: d.message || '上传失败', showCancel: false })
+          resolve('')
+        },
+        fail: function () { app.util.toast('上传失败，网络不太好'); resolve('') }
+      })
+    })
   },
-
-  /**
-   * 生命周期函数--监听页面卸载
-   */
-  onUnload: function () {
-
-  },
-
-  /**
-   * 页面相关事件处理函数--监听用户下拉动作
-   */
-  onPullDownRefresh: function () {
-
-  },
-
-  /**
-   * 页面上拉触底事件的处理函数
-   */
-  onReachBottom: function () {
-
+  save: function () {
+    var $this = this, f = this.data
+    if (f.saving || f.uploading) return
+    if (!String(f.title).trim()) { app.util.toast('请写标题'); return }
+    if (!f.date) { app.util.toast('请选日期'); return }
+    $this.setData({ saving: true })
+    app.util.staff('yuewu/save', {
+      id: f.id, title: f.title, date: f.date, time_text: f.time_text, type: f.type, shenhe: f.shenhe,
+      urgent: f.urgent ? 1 : 0, need: f.needIdx + 2, images: JSON.stringify(f.images), content: f.content, contact: f.contact
+    }).then(function (d) {
+      $this.setData({ saving: false })
+      if (d && d.errno == 0) {
+        app.globalData.yuewuVer = (app.globalData.yuewuVer || 0) + 1
+        wx.showToast({ title: d.message || '已发布' })
+        var id = (d.data && d.data.id) || f.id
+        setTimeout(function () {
+          if (f.id) wx.navigateBack()
+          else wx.redirectTo({ url: '/pages/yuewu/detail/detail?id=' + id })
+        }, 800)
+      } else if (d && d.errno == 401) {
+        app.util.alert('请先登录', '/pages/login/login')
+      } else if (d && d.errno != -1) {
+        wx.showModal({ title: '没有发出去', content: d.message || '请稍后重试', showCancel: false })
+      }
+    })
   }
 })

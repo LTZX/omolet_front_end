@@ -102,6 +102,9 @@ util.alert=function(str,url="",back=0){
 	  if (res.confirm && url!="") {
       if(back == 1) {
         wx.navigateBack({delta: 1});
+      } else if(url.indexOf('/pages/login/login') === 0) {
+        // 去登录用 navigateTo：登好了 navigateBack 回到原来那一页接着操作
+        wx.navigateTo({ url: url });
       } else {
         wx.redirectTo({
           url: url,

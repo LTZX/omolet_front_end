@@ -27,8 +27,8 @@
     <view class="smtitle"><text></text>订单信息</view>
     <view class="smdetail">
       <view>订单编号：{{list.orderid}}</view>
-      <!-- <view>订单状态：{{list.statusStr}}</view> -->
-      <view>下单时间：{{list.paytime}}</view>
+      <view wx:if="{{list.status_text}}">订单状态：{{list.status_text}}</view>
+      <view wx:if="{{list.add_time_text}}">下单时间：{{list.add_time_text}}</view>
       <view>支付方式：{{list.payment_type}}</view>
       <view>取消时限：{{list.cancel_msg}}</view>
 
@@ -36,15 +36,15 @@
       <view wx:if="{{list.store_name}}">店铺名称：{{list.store_name}}</view>
       <view wx:if="{{list.door_pwd}}">大门密码：{{list.door_pwd}}</view>
       <view wx:if="{{list.roomname}}">教室名称：{{list.roomname}}</view>
-      <view>客服微信：omoletdance
-        <view class="fuzibtn" bindtap="copy" data-kefu="omoletdance">复制</view>
+      <view>客服微信：{{kefu}}
+        <view class="fuzibtn" bindtap="copy" data-kefu="{{kefu}}">复制</view>
       </view>
     </view>
   </view>
-  <view class="ydpaybottom" wx:if="{{list.type=='jiaoshi' && status == 2}}">
+  <view class="ydpaybottom" wx:if="{{list.can_open}}">
     <view class="ydpaybtn" bindtap='suommbtn'>开门</view>
   </view>
-  <view class="ydpaybottom" wx:if="{{ status == 1}}">
+  <view class="ydpaybottom" wx:if="{{list.can_cancel}}">
     <view class="ydpaybtn" bindtap='cancelOrder' data-start="{{list.start}}">取消订单</view>
   </view>
 </view>

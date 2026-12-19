@@ -20,8 +20,15 @@
       </scroll-view>
   </view>
 
-  <view class="ydcontent bortop20">
-    <view class="ydtitle">你已预约</view>    
+  <view class="xinfo bortop20" wx:if="{{laoshi.cancel_text}}">
+    <view class="xinfo_dl">
+      <view class="xinfo_dt">取消规则</view>
+      <view class="xinfo_dd">{{laoshi.cancel_text}}</view>
+    </view>
+  </view>
+
+  <view class="ydcontent bortop20" wx:if="{{yuding.length > 0}}">
+    <view class="ydtitle">已选时段</view>
     <view class="ytimecont">
       <block wx:for="{{yuding}}" wx:key="k">
       <view class="ytime_dl disabled">
@@ -33,5 +40,5 @@
 
     </view>
   </view>
-  <view class="xbottom" bindtap="jspay"><view class="yudnbtn">立即预订</view></view>
+  <view class="xbottom" bindtap="jspay"><view class="yudnbtn">立即预约</view></view>
 </view>

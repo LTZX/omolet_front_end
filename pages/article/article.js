@@ -19,6 +19,8 @@ Page({
         $this.setData({
           list:res.data.data
         })
+      }else if(res.data.errno==2){
+        app.util.alert(res.data.message || "内容不存在", "back", 1);
       }else{
         app.util.fail(res);
       }

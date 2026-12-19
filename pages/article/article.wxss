@@ -1,3 +1,3 @@
 .atitle{font-size: 32rpx; line-height: 50rpx; margin-top: 10rpx;}
 .ainfo{color: #888; margin-top: 14rpx; width: 100%; overflow: hidden; font-size: 26rpx;}
-.acontent{color: #333; padding: 30rpx 0; width: 100%; overflow: hidden; line-height: 52rpx; font-size: 24rpx;}
+.acontent{color: #333; padding: 30rpx 0; width: 100%; overflow: hidden; line-height: 52rpx; font-size: 28rpx;}

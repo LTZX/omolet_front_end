@@ -2,6 +2,8 @@
   "pages": [
     "pages/index/index",
     "pages/yuewu/create/create",
+    "pages/yuewu/detail/detail",
+    "pages/yuewu/mine/mine",
     "pages/sijiaodetail/sijiaodetail",
     "pages/sijiaopay/sijiaopay",
     "pages/article/article",
@@ -76,7 +78,8 @@
         "pages/teachers/teachers",
         "pages/times/times",
         "pages/user/user",
-        "pages/users/users"
+        "pages/users/users",
+        "pages/yuewu/yuewu"
       ]
     }
   ]

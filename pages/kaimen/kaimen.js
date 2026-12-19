@@ -47,8 +47,16 @@ Page({
   onLoad: function (options) {
     var openid = wx.getStorageSync('openid')
     if(!openid){
+      // 登录页登好会 navigateBack 回来，onShow 里再拉列表
+      this._needLoad = true
       app.util.alert("请先登录","/pages/login/login");
     }else{
+      this.loadList()
+    }
+  },
+  onShow: function () {
+    if(this._needLoad && wx.getStorageSync('openid')){
+      this._needLoad = false
       this.loadList()
     }
   },

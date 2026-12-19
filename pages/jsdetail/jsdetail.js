@@ -23,12 +23,27 @@ Page({
         app.util.alert("教室不存在","/pages/index/index");
         return
       }
+      var hasImgs = room.imgs && room.imgs.length > 0
       $this.setData({
         list:room,
         store:store,
+        intro:store.intro || "",
+        attention:store.attention || "",
+        // 没有图片只有视频时默认显示视频
+        currentTab: (!hasImgs && room.video) ? 0 : 1,
+        kefu:(app.globalData.config && app.globalData.config.kefu) || "omoletdance",
         store_id:options.store_id,
         room_id:options.room_id,
         hideLoading:true
+      })
+      // 价格和处理过图片宽度的介绍从教室详情接口拿；拿不到就用首页数据
+      app.util.json("Home/jsdetail",{id:room.id}).then((res) => {
+        if(res.data.errno!=0 || !res.data.data) return
+        var d = res.data.data
+        var up = { price_text: d.price_text || "" }
+        if(d.intro !== undefined) up.intro = d.intro || ""
+        if(d.attention !== undefined) up.attention = d.attention || ""
+        $this.setData(up)
       })
     })
     // original api
@@ -138,5 +153,11 @@ Page({
     var o = this.options || {}
     var l = this.data.list || {}
     return app.share(l.roomname, "/pages/jsdetail/jsdetail?store_id=" + o.store_id + "&room_id=" + o.room_id, (l.imgs && l.imgs[0]) || "")
+  },
+  // 朋友圈：单页模式只能看，不能登录下单
+  onShareTimeline: function () {
+    var o = this.options || {}
+    var l = this.data.list || {}
+    return { title: l.roomname || "omolet", query: "store_id=" + o.store_id + "&room_id=" + o.room_id }
   }
 })
