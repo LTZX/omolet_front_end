@@ -1,42 +1,86 @@
-<view class="yw">
-  <view class="yw-card fm">
-    <view class="f-row"><view class="f-lab">标题</view><input class="fv" value="{{title}}" placeholder="歌曲名 + 歌手名" maxlength="30" data-k="title" bindinput="input"/></view>
-    <picker mode="date" value="{{date}}" start="{{minDate}}" end="{{maxDate}}" bindchange="pickDate">
-      <view class="f-row"><view class="f-lab">日期</view><view class="fv {{date ? '' : 'ph'}}">{{dateText || '选哪天'}}</view><text class="arr">›</text></view>
-    </picker>
-    <view class="f-row"><view class="f-lab">时间</view><input class="fv" value="{{time_text}}" placeholder="19:00 / 下午 / 待定" maxlength="20" data-k="time_text" bindinput="input"/></view>
-    <view class="f-row"><view class="f-lab">类型</view>
-      <view class="chips"><view wx:for="{{types}}" wx:key="*this" class="chip {{type==item ? 'on' : ''}}" data-v="{{item}}" bindtap="pickType">{{item}}</view></view>
+<view class="cf">
+  <!-- 封面区：没图时整块是加图按钮；有图时大图是封面，下面一排是其余几张和加图 -->
+  <view wx:if="{{!images.length}}" class="cf-cover cf-cover-add" bindtap="addImg">
+    <view class="cf-cover-plus">{{uploading ? '…' : '＋'}}</view>
+    <view class="cf-cover-t1">{{uploading ? '上传中' : '加封面图'}}</view>
+    <view class="cf-cover-t2">最多 6 张，第一张当封面</view>
+  </view>
+  <block wx:else>
+    <view class="cf-cover" style="background-image:url({{images[0]}})" data-i="0" bindtap="preview">
+      <view class="cf-tag">封面</view>
+      <view class="cf-x" data-i="0" catchtap="removeImg">×</view>
     </view>
-    <picker range="{{needRange}}" value="{{needIdx}}" bindchange="pickNeed">
-      <view class="f-row"><view class="f-lab">人数</view><view class="fv">{{needRange[needIdx]}}</view><text class="arr">›</text></view>
-    </picker>
-    <view class="f-row"><view class="f-lab">审核</view>
-      <view class="chips"><view wx:for="{{shenheList}}" wx:key="*this" class="chip {{shenhe==index ? 'on' : ''}}" data-v="{{index}}" bindtap="pickShenhe">{{item}}</view></view>
+    <view class="cf-thumbs">
+      <block wx:for="{{images}}" wx:key="*this">
+        <view wx:if="{{index > 0}}" class="cf-th" style="background-image:url({{item}})" data-i="{{index}}" bindtap="preview">
+          <view class="cf-x cf-x-s" data-i="{{index}}" catchtap="removeImg">×</view>
+        </view>
+      </block>
+      <view wx:if="{{images.length < 6}}" class="cf-th cf-th-add" bindtap="addImg">{{uploading ? '…' : '＋'}}</view>
+      <view class="cf-thumbs-hint">{{images.length}}/6，第一张当封面</view>
     </view>
-    <view class="fr-hint">{{shenheHint[shenhe]}}</view>
-    <view class="f-row"><view class="f-lab">急车</view><view class="fv ph">急着找人，在列表里标红</view><switch checked="{{urgent}}" color="#36718c" bindchange="pickUrgent"/></view>
+  </block>
+
+  <view class="cf-body">
+    <input class="cf-title" value="{{title}}" placeholder="歌曲名 + 歌手名" placeholder-class="cf-ph" maxlength="30" data-k="title" bindinput="input"/>
+    <view class="cf-types">
+      <view wx:for="{{types}}" wx:key="*this" class="cf-type {{type==item ? 'on' : ''}}" data-v="{{item}}" bindtap="pickType">{{item}}</view>
+    </view>
+
+    <view class="cf-two">
+      <view class="cf-field">
+        <view class="cf-lab">日期</view>
+        <picker mode="date" value="{{date}}" start="{{minDate}}" end="{{maxDate}}" bindchange="pickDate">
+          <view class="cf-box {{date ? '' : 'cf-ph'}}">{{dateText || '选哪天'}}<text class="cf-arr">›</text></view>
+        </picker>
+      </view>
+      <view class="cf-field">
+        <view class="cf-lab">时间</view>
+        <input class="cf-box" value="{{time_text}}" placeholder="19:00 / 待定" placeholder-class="cf-ph" maxlength="20" data-k="time_text" bindinput="input"/>
+      </view>
+    </view>
+
+    <view class="cf-field">
+      <view class="cf-lab">人数</view>
+      <picker range="{{needRange}}" value="{{needIdx}}" bindchange="pickNeed">
+        <view class="cf-box">{{needRange[needIdx]}}<text class="cf-arr">›</text></view>
+      </picker>
+    </view>
+
+    <view class="cf-field">
+      <view class="cf-lab">谁能加入</view>
+      <view class="cf-radios">
+        <view wx:for="{{shenheList}}" wx:key="*this" class="cf-radio {{shenhe==index ? 'on' : ''}}" data-v="{{index}}" bindtap="pickShenhe">
+          <view class="cf-dot"></view>
+          <view class="cf-grow">
+            <view class="cf-r1">{{item}}</view>
+            <view class="cf-r2">{{shenheHint[index]}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="cf-urgent">
+      <view class="cf-grow">
+        <view class="cf-u1">急车</view>
+        <view class="cf-u2">急着找人，在列表里标红</view>
+      </view>
+      <switch checked="{{urgent}}" color="#c9534f" bindchange="pickUrgent"/>
+    </view>
+
+    <view class="cf-field">
+      <view class="cf-lab">约舞详情</view>
+      <view class="cf-ta-wrap">
+        <textarea class="cf-ta" value="{{content}}" placeholder="位置、要求、怎么排练…" placeholder-class="cf-ph" maxlength="500" data-k="content" bindinput="input"></textarea>
+        <view class="cf-cnt">{{content.length}}/500</view>
+      </view>
+    </view>
+
+    <view class="cf-field">
+      <view class="cf-lab">联系方式<text class="cf-lab-sub"> · 选填，只有加入的人看得到</text></view>
+      <input class="cf-box" value="{{contact}}" placeholder="比如：微信 xxx" placeholder-class="cf-ph" maxlength="40" data-k="contact" bindinput="input"/>
+    </view>
   </view>
 
-  <view class="yw-sec">图片<text>最多 6 张，第一张当封面</text></view>
-  <view class="yw-card ups">
-    <view class="up" wx:for="{{images}}" wx:key="*this" style="background-image:url({{item}})" data-i="{{index}}" bindtap="preview">
-      <view class="up-x" data-i="{{index}}" catchtap="removeImg">×</view>
-      <view class="up-cv" wx:if="{{index==0}}">封面</view>
-    </view>
-    <view class="up up-add" wx:if="{{images.length < 6}}" bindtap="addImg">
-      <view class="up-plus">{{uploading ? '…' : '＋'}}</view>{{uploading ? '上传中' : '加图片'}}
-    </view>
-  </view>
-
-  <view class="yw-sec">约舞详情</view>
-  <view class="yw-card fm">
-    <textarea class="ta" value="{{content}}" placeholder="位置、要求、怎么排练…" maxlength="500" data-k="content" bindinput="input"></textarea>
-    <view class="cnt">{{content.length}}/500</view>
-  </view>
-  <view class="yw-sec">联系方式<text>选填，只有加入的人看得到</text></view>
-  <view class="yw-card fm">
-    <view class="f-row"><input class="fv" value="{{contact}}" placeholder="比如：微信 xxx" maxlength="40" data-k="contact" bindinput="input"/></view>
-  </view>
-  <view class="yw-bottom"><view class="yw-btn {{saving || uploading ? 'off' : ''}}" bindtap="save">{{id ? '保存' : '发布约舞'}}</view></view>
+  <view class="cf-bottom"><view class="cf-btn {{saving || uploading ? 'off' : ''}}" bindtap="save">{{id ? '保存' : '发布约舞'}}</view></view>
 </view>
