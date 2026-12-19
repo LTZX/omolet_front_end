@@ -1,7 +1,7 @@
 @import "../yuewu.wxss";
 .fm{padding:0 24rpx}
-.fr{display:flex;align-items:center;min-height:96rpx;border-bottom:2rpx solid #f1f1f1;font-size:28rpx}
-.fl{width:110rpx;color:#555;flex:none}
+.f-row{display:flex;align-items:center;min-height:96rpx;border-bottom:2rpx solid #f1f1f1;font-size:28rpx}
+.f-lab{width:110rpx;color:#555;flex:none}
 .fv{flex:1;min-width:0}
 .ph{color:#bbb}
 .arr{color:#bbb;font-size:32rpx;margin-left:10rpx}
