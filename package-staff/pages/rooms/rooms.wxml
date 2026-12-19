@@ -1,16 +1,20 @@
 <view class="body">
   <search-bar placeholder="搜昵称或单号" value="{{keyword}}" bind:search="onSearch" />
-  <scroll-view scroll-x class="chips">
+  <scroll-view scroll-x enhanced show-scrollbar="{{false}}" class="chips">
     <view class="chip {{range==r.key?'on':''}}" wx:for="{{ranges}}" wx:for-item="r" wx:key="key" data-k="{{r.key}}" bindtap="setRange">{{r.name}}</view>
   </scroll-view>
-  <scroll-view scroll-x class="chips">
+  <scroll-view scroll-x enhanced show-scrollbar="{{false}}" class="chips sub">
     <view class="chip {{roomId==0?'on':''}}" data-id="0" bindtap="setRoom">全部教室</view>
     <view class="chip {{roomId==r.id?'on':''}}" wx:for="{{rooms}}" wx:for-item="r" wx:key="id" data-id="{{r.id}}" bindtap="setRoom">{{r.roomname}}</view>
   </scroll-view>
   <view class="card" wx:for="{{list}}" wx:key="orderid" data-url="/package-staff/pages/room-order/room-order?orderid={{item.orderid}}" bindtap="go">
     <view class="row">
       <view class="grow">
-        <view class="t1">{{item.when}}</view>
+        <block wx:if="{{item.time}}">
+          <view class="t1">{{item.time}}</view>
+          <view class="t2 day">{{item.day}}</view>
+        </block>
+        <view class="t1" wx:else>{{item.when}}</view>
         <view class="t2">{{item.room}} · {{item.who}}</view>
         <view class="t2">{{item.pay}}</view>
       </view>

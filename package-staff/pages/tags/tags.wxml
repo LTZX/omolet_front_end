@@ -1,4 +1,4 @@
-<view class="body">
+<view class="body has-fab">
   <view class="seg">
     <view class="seg-i {{kind=='interest'?'on':''}}" data-k="interest" bindtap="setKind">兴趣标签</view>
     <view class="seg-i {{kind=='rank'?'on':''}}" data-k="rank" bindtap="setKind">学习称号</view>

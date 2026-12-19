@@ -46,5 +46,11 @@ page{padding-bottom:100rpx;background:#f6f8f9}
 .cc-t{padding:16rpx 20rpx 20rpx}
 .cc-n{font-size:26rpx;font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cc-s{font-size:22rpx;color:#888;margin-top:6rpx;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 老师：竖版头像卡，私教的点进私教页 */
+.tc{display:inline-block;width:200rpx;margin-right:20rpx;vertical-align:top;white-space:normal}
+.tc-im{width:200rpx;height:250rpx;border-radius:24rpx;display:block;background:#e3f0f6}
+.tc-im.ph{text-align:center;line-height:250rpx;color:#6fa6c0;font-size:64rpx;font-weight:bold}
+.tc-n{font-size:26rpx;font-weight:bold;margin-top:12rpx;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tc-s{font-size:22rpx;color:#888;margin-top:4rpx;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cc-p{color:#e0794f;font-weight:bold;font-size:25rpx}
 .hfoot{height:40rpx}

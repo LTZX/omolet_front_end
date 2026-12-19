@@ -1,5 +1,5 @@
 <view class="body">
-  <scroll-view scroll-x class="chips">
+  <scroll-view scroll-x enhanced show-scrollbar="{{false}}" class="chips">
     <view class="chip {{cat==c.key?'on':''}}" wx:for="{{cats}}" wx:for-item="c" wx:key="key" data-k="{{c.key}}" bindtap="setCat">{{c.name}}</view>
   </scroll-view>
   <view class="warn" wx:if="{{userId}}">只看 {{userName}} 的操作 <text style="color:#36718c" bindtap="clearUser">看全部</text></view>

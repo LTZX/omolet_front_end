@@ -1,1 +1,3 @@
 @import "../../common.wxss";
+.home-sw{padding: 18rpx 24rpx; gap: 20rpx;}
+.home-sw .t2{margin-top: 4rpx;}

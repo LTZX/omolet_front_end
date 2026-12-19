@@ -1,5 +1,5 @@
-<view class="body">
-  <scroll-view scroll-x class="chips">
+<view class="body has-fab">
+  <scroll-view scroll-x enhanced show-scrollbar="{{false}}" class="chips">
     <view class="chip {{lid==t.id?'on':''}}" wx:for="{{teachers}}" wx:for-item="t" wx:key="id" data-id="{{t.id}}" bindtap="setTeacher">{{t.name}}</view>
   </scroll-view>
   <view class="card">
