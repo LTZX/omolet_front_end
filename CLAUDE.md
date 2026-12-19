@@ -29,3 +29,7 @@ node scripts/ci_upload.js --bump patch --desc "说明"
 - IP 白名单只加了这台机器的 IPv4（家宽会变）。报 `-10008 invalid ip` 就去小程序后台「开发管理 → 开发设置 → 小程序代码上传」更新白名单。
 - 上传后是开发版，要在小程序后台「版本管理」提交审核、发布。
 - 依赖后端新接口的前端改动：后端先上，小程序再提审。
+
+## 说「发」「发布」时
+
+前后端两个 repo 一起处理：两边 `main` 该提交的提交、push（不相关的未提交改动先问）；后端按它 CLAUDE.md 的流程 cherry-pick、`--dry-run`、上线、打 tag；前端 cherry-pick 到 `release/omolet`、跑上传脚本、提交 `scripts/mp_version.json` 并 push。依赖后端新接口的后端先上。发完两个 repo 都回 `main`，说明每一步的退出码。
