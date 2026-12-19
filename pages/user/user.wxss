@@ -67,9 +67,5 @@
 /* 「我的约舞」待同意人数 */
 .mymenu_dd .ywdot{position:static;display:inline-block;width:auto;height:34rpx;line-height:34rpx;border:0;padding:0 12rpx;margin-left:14rpx;border-radius:34rpx;background:#e0574f;color:#fff;font-size:22rpx;font-weight:normal;vertical-align:middle}
 .mymenu_dd .ywdot::after{display:none}
-/* 工作台模式：头像栏收紧，上面不留大白边 */
-.container.on .user_info{padding: 28rpx 40rpx 24rpx;}
-.container.on .user_img, .container.on .user_img image{width: 110rpx; height: 110rpx;}
-.container.on .user_img{margin-right: 24rpx;}
-.container.on .user_txt{padding-top: 0;}
-.container.on .szbtn{top: 28rpx;}
+/* 员工有工作台开关时：头像栏位置不变（开关前后一致），只收掉下面的留白，让开关卡往上贴 */
+.kdtop.has-stf .user_info{padding-bottom: 20rpx;}
