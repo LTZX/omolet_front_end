@@ -1,21 +1,21 @@
 <view class="yw">
   <view class="yw-card fm">
-    <view class="fr"><view class="fl">标题</view><input class="fv" value="{{title}}" placeholder="歌曲名 + 歌手名" maxlength="30" data-k="title" bindinput="input"/></view>
+    <view class="f-row"><view class="f-lab">标题</view><input class="fv" value="{{title}}" placeholder="歌曲名 + 歌手名" maxlength="30" data-k="title" bindinput="input"/></view>
     <picker mode="date" value="{{date}}" start="{{minDate}}" end="{{maxDate}}" bindchange="pickDate">
-      <view class="fr"><view class="fl">日期</view><view class="fv {{date ? '' : 'ph'}}">{{dateText || '选哪天'}}</view><text class="arr">›</text></view>
+      <view class="f-row"><view class="f-lab">日期</view><view class="fv {{date ? '' : 'ph'}}">{{dateText || '选哪天'}}</view><text class="arr">›</text></view>
     </picker>
-    <view class="fr"><view class="fl">时间</view><input class="fv" value="{{time_text}}" placeholder="19:00 / 下午 / 待定" maxlength="20" data-k="time_text" bindinput="input"/></view>
-    <view class="fr"><view class="fl">类型</view>
+    <view class="f-row"><view class="f-lab">时间</view><input class="fv" value="{{time_text}}" placeholder="19:00 / 下午 / 待定" maxlength="20" data-k="time_text" bindinput="input"/></view>
+    <view class="f-row"><view class="f-lab">类型</view>
       <view class="chips"><view wx:for="{{types}}" wx:key="*this" class="chip {{type==item ? 'on' : ''}}" data-v="{{item}}" bindtap="pickType">{{item}}</view></view>
     </view>
     <picker range="{{needRange}}" value="{{needIdx}}" bindchange="pickNeed">
-      <view class="fr"><view class="fl">人数</view><view class="fv">{{needRange[needIdx]}}</view><text class="arr">›</text></view>
+      <view class="f-row"><view class="f-lab">人数</view><view class="fv">{{needRange[needIdx]}}</view><text class="arr">›</text></view>
     </picker>
-    <view class="fr"><view class="fl">审核</view>
+    <view class="f-row"><view class="f-lab">审核</view>
       <view class="chips"><view wx:for="{{shenheList}}" wx:key="*this" class="chip {{shenhe==index ? 'on' : ''}}" data-v="{{index}}" bindtap="pickShenhe">{{item}}</view></view>
     </view>
     <view class="fr-hint">{{shenheHint[shenhe]}}</view>
-    <view class="fr"><view class="fl">急车</view><view class="fv ph">急着找人，在列表里标红</view><switch checked="{{urgent}}" color="#36718c" bindchange="pickUrgent"/></view>
+    <view class="f-row"><view class="f-lab">急车</view><view class="fv ph">急着找人，在列表里标红</view><switch checked="{{urgent}}" color="#36718c" bindchange="pickUrgent"/></view>
   </view>
 
   <view class="yw-sec">图片<text>最多 6 张，第一张当封面</text></view>
@@ -36,7 +36,7 @@
   </view>
   <view class="yw-sec">联系方式<text>选填，只有加入的人看得到</text></view>
   <view class="yw-card fm">
-    <view class="fr"><input class="fv" value="{{contact}}" placeholder="比如：微信 xxx" maxlength="40" data-k="contact" bindinput="input"/></view>
+    <view class="f-row"><input class="fv" value="{{contact}}" placeholder="比如：微信 xxx" maxlength="40" data-k="contact" bindinput="input"/></view>
   </view>
   <view class="yw-bottom"><view class="yw-btn {{saving || uploading ? 'off' : ''}}" bindtap="save">{{id ? '保存' : '发布约舞'}}</view></view>
 </view>
