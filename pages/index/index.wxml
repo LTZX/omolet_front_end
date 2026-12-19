@@ -3,7 +3,7 @@
   <page-state state="{{ps}}" msg="{{psMsg}}" fatal="{{psFatal}}" bind:retry="psRetry" bind:cancel="psCancel" tabbar bottom="{{tabBar.bottom}}" bg="#f6f8f9" />
   <view class="banner" wx:if="{{ad.length}}">
     <swiper class="swiper" indicator-dots="{{ad.length>1}}" autoplay="true" circular interval="5000" duration="800" indicator-color="rgba(255,255,255,.4)" indicator-active-color="#ffffff">
-      <swiper-item wx:for="{{ad}}" wx:key="image"><image src="{{item.image}}" class="slide-image" mode="aspectFill"/></swiper-item>
+      <swiper-item wx:for="{{ad}}" wx:key="image"><image src="{{item.image}}" class="slide-image" mode="aspectFill" data-src="{{item.image}}" bindload="psImg" binderror="psImg"/></swiper-item>
     </swiper>
   </view>
   <view class="gongg" wx:if="{{notice.length}}">
@@ -43,7 +43,7 @@
     <view class="hsub" wx:if="{{st.address}}">{{st.address}}</view>
     <scroll-view scroll-x class="hs" enhanced show-scrollbar="{{false}}">
       <navigator class="cc sm" hover-class="none" wx:for="{{st.rooms}}" wx:key="id" url="/pages/jsdetail/jsdetail?store_id={{st.id}}&room_id={{item.id}}">
-        <image class="cc-im" src="{{item.image}}" mode="aspectFill" wx:if="{{item.image}}" lazy-load></image>
+        <image class="cc-im" src="{{item.image}}" mode="aspectFill" wx:if="{{item.image}}" data-src="{{item.image}}" bindload="psImg" binderror="psImg"></image>
         <view class="cc-im ph" wx:else>⌂</view>
         <view class="cc-t">
           <view class="cc-n">{{item.roomname}}</view>

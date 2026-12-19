@@ -30,6 +30,8 @@ Page(app.util.page({
           store_id:options.store_id,
           room_id:options.room_id
         })
+        // 显示的是图片那一栏：等第一张图
+        if ($this.data.currentTab == 1 && hasImgs) return app.util.waitImgs($this, [room.imgs[0]])
       })
     })
   },

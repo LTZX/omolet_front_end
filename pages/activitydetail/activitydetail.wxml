@@ -1,6 +1,6 @@
 <view class="container">
   <page-state state="{{ps}}" msg="{{psMsg}}" fatal="{{psFatal}}" bind:retry="psRetry" bind:cancel="psCancel" />
-  <image class="content kbanner" src="{{list.image}}" data-src="{{list.image}}" mode="aspectFill"></image>
+  <image class="content kbanner" src="{{list.image}}" data-src="{{list.image}}" mode="aspectFill" bindload="psImg" binderror="psImg"></image>
   <view class="xtitle">{{list.name}}</view>
   <view class="xinfo_dl">{{list.riqi}} {{list.shijian}}</view>
   <view class="xtbot" wx:if="{{list && !list.hide_price}}">

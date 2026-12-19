@@ -93,6 +93,13 @@ util.page = function(conf){
 		util.abort(this);
 		if(unload) return unload.apply(this, arguments);
 	};
+	// 首屏图片 bindload / binderror 都接这个（要带 data-src），见 util.waitImgs
+	conf.psImg = function(e){
+		var w = this.__psWant, src = e.currentTarget.dataset.src;
+		if(!w || !src || !w.left[src]) return;
+		delete w.left[src];
+		if(!Object.keys(w.left).length) w.done();
+	};
 	conf.psRetry = function(){ if(this.__psLoader) this.__psLoader(); };
 	conf.psCancel = function(){
 		this.__psSeq = (this.__psSeq || 0) + 1;
@@ -134,6 +141,25 @@ util.boot = function(page, loader, opts){
 		if(soft) util.toast(msg);
 		else page.setData({ ps: 'error', psMsg: msg, psFatal: !!(e && e.fatal) });
 		return false;
+	});
+};
+// 等首屏几张图加载完（或出错）再揭开加载层：loader 里 setData 之后 return util.waitImgs(this, [url...])。
+// 对应的 <image> 加 bindload="psImg" binderror="psImg" data-src="{{同一个网址}}"。
+// 最多等 ms（默认 4 秒）：网络差时先把页面给出来，图慢慢出。
+util.waitImgs = function(page, urls, ms){
+	var left = {};
+	(urls || []).forEach(function(u){ if(u) left[u] = 1; });
+	if(page.__psWant) page.__psWant.done();
+	// 已经显示着（下拉刷新、换 tab）不等：同一张图不会再触发 load
+	if(!Object.keys(left).length || page.data.ps == 'ready') return Promise.resolve();
+	return new Promise(function(resolve){
+		var w = { left: left, done: function(){
+			clearTimeout(t);
+			if(page.__psWant === w) page.__psWant = null;
+			resolve();
+		} };
+		var t = setTimeout(w.done, ms || 4000);
+		page.__psWant = w;
 	});
 };
 // 悄悄重新登录换一个新凭证（已注册用户不用点授权：wx.login 拿 code 换 openid 就行）。

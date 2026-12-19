@@ -76,6 +76,7 @@ Page(app.util.page({
     app.util.boot(this, function () {
       return app.util.get($this, "Home/sijiao", {id:id}).then(function (d) {
         $this.setData({ laoshi:d.laoshi, times:d.times });
+        return app.util.waitImgs($this, [d.laoshi && d.laoshi.image])
       })
     })
   },

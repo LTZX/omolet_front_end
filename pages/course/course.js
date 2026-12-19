@@ -33,6 +33,7 @@ Page(app.util.page({
     var $this = this;
     return app.util.get(this, "kecheng/list", {type:this.data.type}).then(function (list) {
       $this.setData({ list: list || [] });
+      return app.util.waitImgs($this, (list || []).slice(0, 4).map(function (x) { return x.image }));
     });
   },
 

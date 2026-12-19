@@ -94,6 +94,7 @@ Page(app.util.page({
         + data.start_hour + ":" + data.start_minute + "-"
         + data.end_hour + ":" + data.end_minute;
         $this.setData({ list: data })
+        return app.util.waitImgs($this, [data.image])
       })
     })
   },
