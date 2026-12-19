@@ -1,5 +1,5 @@
 const app = getApp();
-Page({
+Page(app.util.page({
 
   /**
    * 页面的初始数据
@@ -8,8 +8,7 @@ Page({
     buyid:"",
     buynickname:"帮他人预定",
     youhuima:"",
-    jibie:"不使用会员卡",
-    hideLoading:false
+    jibie:"不使用会员卡"
   },
   CheckYouhuima:function(){
     var $this = this
@@ -86,16 +85,6 @@ Page({
   },
   onLoad: function (options) {
     var openid = wx.getStorageSync('openid')
-    app.util.json("user/employee",{openid:openid}).then((res) => {
-      if(res.data.errno==0){
-        this.setData({
-          user:res.data.data
-        })
-      }else{
-        app.util.fail(res);
-      }
-    })    
-
     // 新详情页会 encodeURIComponent，老的没编码：先按编码过的解，不行再按原样解
     var raw = options.obj || "[]";
     var obj = [];
@@ -115,11 +104,14 @@ Page({
       ori_total:total.toFixed(2)
     })
     var $this = this;
-    // 退订说明在首页数据里；从别处直接进来（没走过首页）时先补拉，不然读 config 会报错卡住
-    app.ensureHome().then(() => {
-      $this.setData({
-        tuiding:(app.globalData.config || {}).tuiding || "",
-        hideLoading:true
+    // 退订说明（首页数据里的）和「是不是员工」一起拉；首页数据本机有就不用再拉
+    app.util.boot(this, function () {
+      var cfg = app.globalData.config ? Promise.resolve() : app.loadHome()
+      return Promise.all([
+        cfg,
+        app.util.get($this, "user/employee", {openid:openid}).catch(function (e) { if (e.errno == -2) throw e; return 0 })
+      ]).then(function (r) {
+        $this.setData({ tuiding:(app.globalData.config || {}).tuiding || "", user:r[1] })
       })
     })
   },
@@ -158,4 +150,4 @@ Page({
   onReachBottom: function () {
 
   }
-})
+}))

@@ -1,3 +1,4 @@
+<page-state state="{{ps}}" msg="{{psMsg}}" fatal="{{psFatal}}" bind:retry="psRetry" bind:cancel="psCancel" />
 <view class="yw" wx:if="{{d}}">
   <swiper wx:if="{{d.images.length}}" class="sw" indicator-dots="{{d.images.length>1}}" indicator-active-color="#fff" circular>
     <swiper-item wx:for="{{d.images}}" wx:key="*this"><image class="sw-img" src="{{item}}" mode="aspectFill" data-i="{{index}}" bindtap="preview"></image></swiper-item>

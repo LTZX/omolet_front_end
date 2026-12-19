@@ -1,29 +1,35 @@
 const app = getApp();
-Page({
+Page(app.util.page({
 
   /**
    * 页面的初始数据
    */
   data: {
     tab:1,
-    hideLoading:false,
   },
   tab:function(e){
     var tab = e.currentTarget.dataset.tab;
     this.setData({
-      hideLoading:false,
       tab:tab
     })
-    this.onLoad();
+    this.reload();
   },
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad: function (options) {
+    this._opt = options;
+    app.util.boot(this, function () { return this.load(options) });
+  },
+  // 重新拉（换 tab、回到这页）：不盖住页面，旧列表先留着
+  reload: function () {
+    app.util.boot(this, function () { return this.load(this._opt) }, { soft: true });
+  },
+  load: function (options) {
     var $this = this;
     var openid = wx.getStorageSync('openid')
-    app.util.json("vip/mycard",{openid:openid,tab:this.data.tab}).then((res) => {
-      if(res.data.errno==0){
+    return app.util.get(this, "vip/mycard", {openid:openid,tab:this.data.tab}).then((data) => {
+      var res = { data: { errno: 0, data: data } };
         var list = [];
         for(var i = 0; i < res.data.data.length; i++) {
           if(res.data.data[i].Ctype != null) { 
@@ -36,13 +42,8 @@ Page({
           }
         }
         $this.setData({
-          list: list,
-          hideLoading:true
+          list: list
         })
-      }else{
-        $this.setData({ hideLoading:true });
-        app.util.fail(res);
-      }
     });
   },
 
@@ -87,4 +88,4 @@ Page({
   onReachBottom: function () {
 
   }
-})
+}))

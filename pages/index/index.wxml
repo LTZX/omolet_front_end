@@ -1,6 +1,6 @@
 <!-- 主页（A）：轮播、公告、我的近期（登录且有才出）、4 宫格、门店教室、近期课程、活动和约舞、老师 -->
 <view class="container hm" style="padding-bottom: {{tabBar.bottom}}px;">
-  <loading hidden="{{hideLoading}}">加载中...</loading>
+  <page-state state="{{ps}}" msg="{{psMsg}}" fatal="{{psFatal}}" bind:retry="psRetry" bind:cancel="psCancel" tabbar bottom="{{tabBar.bottom}}" bg="#f6f8f9" />
   <view class="banner" wx:if="{{ad.length}}">
     <swiper class="swiper" indicator-dots="{{ad.length>1}}" autoplay="true" circular interval="5000" duration="800" indicator-color="rgba(255,255,255,.4)" indicator-active-color="#ffffff">
       <swiper-item wx:for="{{ad}}" wx:key="image"><image src="{{item.image}}" class="slide-image" mode="aspectFill"/></swiper-item>

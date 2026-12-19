@@ -1,5 +1,5 @@
 <view class="container">
-  <loading hidden="{{hideLoading}}">加载中...</loading>
+  <page-state state="{{ps}}" msg="{{psMsg}}" fatal="{{psFatal}}" bind:retry="psRetry" bind:cancel="psCancel" />
   <view class="mycard_hd">
     <view class="mycard_tab{{tab == 1?' active':''}}" bindtap="tab" data-tab="1">生效中</view>
     <view class="mycard_tab{{tab == -1?' active':''}}" bindtap="tab" data-tab="-1">已失效</view>

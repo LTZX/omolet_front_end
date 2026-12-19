@@ -6,7 +6,7 @@ var WEEK = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'
 var NEED = []
 for (var i = 2; i <= 30; i++) NEED.push(i + ' 人（含我）')
 
-Page({
+Page(app.util.page({
   data: {
     id: 0, title: '', date: '', dateText: '', time_text: '', type: '路演', shenhe: 0, urgent: false,
     needIdx: 3, needRange: NEED, images: [], content: '', contact: '',
@@ -26,23 +26,28 @@ Page({
     if (!wx.getStorageSync('token')) {
       // 登录页登好会 navigateBack 回来，onShow 里再接着加载
       this._needLoad = true
+      this.setData({ ps: 'ready' })
       app.util.alert('请先登录', '/pages/login/login')
       return
     }
-    if (this.data.id) this.loadForm()
+    // 新发起不用等任何数据；编辑要先读出原来的内容
+    if (this.data.id) app.util.boot(this, this.loadForm)
+    else this.setData({ ps: 'ready' })
   },
   onShow: function () {
     if (this._needLoad && wx.getStorageSync('token')) {
       this._needLoad = false
-      if (this.data.id) this.loadForm()
+      if (this.data.id) app.util.boot(this, this.loadForm)
     }
   },
   loadForm: function () {
     var $this = this
-    wx.showLoading({ title: '加载中' })
-    app.util.staff('yuewu/form', { id: this.data.id }).then(function (d) {
-      wx.hideLoading()
-      if (!d || d.errno != 0) { app.util.toast(d && d.message); return }
+    return app.util.staff('yuewu/form', { id: this.data.id }, { page: this, quiet: true, retry: 1 }).then(function (d) {
+      if (!d || d.errno != 0) {
+        var e = new Error((d && d.message) || '加载失败，请稍后重试')
+        e.errno = d ? d.errno : -1
+        throw e
+      }
       var f = d.data
       $this.setData({
         title: f.title, time_text: f.time_text, type: f.type, shenhe: f.shenhe, urgent: !!f.urgent,
@@ -140,4 +145,4 @@ Page({
       }
     })
   }
-})
+}))

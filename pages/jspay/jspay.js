@@ -1,5 +1,5 @@
 const app = getApp();
-Page({
+Page(app.util.page({
 
   /**
    * 页面的初始数据
@@ -8,8 +8,7 @@ Page({
     buyid:"",
     buynickname:"帮他人预定",
     youhuima:"",
-    jibie:"不使用会员卡",
-    hideLoading:false
+    jibie:"不使用会员卡"
   },
   CheckYouhuima:function(){
     var $this = this
@@ -88,15 +87,6 @@ Page({
   },
   onLoad: function (options) {
     var openid = wx.getStorageSync('openid')
-    app.util.json("user/employee",{openid:openid}).then((res) => {
-      if(res.data.errno==0){
-        this.setData({
-          user:res.data.data
-        })
-      }else{
-        app.util.fail(res);
-      }
-    })    
     wx.setStorageSync('orderid', 0)
     wx.setStorageSync('vipalias', "不使用会员卡")
     const obj = JSON.parse(options.obj);
@@ -113,11 +103,14 @@ Page({
       ori_total:total.toFixed(2)
     })
     var $this = this;
-    // 从分享进来时首页数据还没拉（globalData.config 是空的），先拉再读退订须知
-    app.ensureHome().then(function () {
-      $this.setData({
-        tuiding:(app.globalData.config || {}).tuiding || '',
-        hideLoading:true
+    // 退订说明（首页数据里的）和「是不是员工」一起拉；首页数据本机有就不用再拉
+    app.util.boot(this, function () {
+      var cfg = app.globalData.config ? Promise.resolve() : app.loadHome()
+      return Promise.all([
+        cfg,
+        app.util.get($this, "user/employee", {openid:openid}).catch(function (e) { if (e.errno == -2) throw e; return 0 })
+      ]).then(function (r) {
+        $this.setData({ tuiding:(app.globalData.config || {}).tuiding || "", user:r[1] })
       })
     })
   },
@@ -177,4 +170,4 @@ Page({
   onReachBottom: function () {
 
   }
-})
+}))

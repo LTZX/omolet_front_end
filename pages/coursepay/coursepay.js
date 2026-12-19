@@ -1,5 +1,5 @@
 const app = getApp()
-Page({
+Page(app.util.page({
 
   /**
    * 页面的初始数据
@@ -11,8 +11,7 @@ Page({
     buynickname:"帮他人预定",
     //会员卡订单id
     orderid:0,
-    id:0,
-    hideLoading:false
+    id:0
   },
   CheckYouhuima:function(){
     var $this = this
@@ -91,35 +90,19 @@ Page({
    */
   onLoad: function (options) {
     var openid = wx.getStorageSync('openid')
-    app.util.json("user/employee",{openid:openid}).then((res) => {
-      if(res.data.errno==0){
-        this.setData({
-          user:res.data.data
-        })
-      }else{
-        app.util.fail(res);
-      }
-    }) 
     wx.setStorageSync('orderid', 0);
-    // var orderid = wx.getStorageSync('orderid')
-    this.setData({
-      // orderid:orderid,
-      id:options.id
-    })
+    this.setData({ id:options.id })
     var $this = this;
-    app.util.json("kecheng/coursedetail",{id:options.id}).then((res) => {
-      if(res.data.errno==0){
-        $this.setData({
-          list:res.data.data,
-          total:res.data.data.price,
-          ori_total:res.data.data.price,
-          hideLoading:true
-        })
-      }else{
-        $this.setData({ hideLoading:true });
-        app.util.fail(res);
-      }
-    });
+    // 课程和「是不是员工」一起拉（以前一个接一个）；lite = 不要课程介绍图文，支付页用不上
+    app.util.boot(this, function () {
+      return Promise.all([
+        app.util.get($this, "kecheng/coursedetail", {id:options.id, lite:1}),
+        app.util.get($this, "user/employee", {openid:openid}).catch(function (e) { if (e.errno == -2) throw e; return 0 })
+      ]).then(function (r) {
+        var c = r[0]
+        $this.setData({ list:c, total:c.price, ori_total:c.price, user:r[1] })
+      })
+    })
   },
 
   /**
@@ -191,4 +174,4 @@ Page({
   onReachBottom: function () {
 
   }
-})
+}))

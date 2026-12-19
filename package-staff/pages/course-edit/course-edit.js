@@ -1,6 +1,6 @@
 var S = require('../../utils/staff.js')
 
-Page({
+Page(S.page({
   data: { item: null, images: [], types: [], laoshi: [], stores: [], rooms: [] },
   alertOnEdit: true, // 改过没保存，返回前提示（见 S.dirty）
   onLoad: function (o) {
@@ -53,4 +53,4 @@ Page({
       else wx.navigateBack()
     })
   }
-})
+}))

@@ -1,6 +1,6 @@
 var S = require('../../utils/staff.js')
 
-Page({
+Page(S.page({
   data: { d: null },
   onLoad: function (o) { this.q = { type: o.type, id: o.id }; this.load() },
   onShow: function () { if (this.data.d && S.takeDirty()) this.load() },
@@ -23,4 +23,4 @@ Page({
       if (y) S.act('staff.orders/activate', { orderid: id }).then(function (ok) { if (ok) $this.load() })
     })
   }
-})
+}))

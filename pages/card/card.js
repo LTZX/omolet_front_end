@@ -1,13 +1,12 @@
 const app = getApp()
-Page({
+Page(app.util.page({
 
   /**
    * 页面的初始数据
    */
   data: {
     tab:"jiaoshi",
-    cards:{"jiaoshi":[], "kecheng":[]},
-    hideLoading:false
+    cards:{"jiaoshi":[], "kecheng":[]}
   },
   tab:function(e){
     var tab = e.currentTarget.dataset.tab;
@@ -18,20 +17,16 @@ Page({
    */
   onLoad: function (options) {
     var $this = this;
-    app.util.json("vip/list",{}).then((res) => {
-      if(res.data.errno==0){
-        for(var i = 0; i < res.data.data.length; i++) {
-          this.data.cards[res.data.data[i].type].push(res.data.data[i]);
+    app.util.boot(this, function () {
+      return app.util.get($this, "vip/list", {}).then(function (data) {
+        // 重试时从空的开始分，免得同一张卡出现两次
+        var cards = {"jiaoshi":[], "kecheng":[]}
+        for(var i = 0; i < (data || []).length; i++) {
+          if(cards[data[i].type]) cards[data[i].type].push(data[i]);
         }
-        $this.setData({
-          list:$this.data.cards[$this.data.tab],
-          hideLoading:true
-        })
-      }else{
-        $this.setData({ hideLoading:true });
-        app.util.fail(res);
-      }
-    });
+        $this.setData({ cards:cards, list:cards[$this.data.tab] })
+      })
+    })
   },
   /**
    * 生命周期函数--监听页面初次渲染完成
@@ -75,4 +70,4 @@ Page({
     var l = this.data.list || {}
     return app.share("omolet 办卡", "/pages/card/card")
   }
-})
+}))

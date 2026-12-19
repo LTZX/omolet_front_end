@@ -1,0 +1,16 @@
+<!-- 页面首屏加载层：盖住页面，数据读完才揭开。loading 转圈（稍慢才出「取消」），error 给原因和「重试」 -->
+<view wx:if="{{state=='loading' || state=='error'}}" class="ps" style="bottom: {{tabbar ? 'calc(98rpx + ' + bottom + 'px)' : '0'}}; background: {{bg}};" catchtouchmove="noop">
+  <view wx:if="{{state=='loading'}}" class="ps-box {{shown ? 'on' : ''}}">
+    <view class="ps-logo"><view class="ps-ring"></view><image class="ps-img" src="/images/logo-sm.png"></image></view>
+    <view class="ps-t">{{slow ? '网络有点慢，还在加载…' : '加载中…'}}</view>
+    <view wx:if="{{slow}}" class="ps-btn ghost" bindtap="cancel">取消</view>
+  </view>
+  <view wx:else class="ps-box on">
+    <view class="ps-logo"><image class="ps-img off" src="/images/logo-sm.png"></image><view class="ps-bang">!</view></view>
+    <view class="ps-t">{{msg || '加载失败'}}</view>
+    <view class="ps-row">
+      <view wx:if="{{canBack}}" class="ps-btn ghost" bindtap="back">{{backText}}</view>
+      <view wx:if="{{!fatal}}" class="ps-btn" bindtap="retry">重试</view>
+    </view>
+  </view>
+</view>

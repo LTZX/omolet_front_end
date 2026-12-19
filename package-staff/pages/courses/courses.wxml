@@ -1,3 +1,4 @@
+<page-state state="{{ps}}" msg="{{psMsg}}" fatal="{{psFatal}}" bind:retry="psRetry" bind:cancel="psCancel" />
 <view class="body">
   <search-bar placeholder="{{type=='kecheng'?'搜课程名或老师':'搜活动名'}}" value="{{keyword}}" bind:search="onSearch" />
   <view class="seg">

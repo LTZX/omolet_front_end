@@ -1,6 +1,6 @@
 var S = require('../../utils/staff.js')
 
-Page({
+Page(S.page({
   data: { roomId: 0, rooms: [], list: [], labels: [], note: '', item: null },
   onLoad: function () { this.load() },
   load: function () {
@@ -25,4 +25,4 @@ Page({
     var i = e.currentTarget.dataset.i, it = this.data.list[i], on = e.detail.value, $this = this
     S.act('staff.venue/timetoggle', { id: it.id, on: on ? 1 : 0 }).then(function (ok) { var s = {}; s['list[' + i + '].on'] = ok ? on : !on; $this.setData(s) })
   }
-})
+}))

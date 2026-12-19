@@ -5,7 +5,7 @@ function today() {
   var p = function (n) { return n < 10 ? '0' + n : '' + n }
   return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate())
 }
-Page({
+Page(S.page({
   data: { d: null, move: null, today: '' },
   onLoad: function (o) { this.orderid = o.orderid; this.load() },
   load: function () {
@@ -51,4 +51,4 @@ Page({
       if (y) S.act('staff.orders/activate', { orderid: $this.orderid }).then(function (ok) { if (ok) $this.load() })
     })
   }
-})
+}))

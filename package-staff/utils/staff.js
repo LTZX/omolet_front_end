@@ -10,14 +10,71 @@ function api(url, data) {
   return app.util.staff(url, data || {})
 }
 
-// 读数据：成功返回 data，失败提示并返回 null；没权限（403）提示后退回上一页
-function load(url, data) {
+// ---- 首屏加载层 ----
+// 页面用 S.page({...}) 包一下、wxml 放 <page-state>，就不用再管：页面还没显示过内容时，
+// S.load / S.loadList 的请求算「首屏」，全部回来才揭开；任何一个失败就显示原因和「重试」（重跑 onLoad）。
+// 显示过以后的加载（换 tab、搜索、下拉）照旧：失败只弹提示。
+function page(conf) {
+  var onLoad = conf.onLoad
+  conf.onLoad = function (o) {
+    this.__psOpts = o || {}
+    this.__psAuto = true
+    var $this = this
+    this.__psLoader = function () {
+      $this.__psPending = 0
+      $this.__psFailed = false
+      $this.setData({ ps: 'loading', psMsg: '', psFatal: false })
+      if (onLoad) onLoad.call($this, $this.__psOpts)
+      // onLoad 里什么都没拉（新建表单之类）：直接揭开
+      if (!$this.__psPending && !$this.__psFailed) $this.setData({ ps: 'ready' })
+    }
+    this.__psLoader()
+  }
+  return app.util.page(conf)
+}
+function topPage() {
+  var ps = getCurrentPages()
+  return ps[ps.length - 1]
+}
+// 这次请求是不是首屏的：返回页面（要记账）或 null
+function firstOf(pg) {
+  return pg && pg.__psAuto && pg.data.ps !== 'ready' && !pg.__psGone ? pg : null
+}
+function trackStart(pg) {
+  pg.__psPending = (pg.__psPending || 0) + 1
+  return pg.__psSeq || 0
+}
+// d: 接口结果；返回给页面的 data（失败 null）
+function trackEnd(pg, seq, d) {
+  pg.__psPending--
+  if (seq !== (pg.__psSeq || 0) || pg.__psGone) return d && d.errno == 0 ? d.data : null
+  if (d && d.errno == 0) {
+    if (!pg.__psPending && !pg.__psFailed) pg.setData({ ps: 'ready' })
+    return d.data
+  }
+  if (d && d.errno == -2) return null
+  if (!pg.__psFailed) {
+    pg.__psFailed = true
+    // 403 没权限、2 不存在：重试也没用，只给「返回」
+    var fatal = !!d && (d.errno == 403 || d.errno == 2)
+    pg.setData({ ps: 'error', psMsg: (d && d.message) || '加载失败，请稍后重试', psFatal: fatal })
+  }
+  return null
+}
+
+// 读数据：成功返回 data，失败返回 null。首屏的失败显示在加载层；之后的失败提示（没权限提示后退回上一页）
+function load(url, data, pg) {
+  var first = firstOf(pg || topPage())
+  if (first) {
+    var seq = trackStart(first)
+    return app.util.staff(url, data || {}, { page: first, quiet: true, retry: 1 }).then(function (d) { return trackEnd(first, seq, d) })
+  }
   return api(url, data).then(function (d) {
     if (d && d.errno == 0) return d.data
     if (d && d.errno == 403) {
       toast(d.message || '没有权限')
       setTimeout(function () { wx.navigateBack({ fail: function () { wx.reLaunch({ url: '/pages/user/user' }) } }) }, 1200)
-    } else if (d && d.errno != -1) {
+    } else if (d && d.errno != -1 && d.errno != -2) {
       toast((d && d.message) || '加载失败')
     }
     return null
@@ -118,7 +175,7 @@ function loadList(page, url, params, reset, onData) {
   page._listSeq = seq
   var no = reset ? 1 : (page.data.pageNo || 1) + 1
   page.setData({ loading: true })
-  return load(url, Object.assign({ page: no }, params || {})).then(function (data) {
+  return load(url, Object.assign({ page: no }, params || {}), page).then(function (data) {
     if (seq !== page._listSeq) return
     if (!data) { page.setData({ loading: false }); return }
     var list = reset ? data.list : (page.data.list || []).concat(data.list)
@@ -210,7 +267,7 @@ function plain(html, n) {
 }
 
 module.exports = {
-  toast: toast, prompt: prompt, api: api, load: load, act: act, confirm: confirm,
+  page: page, toast: toast, prompt: prompt, api: api, load: load, act: act, confirm: confirm,
   chooseImage: chooseImage, loadList: loadList, go: go, editRich: editRich, plain: plain,
   takeDirty: takeDirty, confirmOff: confirmOff, dirty: dirty, field: field, pick: pick, nameOf: nameOf, indexOf: indexOf
 }

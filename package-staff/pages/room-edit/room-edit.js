@@ -1,6 +1,6 @@
 var S = require('../../utils/staff.js')
 
-Page({
+Page(S.page({
   data: { item: null, stores: [], types: [], locks: [] },
   alertOnEdit: true, // 改过没保存，返回前提示（见 S.dirty）
   onLoad: function (o) {
@@ -30,4 +30,4 @@ Page({
     it.photos = it.photos.join(',')
     S.act('staff.venue/roomsave', it).then(function (d) { if (d) wx.navigateBack() })
   }
-})
+}))

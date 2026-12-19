@@ -1,11 +1,10 @@
 const app = getApp();
-Page({
+Page(app.util.page({
 
   /**
    * 页面的初始数据
    */
   data: {
-    hideLoading:false,
     phonenumber:"",
   },
   initTime:function(start, end) {
@@ -50,16 +49,16 @@ Page({
     if(phonenumber.length != 11) {
       app.util.alert("请输入正确手机号");
     } else {
-      $this.setData({ hideLoading:false })
+      wx.showLoading({ title: '请稍候', mask: true });
       app.util.json("user/setphone",{openid:openid, mobile:phonenumber}).then((res) => {
         if(res.data.errno==0){
-          $this.setData({ hideLoading:true, showModal:false });
+          wx.hideLoading(); $this.setData({ showModal:false });
           wx.redirectTo({
             // 以前这里跳的是课程支付页，新用户填完手机号会落到同 id 的课程上
             url: '/pages/activitypay/activitypay?id='+this.data.list.id+'&start=' + this.data.start+'&end=' + this.data.end,
           })
         }else{
-          $this.setData({ hideLoading:true });
+          wx.hideLoading();
           app.util.fail(res);
         }
       })
@@ -76,11 +75,16 @@ Page({
       if(!course.can_book) {
         app.util.alert(course.book_text || "暂不能报名")
       } else {
-        $this.setData({ hideLoading:false })
+        // 详情里已经说了有手机号：直接去付款，不用再问一次服务器
+        if(course.has_phone) {
+          wx.redirectTo({ url: '/pages/activitypay/activitypay?id='+course.id+'&start=' + this.data.start+'&end=' + this.data.end })
+          return
+        }
+        wx.showLoading({ title: '请稍候', mask: true });
         app.util.json("user/getphone",{openid:openid}).then((res) => {
           if(res.data.errno==0){
             var phone = res.data.data;
-            $this.setData({ hideLoading:true });
+            wx.hideLoading();
             if(phone === "") {
               $this.setData({ showModal:true });
             } else {
@@ -89,7 +93,7 @@ Page({
               })
             } // 输入手机号
           }else{
-            $this.setData({ hideLoading:true });
+            wx.hideLoading();
             app.util.fail(res);
           } 
         }) // 手机号
@@ -115,31 +119,17 @@ Page({
   onLoad: function (options) {
     var $this = this;
     $this.setData({ kefu: (app.globalData.config && app.globalData.config.kefu) || "omoletdance" })
-    app.util.json("activity/activitydetail",{id:options.id,openid:wx.getStorageSync('openid')}).then((res) => {
-      if(res.data.errno==0){
-        if(res.data.data.shijian == "自选时段") {
-          $this.initTime(res.data.data.start_time_str, res.data.data.end_time_str);
-          $this.setData({
-            start:$this.data.time[0].start,
-            end:$this.data.time[0].end,
-          })
+    app.util.boot(this, function () {
+      return app.util.get($this, "activity/activitydetail", {id:options.id,openid:wx.getStorageSync('openid')}).then(function (d) {
+        if(d.shijian == "自选时段") {
+          $this.initTime(d.start_time_str, d.end_time_str);
+          $this.setData({ start:$this.data.time[0].start, end:$this.data.time[0].end })
         } else {
-          $this.setData({
-            start:res.data.data.start_time_str,
-            end:res.data.data.end_time_str,
-          })
+          $this.setData({ start:d.start_time_str, end:d.end_time_str })
         }
-        $this.setData({
-          list:res.data.data,
-          hideLoading:true
-        })
-      }else{
-        $this.setData({ hideLoading:true });
-        // 活动不存在或已下架：提示后返回
-        if(res.data.errno == 2) app.util.alert(res.data.message || "活动不存在或已下架", "back", 1);
-        else app.util.fail(res);
-      }
-    });
+        $this.setData({ list:d })
+      })
+    })
   },
   //预览图片
   previewImage: function (e) {
@@ -219,4 +209,4 @@ Page({
     var l = this.data.list || {}
     return { title: (l.name) || "omolet", query: "id=" + o.id }
   }
-})
+}))

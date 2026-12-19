@@ -119,34 +119,61 @@ App({
       "position": "bottom"
     }
   },
-  // 拉首页数据（广告、公告、店面和教室）填进 globalData，返回 roomcate。
+  // 拉首页数据（广告、公告、店面和教室、首页各栏）填进 globalData，成功 resolve 门店列表，失败 reject（带 errno、message）。
   // 首页每次都调；教室列表/详情从分享卡片直接点开时首页没走过，也靠它补数据。
+  // 同时有几处要时共用一次请求；成功后存一份在本机，下次打开首页先用它秒出，再悄悄换成新的。
   loadHome: function () {
     var $this = this
-    return this.util.json("home/index",{}).then((res) => {
-      if(res.data.errno!=0) return null
-      var g = $this.globalData
-      g.config = res.data.data.config
-      g.ad = res.data.data.ad
-      g.notice = res.data.data.notice
-      g.stores = res.data.data.roomcate
-      g.home = res.data.data
-      // dic[store_id] = store_idx；room_dic[store_id][room_id] = room_idx
-      var data = g.stores
-      for(var i=0; i<data.length; i++) {
-        var store_id = data[i].id
-        g.dic[store_id] = i
-        g.room_dic[store_id] = {}
-        for(var j=0; j<data[i].rooms.length; j++) {
-          g.room_dic[store_id][data[i].rooms[j].id] = j
-        }
+    if (this._homeTask) return this._homeTask
+    var t = this.util.json("home/index", {}, { quiet: true, retry: 1 }).then((res) => {
+      $this._homeTask = null
+      var d = res.data || {}
+      if (d.errno != 0 || !d.data) {
+        var e = new Error(d.message || '加载失败，请稍后重试')
+        e.errno = d.errno
+        throw e
       }
-      return g.stores
-    })
+      $this.applyHome(d.data)
+      $this.globalData.homeFresh = true
+      try { wx.setStorage({ key: 'home_cache', data: d.data }) } catch (err) {}
+      return $this.globalData.stores
+    }, (err) => { $this._homeTask = null; throw err })
+    this._homeTask = t
+    return t
   },
-  // 已经有门店数据就直接用，没有（从分享进来）再拉
+  // 上次存的首页数据，填进 globalData；没有返回 false
+  homeFromCache: function () {
+    var c = null
+    try { c = wx.getStorageSync('home_cache') } catch (e) {}
+    if (!c || !c.roomcate) return false
+    this.applyHome(c)
+    return true
+  },
+  applyHome: function (data) {
+    var g = this.globalData
+    g.config = data.config
+    g.ad = data.ad
+    g.notice = data.notice
+    g.stores = data.roomcate || []
+    g.home = data
+    // dic[store_id] = store_idx；room_dic[store_id][room_id] = room_idx
+    g.dic = {}
+    g.room_dic = {}
+    var st = g.stores
+    for (var i = 0; i < st.length; i++) {
+      var store_id = st[i].id
+      g.dic[store_id] = i
+      g.room_dic[store_id] = {}
+      var rooms = st[i].rooms || []
+      for (var j = 0; j < rooms.length; j++) {
+        g.room_dic[store_id][rooms[j].id] = j
+      }
+    }
+    g.homeFresh = false
+  },
+  // 已经有这次打开拉到的门店数据就直接用，没有（从分享进来）再拉
   ensureHome: function () {
-    if(this.globalData.stores) return Promise.resolve(this.globalData.stores)
+    if (this.globalData.stores && this.globalData.homeFresh) return Promise.resolve(this.globalData.stores)
     return this.loadHome()
   },
   // 分享卡片：标题和图由页面给，路径带上参数，别人点开能直接看到同一页

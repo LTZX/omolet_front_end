@@ -1,6 +1,6 @@
 var S = require('../../utils/staff.js')
 
-Page({
+Page(S.page({
   data: { d: null },
   onLoad: function (o) { this.id = o.id; this.load() },
   onShow: function () { if (this.data.d && S.takeDirty()) this.load() },
@@ -31,4 +31,4 @@ Page({
       S.act('staff.users/blacklist', { id: $this.id, on: 1, reason: c }).then(function (ok) { if (ok) $this.load() })
     })
   }
-})
+}))

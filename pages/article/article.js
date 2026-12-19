@@ -1,5 +1,5 @@
 const app = getApp()
-Page({
+Page(app.util.page({
   /**
    * 页面的初始数据
    */
@@ -11,20 +11,12 @@ Page({
    */
   onLoad: function (options) {
     var $this = this
-    app.util.json("Home/article",{id:options.id}).then((res) => {
-      if(res.data.errno==0){
-        wx.setNavigationBarTitle({
-          title: res.data.data.title,
-        })
-        $this.setData({
-          list:res.data.data
-        })
-      }else if(res.data.errno==2){
-        app.util.alert(res.data.message || "内容不存在", "back", 1);
-      }else{
-        app.util.fail(res);
-      }
-    });
+    app.util.boot(this, function () {
+      return app.util.get($this, "Home/article", {id:options.id}).then(function (d) {
+        wx.setNavigationBarTitle({ title: d.title || "omolet" })
+        $this.setData({ list:d })
+      })
+    })
   },
   /**
    * 生命周期函数--监听页面初次渲染完成
@@ -68,4 +60,4 @@ Page({
     var l = this.data.list || {}
     return app.share(l.title, "/pages/article/article?id=" + o.id)
   }
-})
+}))

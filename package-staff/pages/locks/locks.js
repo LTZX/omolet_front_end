@@ -1,6 +1,6 @@
 var S = require('../../utils/staff.js')
 
-Page({
+Page(S.page({
   data: { list: [], note: '' },
   onLoad: function () { this.load() },
   load: function () { var $this = this; return S.load('staff.venue/locks').then(function (d) { if (d) $this.setData(d) }) },
@@ -11,4 +11,4 @@ Page({
       if (c !== null) S.act('staff.venue/lockrename', { id: it.id, name: c }).then(function (ok) { if (ok) $this.load() })
     })
   }
-})
+}))

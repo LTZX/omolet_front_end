@@ -1,6 +1,6 @@
 var S = require('../../utils/staff.js')
 
-Page({
+Page(S.page({
   data: { item: null },
   alertOnEdit: true, // 改过没保存，返回前提示（见 S.dirty）
   onLoad: function (o) {
@@ -22,4 +22,4 @@ Page({
     if (!it.name || !it.address) { S.toast('请填门店名和地址'); return }
     S.act('staff.venue/storesave', it).then(function (d) { if (d) wx.navigateBack() })
   }
-})
+}))

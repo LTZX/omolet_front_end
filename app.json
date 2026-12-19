@@ -41,6 +41,13 @@
     "navigationBarTextStyle": "black"
   },
   "style": "v2",
+  "networkTimeout": {
+    "request": 15000,
+    "uploadFile": 60000
+  },
+  "usingComponents": {
+    "page-state": "/components/page-state/page-state"
+  },
   "sitemapLocation": "sitemap.json",
   "subPackages": [
     {

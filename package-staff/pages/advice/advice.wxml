@@ -1,3 +1,4 @@
+<page-state state="{{ps}}" msg="{{psMsg}}" fatal="{{psFatal}}" bind:retry="psRetry" bind:cancel="psCancel" />
 <view class="body">
   <view class="card" wx:for="{{list}}" wx:key="id">
     <view class="row" data-url="{{item.uid ? '/package-staff/pages/user/user?id=' + item.uid : ''}}" bindtap="go">

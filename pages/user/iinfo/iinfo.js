@@ -1,5 +1,5 @@
 const app = getApp();
-Page({
+Page(app.util.page({
 
   /**
    * 页面的初始数据
@@ -105,11 +105,11 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad: function (options) {
-      wx.showLoading({ title: '加载中...'})
     var openid=wx.getStorageSync('openid')
     var $this = this;
-    app.util.json("user/info",{openid:openid}).then((res) => {
-      if(res.data.errno==0){
+    app.util.boot(this, function () {
+      return app.util.get($this, "user/info", {openid:openid}).then(function (data) {
+        var res = { data: { data: data } };
         $this.setData({
         //   list:res.data.data,
           interest:res.data.data.interest,
@@ -120,11 +120,8 @@ Page({
           index:res.data.data.index,
           avatar:res.data.data.avatar,
         })
-        wx.hideLoading({ })
-      }else{
-        app.util.fail(res);
-      }
-    });
+      })
+    })
   },
   bindPickerChange: function (e) {
     this.setData({
@@ -178,4 +175,4 @@ Page({
   onReachBottom: function () {
 
   }
-})
+}))

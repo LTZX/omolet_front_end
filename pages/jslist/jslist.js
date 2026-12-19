@@ -1,11 +1,10 @@
 const app = getApp();
-Page({
+Page(app.util.page({
 
   /**
    * 页面的初始数据
    */
   data: {
-    hideLoading:false,
   },
   /**
    * 生命周期函数--监听页面加载
@@ -13,24 +12,16 @@ Page({
   onLoad: function (options) {
     var $this = this;
     // 从分享卡片直接点开时首页没走过，先补门店数据
-    app.ensureHome().then((stores) => {
-      var store = stores && stores[app.globalData.dic[options.store_id]]
-      if(!store){
-        app.util.alert("门店不存在","/pages/index/index");
-        return
-      }
-      $this.setData({
-        list:store.rooms,
-        store_id:options.store_id,
-        store_name:store.name,
-        hideLoading:true
+    app.util.boot(this, function () {
+      return app.ensureHome().then(function (stores) {
+        var store = stores && stores[app.globalData.dic[options.store_id]]
+        if(!store){
+          var e = new Error("门店不存在"); e.errno = 2; e.fatal = true; throw e
+        }
+        $this.setData({ list:store.rooms, store_id:options.store_id, store_name:store.name })
       })
     })
   },
-
-  /**
-   * 生命周期函数--监听页面初次渲染完成
-   */
   onReady: function () {
 
   },
@@ -76,4 +67,4 @@ Page({
     var l = this.data.list || {}
     return app.share((this.data.store_name || "omolet") + " 教室", "/pages/jslist/jslist?store_id=" + o.store_id)
   }
-})
+}))

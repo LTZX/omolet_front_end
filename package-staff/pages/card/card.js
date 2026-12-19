@@ -2,7 +2,7 @@ var S = require('../../utils/staff.js')
 
 var PAUSE = [{ value: 0, name: '不暂停' }]
 for (var i = 1; i <= 12; i++) PAUSE.push({ value: i, name: '暂停 ' + i + ' 个月' })
-Page({
+Page(S.page({
   data: { d: null, sheng: 0, pause: 0, resume: false, reason: '', pauseOpts: PAUSE },
   onLoad: function (o) { this.id = o.id; this.load() },
   load: function () {
@@ -44,4 +44,4 @@ Page({
       })
     })
   }
-})
+}))

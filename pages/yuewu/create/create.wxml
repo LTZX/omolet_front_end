@@ -1,4 +1,5 @@
 <view class="cf">
+  <page-state state="{{ps}}" msg="{{psMsg}}" fatal="{{psFatal}}" bind:retry="psRetry" bind:cancel="psCancel" />
   <!-- 封面区：没图时整块是加图按钮；有图时大图是封面，下面一排是其余几张和加图 -->
   <view wx:if="{{!images.length}}" class="cf-cover cf-cover-add" bindtap="addImg">
     <view class="cf-cover-plus">{{uploading ? '…' : '＋'}}</view>

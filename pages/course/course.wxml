@@ -1,5 +1,5 @@
 <view class="container" style="padding-bottom: {{tabBar.bottom}}px;">
-  <loading hidden="{{hideLoading}}">加载中...</loading>
+  <page-state state="{{ps}}" msg="{{psMsg}}" fatal="{{psFatal}}" bind:retry="psRetry" bind:cancel="psCancel" tabbar bottom="{{tabBar.bottom}}" />
   <view class='kclist_toggle' wx:if="{{type!=='私教'}}">
     <view class='kclist_toggle_ele {{viewType=="0"?" active":""}}' data-viewType="0" bindtap="viewType">类型</view>
     <view class='kclist_toggle_ele {{viewType=="1"?" active":""}}' data-viewType="1" bindtap="viewType">日历</view>

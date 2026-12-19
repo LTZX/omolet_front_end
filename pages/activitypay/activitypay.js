@@ -1,5 +1,5 @@
 const app = getApp()
-Page({
+Page(app.util.page({
 
   /**
    * 页面的初始数据
@@ -9,8 +9,7 @@ Page({
     jibie:"不使用会员卡",
     //会员卡订单id
     orderid:0,
-    id:0,
-    hideLoading:false
+    id:0
   },
   CheckYouhuima:function(){
     var $this = this
@@ -74,21 +73,11 @@ Page({
       end: options.end
     })
     var $this = this;
-    app.util.json("activity/activitydetail",{id:options.id}).then((res) => {
-      if(res.data.errno==0){
-        $this.setData({
-          list:res.data.data,
-          total:res.data.data.price,
-          ori_total:res.data.data.price,
-          hideLoading:true,
-          start: options.start,
-          end: options.end
-        })
-      }else{
-        $this.setData({ hideLoading:true });
-        app.util.fail(res);
-      }
-    });
+    app.util.boot(this, function () {
+      return app.util.get($this, "activity/activitydetail", {id:options.id, lite:1}).then(function (d) {
+        $this.setData({ list:d, total:d.price, ori_total:d.price })
+      })
+    })
   },
 
   /**
@@ -160,4 +149,4 @@ Page({
   onReachBottom: function () {
 
   }
-})
+}))

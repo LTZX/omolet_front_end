@@ -1,5 +1,5 @@
 const app = getApp()
-Page({
+Page(app.util.page({
 
   /**
    * 页面的初始数据
@@ -31,14 +31,16 @@ Page({
         vipname:"普通会员",
         config:app.globalData.config,
         staffLevel: 0,
-        staffOn: false
+        staffOn: false,
+        ps: 'ready'
       })
     }else{
-      if(!$this.data.user) wx.showLoading({ title: '加载中...'})
-      app.util.json("user/info",{openid:openid}).then((res) => {
-        wx.hideLoading()
-        if(res.data.errno==0){
-          var u = res.data.data
+      // 工作台开着：看板和个人信息一起拉（以前等个人信息回来才拉看板）
+      var pre = wx.getStorageSync('staff_mode') == 1
+      if(pre) $this.loadDash()
+      // 第一次进来盖加载层；之后回到这页只在导航栏转圈，旧内容先留着
+      app.util.boot(this, function () {
+        return app.util.get($this, "user/info", {openid:openid}).then(function (u) {
           var level = parseInt(u.staff_level || 0)
           var on = level >= 2 && wx.getStorageSync('staff_mode') == 1
           if(level < 2) wx.removeStorageSync('staff_mode')
@@ -56,11 +58,10 @@ Page({
             yuewuPending: parseInt(u.yuewu_pending || 0)
           })
           app.editTabBar();
-          if(on) $this.loadDash()
-        }else{
-          app.util.fail(res);
-        }
-      });
+          if(on && !pre) $this.loadDash()
+          if(!on && $this.data.dash) $this.setData({ dash: null })
+        })
+      }, { soft: true });
     }
   },
   // 员工工作台开关：存本机，下次打开保持
@@ -74,7 +75,7 @@ Page({
   },
   loadDash: function () {
     var $this = this
-    app.util.staff('staff.dashboard/index', { features: 'yuewu' }).then(function (d) {
+    app.util.staff('staff.dashboard/index', { features: 'yuewu' }, { page: this, retry: 1 }).then(function (d) {
       if(d.errno == 0){
         $this.setData({ dash: d.data })
       } else if(d.errno == 403){
@@ -83,7 +84,7 @@ Page({
         $this.setData({ staffOn: false, staffLevel: 0 })
         app.editTabBar()
         wx.showToast({ title: d.message || '没有权限', icon: 'none' })
-      } else if(d.errno != -1){
+      } else if(d.errno != -1 && d.errno != -2){
         wx.showToast({ title: d.message || '加载失败', icon: 'none' })
       }
     })
@@ -191,4 +192,4 @@ Page({
   onReachBottom: function () {
 
   }
-})
+}))

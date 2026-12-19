@@ -1,4 +1,5 @@
 <view class="container" style="padding-bottom: {{tabBar.bottom}}px;">
+  <page-state state="{{ps}}" msg="{{psMsg}}" fatal="{{psFatal}}" bind:retry="psRetry" bind:cancel="psCancel" tabbar bottom="{{tabBar.bottom}}" />
   <view class="kdtop">
     <view class="szbtn" bindtap="iinfo"><image src="/images/szico.png"></image></view>
     <view class="user_info">

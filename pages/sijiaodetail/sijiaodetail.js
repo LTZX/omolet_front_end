@@ -1,5 +1,5 @@
 const app = getApp();
-Page({
+Page(app.util.page({
 
   /**
    * 页面的初始数据
@@ -70,23 +70,14 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad: function (options) {
-    wx.showLoading({ title: '加载中...'})
     var id = options.id
     this.data.id = id;
     var $this = this;
-    app.util.json("Home/sijiao",{id:id}).then((res) => {
-      wx.hideLoading()
-      if(res.data.errno==0){
-        $this.setData({
-          laoshi:res.data.data.laoshi,
-          times:res.data.data.times,
-        });
-      }else if(res.data.errno==2){
-        app.util.alert(res.data.message || "老师不存在", "back", 1)
-      }else{
-        app.util.fail(res)
-      }
-    });
+    app.util.boot(this, function () {
+      return app.util.get($this, "Home/sijiao", {id:id}).then(function (d) {
+        $this.setData({ laoshi:d.laoshi, times:d.times });
+      })
+    })
   },
 
   /**
@@ -137,4 +128,4 @@ Page({
     var l = this.data.list || {}
     return app.share((this.data.laoshi && this.data.laoshi.name ? this.data.laoshi.name + " 私教" : "omolet 私教"), "/pages/sijiaodetail/sijiaodetail?id=" + o.id, this.data.laoshi && this.data.laoshi.image)
   }
-})
+}))

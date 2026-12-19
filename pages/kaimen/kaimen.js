@@ -1,14 +1,12 @@
 const app = getApp()
-Page({
+Page(app.util.page({
 
   /**
    * 页面的初始数据
    */
   data: {
     list:[],
-    door_pwd:"",
-    hideLoading:false,
-    hideLoadingKaisuo:true
+    door_pwd:""
   },
   kaimen:function(e){
     var $this = this
@@ -20,17 +18,15 @@ Page({
       // 开锁请求没回来前再点无效（以前连点会连发几次开锁）
       if($this._opening) return
       $this._opening = true
-      $this.setData({ hideLoadingKaisuo: false })
+      wx.showLoading({ title: '开锁中 请等待...', mask: true })
       app.util.json("ttlock/kaisuo",{orderid:this.data.orderid,openid:openid,lockid:this.data.lockid}).then((res) => {
         $this._opening = false
         if(res.data.data && res.data.data.errcode==0){
-          $this.setData({
-            showModal: false,
-            hideLoadingKaisuo: true
-          })
+          wx.hideLoading()
+          $this.setData({ showModal: false })
           app.util.alert("开锁成功\r\n客服微信: omoletdance");
         }else{
-          $this.setData({ hideLoadingKaisuo: true })
+          wx.hideLoading()
           var hr = new Date().getHours();
           if(hr > 21 || hr < 8) {
             app.util.alert("密码: " + $this.data.lock_pwd + "\r\n微信客服omoletdance")
@@ -49,31 +45,37 @@ Page({
     if(!openid){
       // 登录页登好会 navigateBack 回来，onShow 里再拉列表
       this._needLoad = true
+      this.setData({ ps:'ready' })
       app.util.alert("请先登录","/pages/login/login");
     }else{
-      this.loadList()
+      app.util.boot(this, this.loadFirst)
     }
   },
   onShow: function () {
     if(this._needLoad && wx.getStorageSync('openid')){
       this._needLoad = false
-      this.loadList()
+      app.util.boot(this, this.loadFirst)
     }
   },
   // 拉本人可开门的预约。门锁密码到开始前 10 分钟、大门密码到过了取消期限才会下发，
   // 所以点「开门」时再拉一次，页面停留很久也能拿到最新的。
+  loadFirst: function () {
+    var $this = this;
+    return app.util.get(this, "Order/kaimen", {openid:wx.getStorageSync('openid')}).then(function (list) {
+      $this.setData({ list:list || [] })
+    })
+  },
+  // 点「开门」时再拉一次（转圈，挡住连点）
   loadList: function (cb) {
     var $this = this;
     var openid = wx.getStorageSync('openid')
-    app.util.json("Order/kaimen",{openid:openid}).then((res) => {
+    wx.showLoading({ title: '请稍候', mask: true })
+    app.util.json("Order/kaimen",{openid:openid},{page:this,retry:1}).then((res) => {
+      wx.hideLoading()
       if(res.data.errno==0){
-        $this.setData({
-          list:res.data.data,
-          hideLoading:true,
-        })
+        $this.setData({ list:res.data.data })
         if(cb) cb(res.data.data)
-      }else{
-        $this.setData({ hideLoading:true });
+      }else if(res.data.errno!=-2){
         app.util.fail(res);
       }
     })
@@ -171,4 +173,4 @@ Page({
   onReachBottom: function () {
 
   }
-})
+}))

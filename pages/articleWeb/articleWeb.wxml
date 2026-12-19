@@ -1,5 +1,6 @@
 <view class="container">
+  <page-state state="{{ps}}" msg="{{psMsg}}" fatal="{{psFatal}}" bind:retry="psRetry" bind:cancel="psCancel" />
   <view class='pad28'>
-    <web-view src="{{link}}"> </web-view>
+    <web-view wx:if="{{link}}" src="{{link}}"> </web-view>
   </view>
 </view>

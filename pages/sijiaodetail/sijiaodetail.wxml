@@ -1,4 +1,5 @@
 <view class="container">
+  <page-state state="{{ps}}" msg="{{psMsg}}" fatal="{{psFatal}}" bind:retry="psRetry" bind:cancel="psCancel" />
   <image class="content kbanner" src="{{laoshi.image}}" data-src="{{laoshi.image}}" mode="aspectFill"></image>
   <view class="xtitle">{{laoshi.name}}老师</view>
   <view class="xtbot">

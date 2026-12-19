@@ -1,3 +1,4 @@
+<page-state state="{{ps}}" msg="{{psMsg}}" fatal="{{psFatal}}" bind:retry="psRetry" bind:cancel="psCancel" />
 <view class="body has-fab">
   <block wx:for="{{groups}}" wx:for-item="g" wx:key="title">
     <view class="sec">{{g.title}}</view>

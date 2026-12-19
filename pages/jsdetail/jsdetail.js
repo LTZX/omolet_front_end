@@ -1,5 +1,5 @@
 const app = getApp();
-Page({
+Page(app.util.page({
 
   /**
    * 页面的初始数据
@@ -7,47 +7,31 @@ Page({
   data: {
     // TOFIX - ASSUME - no video: OR currentTab:0
     currentTab: 1,
-    hideLoading:false,
   },
     /**
    * 生命周期函数--监听页面加载
    */
   onLoad: function (options) {
     var $this = this;
-    // 从分享卡片直接点开时首页没走过，先补门店数据
-    app.ensureHome().then((stores) => {
-      var store = stores && stores[app.globalData.dic[options.store_id]]
-      var rooms = app.globalData.room_dic[options.store_id] || {}
-      var room = store && store.rooms[rooms[options.room_id]]
-      if(!room){
-        app.util.alert("教室不存在","/pages/index/index");
-        return
-      }
-      var hasImgs = room.imgs && room.imgs.length > 0
-      $this.setData({
-        list:room,
-        store:store,
-        intro:store.intro || "",
-        attention:store.attention || "",
-        // 没有图片只有视频时默认显示视频
-        currentTab: (!hasImgs && room.video) ? 0 : 1,
-        kefu:(app.globalData.config && app.globalData.config.kefu) || "omoletdance",
-        store_id:options.store_id,
-        room_id:options.room_id,
-        hideLoading:true
-      })
-      // 价格和处理过图片宽度的介绍从教室详情接口拿；拿不到就用首页数据
-      app.util.json("Home/jsdetail",{id:room.id}).then((res) => {
-        if(res.data.errno!=0 || !res.data.data) return
-        var d = res.data.data
-        var up = { price_text: d.price_text || "" }
-        if(d.intro !== undefined) up.intro = d.intro || ""
-        if(d.attention !== undefined) up.attention = d.attention || ""
-        $this.setData(up)
+    // 只拉这一间教室（以前先等整个首页数据再拉它，从分享点开要两趟）
+    app.util.boot(this, function () {
+      return app.util.get($this, "Home/jsdetail", {id:options.room_id}).then(function (room) {
+        var hasImgs = room.imgs && room.imgs.length > 0
+        $this.setData({
+          list:room,
+          // 地图用：库里 jingdu 存的是纬度、weidu 存的是经度
+          store:{ jingdu:room.jingdu, weidu:room.weidu, name:room.name },
+          intro:room.intro || "",
+          attention:room.attention || "",
+          price_text:room.price_text || "",
+          // 没有图片只有视频时默认显示视频
+          currentTab: (!hasImgs && room.video) ? 0 : 1,
+          kefu:(app.globalData.config && app.globalData.config.kefu) || "omoletdance",
+          store_id:options.store_id,
+          room_id:options.room_id
+        })
       })
     })
-    // original api
-    // app.util.json("Home/jsdetail",{id:id}).then((res) => {
   },
   yuding:function(){
     var openid = wx.getStorageSync('openid')
@@ -160,4 +144,4 @@ Page({
     var l = this.data.list || {}
     return { title: l.roomname || "omolet", query: "store_id=" + o.store_id + "&room_id=" + o.room_id }
   }
-})
+}))

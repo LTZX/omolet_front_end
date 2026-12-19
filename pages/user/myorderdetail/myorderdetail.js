@@ -1,11 +1,10 @@
 const app = getApp();
-Page({
+Page(app.util.page({
 
   /**
    * 页面的初始数据
    */
   data: {
-    hideLoading:false,
   },
 
   /**
@@ -14,8 +13,9 @@ Page({
   onLoad: function (options) {
     var $this = this;
     var openid = wx.getStorageSync('openid')
-    app.util.json("order/myorderdetail",{openid:openid,orderid:options.orderid}).then((res) => {
-      if(res.data.errno==0){
+    app.util.boot(this, function () {
+      return app.util.get($this, "order/myorderdetail", {openid:openid,orderid:options.orderid}).then(function (data) {
+        var res = { data: { data: data } };
         if(res.data.data.paytype == "会员卡抵扣") {
           res.data.data.paytype += (" - 卡号: " + res.data.data.vipid);
         } else if(res.data.data.paytype == "优惠券抵扣") {
@@ -27,15 +27,10 @@ Page({
         // 状态、开门/取消按钮、付款方式都以后端为准，不再用列表页带来的 status
         $this.setData({
           list:res.data.data,
-          kefu:res.data.data.kefu || (app.globalData.config && app.globalData.config.kefu) || "omoletdance",
-          hideLoading:true
+          kefu:res.data.data.kefu || (app.globalData.config && app.globalData.config.kefu) || "omoletdance"
         })
-      } else {
-        // 订单不存在等：别一直转圈
-        $this.setData({ hideLoading:true })
-        app.util.alert(res.data.message || "订单不存在", "/pages/user/myorder/myorder")
-      }
-    });
+      })
+    })
   },
   cancelOrder: function(e) {
     // 能不能取消后端已算好（cancel_block 非空就是不能取消的原因）
@@ -142,4 +137,4 @@ Page({
   onReachBottom: function () {
 
   }
-})
+}))

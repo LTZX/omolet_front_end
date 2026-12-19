@@ -5,7 +5,7 @@ function tomorrow() {
   var p = function (n) { return n < 10 ? '0' + n : '' + n }
   return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate())
 }
-Page({
+Page(S.page({
   data: { lid: 0, teachers: [], list: [], note: '', item: null },
   onLoad: function () { this.load() },
   load: function () {
@@ -33,4 +33,4 @@ Page({
       if (y) S.act('staff.schedule/sijiaoremove', { id: it.id }).then(function (ok) { if (ok) $this.load() })
     })
   }
-})
+}))

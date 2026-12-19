@@ -1,6 +1,6 @@
 var S = require('../../utils/staff.js')
 
-Page({
+Page(S.page({
   data: { tab: 'ad', ads: [], adNote: '', list: [], hasMore: true, noticeNote: '', ad: null },
   onLoad: function () { this.loadAds() },
   onShow: function () { if (this.data.loaded && S.takeDirty() && this.data.tab == 'notice') this.reloadNotices() },
@@ -40,4 +40,4 @@ Page({
     var i = e.currentTarget.dataset.i, it = this.data.list[i], on = e.detail.value, $this = this
     S.act('staff.content/noticetoggle', { id: it.id, on: on ? 1 : 0 }).then(function (ok) { var s = {}; s['list[' + i + '].on'] = ok ? on : !on; $this.setData(s) })
   }
-})
+}))

@@ -1,5 +1,5 @@
 <view class="container">
-  <loading hidden="{{hideLoading}}">加载中...</loading>
+  <page-state state="{{ps}}" msg="{{psMsg}}" fatal="{{psFatal}}" bind:retry="psRetry" bind:cancel="psCancel" />
   <view class="content pad28">
     <view class="lxslist">
       <block wx:for="{{list}}" wx:key="key">

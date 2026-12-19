@@ -1,5 +1,5 @@
 const app = getApp();
-Page({
+Page(app.util.page({
 
   /**
    * 页面的初始数据
@@ -90,8 +90,12 @@ Page({
     var date = this.curDate();
     this.setData({ now:date })
     var $this = this;
-    app.util.json("Home/loading",{id:this.data.id,date:date,tab:this.data.tab,yuding:JSON.stringify(this.data.yuding)}).then((res) => {
+    // 连点几个日期：只认最后一次，慢回来的旧日期不盖掉新的
+    var seq = this._timeSeq = (this._timeSeq || 0) + 1;
+    app.util.json("Home/loading",{id:this.data.id,date:date,tab:this.data.tab,yuding:JSON.stringify(this.data.yuding)},{page:this,retry:1}).then((res) => {
+      if(seq !== $this._timeSeq) return
       wx.hideLoading()
+      if(res.data.errno==-2) return
       if(res.data.errno==0){
         $this.setData({
           times:res.data.data.times,
@@ -138,24 +142,14 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad: function (options) {
-    wx.showLoading({ title: '加载中...'})
     var id = options.id
     this.data.id = id;
     var $this = this;
-    app.util.json("Home/jsyuding",{id:id}).then((res) => {
-      if(res.data.errno==0){
-        $this.setData({
-          list:res.data.data,
-          riqi:res.data.data.riqi,
-          weekend:res.data.data.w,
-          times:res.data.data.times,
-          now:res.data.data.now
-        })
-        wx.hideLoading()
-      }else{
-        app.util.fail(res)
-      }
-    });
+    app.util.boot(this, function () {
+      return app.util.get($this, "Home/jsyuding", {id:id}).then(function (d) {
+        $this.setData({ list:d, riqi:d.riqi, weekend:d.w, times:d.times, now:d.now })
+      })
+    })
   },
   fhbtn:function(){
     wx.navigateBack({
@@ -204,4 +198,4 @@ Page({
   onReachBottom: function () {
 
   }
-})
+}))
