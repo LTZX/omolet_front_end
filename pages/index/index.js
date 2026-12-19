@@ -1,4 +1,4 @@
-// 主页（A）：轮播、公告、我的近期、4 宫格、门店教室、近期课程、老师、活动和约舞。内容和文案都由 home/index、user/upcoming 给。
+// 主页（A）：轮播、公告、我的近期、4 宫格、门店教室、近期课程、活动和约舞、老师。内容和文案都由 home/index、user/upcoming 给。
 const app = getApp()
 
 Page({
@@ -51,7 +51,7 @@ Page({
     var s = this.data.stores
     if (s.length) wx.navigateTo({ url: '/pages/jslist/jslist?store_id=' + s[0].id })
   },
-  // 课程、线下活动是底栏页：和底栏一样用 redirect
+  // 课程、活动是底栏页：和底栏一样用 redirect
   goCourses() { wx.redirectTo({ url: app.globalData.tabBar.list[1].pagePath }) },
   goActs() { wx.redirectTo({ url: '/pages/activity/activity' }) },
   onShareAppMessage: function () {

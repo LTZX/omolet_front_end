@@ -49,7 +49,7 @@ App({
     }
     var tabBar = this.globalData.tabBar;
     // 员工工作台开着时，底栏「我的」改叫「工作台」（开关存本机，见 pages/user/user.js）
-    tabBar.list[3].text = wx.getStorageSync('staff_mode') ? '工作台' : '我的主页';
+    tabBar.list[3].text = wx.getStorageSync('staff_mode') ? '工作台' : '我的';
     for (var i = 0; i < tabBar.list.length; i++) {
       tabBar.list[i].active = false;
       if (tabBar.list[i].pagePath == _pagePath || tabBar.list[i].pagePath2 == _pagePath) {
@@ -80,7 +80,7 @@ App({
       "list": [
         {
           "pagePath": "/pages/index/index",
-          "text": "预约教室",
+          "text": "首页",
           "iconPath": "/images/menuico1.png",
           "selectedIconPath": "/images/menuico1a.png",
           "clas": "menu-item",
@@ -90,7 +90,7 @@ App({
         {
           "pagePath": "/pages/course/course",
           "pagePath2": "/pages/course-cal/course-cal",
-          "text": "Kpop课程",
+          "text": "课程",
           "iconPath": "/images/menuico2.png",
           "selectedIconPath": "/images/menuico2a.png",
           "selectedColor": "#8bc0db",
@@ -99,7 +99,7 @@ App({
         },
         {
           "pagePath": "/pages/activity/activity",
-          "text": "线下活动",
+          "text": "活动",
           "iconPath": "/images/menuico3.png",
           "selectedIconPath": "/images/menuico3a.png",
           "selectedColor": "#8bc0db",
@@ -108,7 +108,7 @@ App({
         },
         {
           "pagePath": "/pages/user/user",
-          "text": "我的主页",
+          "text": "我的",
           "iconPath": "/images/menuico4.png",
           "selectedIconPath": "/images/menuico4a.png",
           "selectedColor": "#8bc0db",
