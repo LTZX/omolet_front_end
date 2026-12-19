@@ -43,7 +43,7 @@
     <view class="hsub" wx:if="{{st.address}}">{{st.address}}</view>
     <scroll-view scroll-x class="hs" enhanced show-scrollbar="{{false}}">
       <navigator class="cc sm" hover-class="none" wx:for="{{st.rooms}}" wx:key="id" url="/pages/jsdetail/jsdetail?store_id={{st.id}}&room_id={{item.id}}">
-        <image class="cc-im" src="{{item.image}}" mode="aspectFill" wx:if="{{item.image}}"></image>
+        <image class="cc-im" src="{{item.image}}" mode="aspectFill" wx:if="{{item.image}}" lazy-load></image>
         <view class="cc-im ph" wx:else>⌂</view>
         <view class="cc-t">
           <view class="cc-n">{{item.roomname}}</view>
@@ -57,7 +57,7 @@
     <view class="hsec">近期课程<text class="hmore" bindtap="goCourses">全部 ›</text></view>
     <scroll-view scroll-x class="hs" enhanced show-scrollbar="{{false}}">
       <navigator class="cc" hover-class="none" wx:for="{{courses}}" wx:key="id" url="{{item.url}}">
-        <image class="cc-im" src="{{item.image}}" mode="aspectFill" wx:if="{{item.image}}"></image>
+        <image class="cc-im" src="{{item.image}}" mode="aspectFill" wx:if="{{item.image}}" lazy-load></image>
         <view class="cc-im ph" wx:else>♪</view>
         <view class="cc-t">
           <view class="cc-n">{{item.name}}</view>
@@ -72,7 +72,7 @@
     <view class="hsec">{{acts.title}}<text class="hmore" bindtap="goActs">全部 ›</text></view>
     <scroll-view scroll-x class="hs" enhanced show-scrollbar="{{false}}">
       <navigator class="cc sm" hover-class="none" wx:for="{{acts.list}}" wx:key="url" url="{{item.url}}">
-        <image class="cc-im" src="{{item.image}}" mode="aspectFill" wx:if="{{item.image}}"></image>
+        <image class="cc-im" src="{{item.image}}" mode="aspectFill" wx:if="{{item.image}}" lazy-load></image>
         <view class="cc-im ph" wx:else>✦</view>
         <view class="cc-t">
           <view class="cc-n"><text class="htag {{item.tone}}" wx:if="{{item.tag}}">{{item.tag}}</text>{{item.name}}</view>

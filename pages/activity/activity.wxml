@@ -10,7 +10,7 @@
       <view class="fd-ebtn" bindtap="copyKefu">复制客服微信</view>
     </view>
     <navigator class="fi {{item.full ? 'dim' : ''}}" hover-class="none" wx:for="{{upcoming}}" wx:key="key" url="{{item.url}}">
-      <image class="fi-im" src="{{item.cover}}" mode="aspectFill" wx:if="{{item.cover}}"></image>
+      <image class="fi-im" src="{{item.cover}}" mode="aspectFill" wx:if="{{item.cover}}" lazy-load></image>
       <view class="fi-im ph" wx:else>{{item.kind=='yuewu' ? '♫' : '✦'}}</view>
       <view class="fi-g">
         <view class="fi-t">{{item.title}}</view>
@@ -22,7 +22,7 @@
     <block wx:if="{{past.length}}">
       <view class="fd-div"><text>往期</text></view>
       <navigator class="fi dim" hover-class="none" wx:for="{{past}}" wx:key="key" url="{{item.url}}">
-        <image class="fi-im" src="{{item.cover}}" mode="aspectFill" wx:if="{{item.cover}}"></image>
+        <image class="fi-im" src="{{item.cover}}" mode="aspectFill" wx:if="{{item.cover}}" lazy-load></image>
         <view class="fi-im ph" wx:else>{{item.kind=='yuewu' ? '♫' : '✦'}}</view>
         <view class="fi-g">
           <view class="fi-t">{{item.title}}</view>

@@ -24,7 +24,7 @@
         <!-- <view class='myorder_tfr' wx:if="{{item.status==-1}}">已取消</view> -->
       </view>
       <view class='myorder_ct'>
-        <view class='myorder_proimg'><image src="{{item.tu}}" mode="aspectFill"></image></view>
+        <view class='myorder_proimg'><image src="{{item.tu}}" mode="aspectFill" lazy-load></image></view>
         <view class='myorder_dd'>
           <view class='myorder_protitle'>{{item.biaoti}}</view>
           <view class='myorder_progg'>{{item.dizhi}}</view>

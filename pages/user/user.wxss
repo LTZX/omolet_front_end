@@ -16,7 +16,7 @@
 .uservip image{width: 100%;}
 .uservip_my{position: absolute; top: 54%; left:7%; font-size: 32rpx; color: #4c6671; font-weight: bold;}
 .uservip_banka{position: absolute; top:50%; right: 7%; transform: translateY(-50%); width: 190rpx; height: 76rpx; line-height: 76rpx; border-radius: 76rpx; text-align: center; background: #f4f8fa; color: #7499aa;font-size: 28rpx;}
-.mymenu{padding:50rpx 28rpx;}
+.mymenu{padding:50rpx 28rpx 30rpx;}
 .mymenu_dl{width: 100%; overflow: hidden; display: flex; position: relative;}
 .mymenu_dl button{width: 100% !important; height: 100%; position: absolute; top: 0; right: 0; bottom: 0; left: 0; padding: 0; opacity: 0;}
 .mymenu_dt{padding:28rpx 20rpx 0 0;}
@@ -24,24 +24,25 @@
 .mymenu_dd{flex: 1; position: relative; border-bottom: 2rpx #eee solid; line-height: 52rpx; padding: 28rpx 0; font-size: 30rpx; font-weight: bold;}
 .mymenu_dd text{width: 0;height: 0;border: 12rpx solid;border-color:  transparent transparent transparent #888; position: absolute; top: 42rpx; right: 0;}
 .mymenu_dd text::after{content: '';position: absolute;top: -12rpx;left: -14rpx;border: 12rpx solid;border-color:  transparent transparent transparent #fff;}
-.userbottom{position: fixed; left: 0; right: 0; bottom: 140rpx; text-align: center;}
+/* 客服跟在菜单后面（以前 fixed 在底栏上方，屏幕矮时盖住最后几项、拉到底也露不出来） */
+.userbottom{text-align: center; padding: 10rpx 0 0;}
 .userbottom text{color: #888; padding-right: 10rpx;}
 .fuzibtn{display: inline-block; color: #2ecc71; padding-left: 5rpx;}
 /* .mymenu text { margin-left: 10rpx; margin-bottom: 20rpx; } */
 /* 员工工作台（开关卡 + 打开后的工作台），配色：店蓝 #36718c、浅蓝 #eaf3f7、奶黄 #fbf5df */
 .user_name text.stf-badge{background: #ecdc99; color: #6b5512; font-weight: bold;}
-.stf-switch{margin: 0 28rpx 24rpx; background: #fff; border-radius: 28rpx; padding: 26rpx 28rpx; display: flex; align-items: center; box-shadow: 0 4rpx 20rpx rgba(31,45,51,.08);}
+.stf-switch{margin: 0 28rpx 20rpx; background: #fff; border-radius: 28rpx; padding: 26rpx 28rpx; display: flex; align-items: center; box-shadow: 0 4rpx 20rpx rgba(31,45,51,.08);}
 .stf-switch-ic{width: 80rpx; height: 80rpx; border-radius: 22rpx; background: #eaf3f7; color: #36718c; font-size: 40rpx; line-height: 80rpx; text-align: center; margin-right: 22rpx;}
 .stf-switch-txt{flex: 1; min-width: 0;}
 .stf-switch-t{font-size: 30rpx; font-weight: bold; color: #1f2d33;}
 .stf-switch-s{font-size: 23rpx; color: #93a3aa; margin-top: 4rpx; line-height: 32rpx;}
-.stf{padding: 0 28rpx; background: #f3f7f8; padding-top: 4rpx; padding-bottom: 4rpx;}
-.stf-kpis{display: flex; flex-wrap: wrap; justify-content: space-between; margin-top: 20rpx;}
+.stf{padding: 0 28rpx;}
+.stf-kpis{display: flex; flex-wrap: wrap; justify-content: space-between;}
 .stf-kpi{width: 48.5%; box-sizing: border-box; background: #fff; border-radius: 28rpx; padding: 24rpx 28rpx; margin-bottom: 20rpx;}
 .stf-k{font-size: 24rpx; color: #93a3aa;}
 .stf-n{font-size: 52rpx; font-weight: bold; color: #36718c; line-height: 70rpx;}
 .stf-n text{font-size: 24rpx; color: #93a3aa; font-weight: normal; margin-left: 6rpx;}
-.stf-sec{font-size: 25rpx; color: #5d6f77; font-weight: bold; margin: 24rpx 8rpx 16rpx;}
+.stf-sec{font-size: 25rpx; color: #5d6f77; font-weight: bold; margin: 12rpx 8rpx 14rpx;}
 .stf-tiles{display: flex; flex-wrap: wrap; background: #fff; border-radius: 28rpx; padding: 24rpx 0 4rpx; margin-bottom: 20rpx;}
 .stf-tile{width: 25%; display: flex; flex-direction: column; align-items: center; font-size: 24rpx; color: #1f2d33; margin-bottom: 20rpx;}
 .stf-ic{width: 80rpx; height: 80rpx; border-radius: 24rpx; background: #eaf3f7; color: #36718c; font-size: 38rpx; line-height: 80rpx; text-align: center; margin-bottom: 10rpx;}
@@ -63,7 +64,12 @@
 .stf-badge2.g{background: #e6f4ec; color: #3f9a6b;}
 .stf-badge2.n{background: #eef1f2; color: #5d6f77;}
 .stf-badge2.a{background: #faf1dc; color: #b7862b;}
-.stf-spacer{height: 160rpx;}
 /* 「我的约舞」待同意人数 */
 .mymenu_dd .ywdot{position:static;display:inline-block;width:auto;height:34rpx;line-height:34rpx;border:0;padding:0 12rpx;margin-left:14rpx;border-radius:34rpx;background:#e0574f;color:#fff;font-size:22rpx;font-weight:normal;vertical-align:middle}
 .mymenu_dd .ywdot::after{display:none}
+/* 工作台模式：头像栏收紧，上面不留大白边 */
+.container.on .user_info{padding: 28rpx 40rpx 24rpx;}
+.container.on .user_img, .container.on .user_img image{width: 110rpx; height: 110rpx;}
+.container.on .user_img{margin-right: 24rpx;}
+.container.on .user_txt{padding-top: 0;}
+.container.on .szbtn{top: 28rpx;}

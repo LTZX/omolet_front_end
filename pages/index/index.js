@@ -26,7 +26,7 @@ Page(app.util.page({
       notice: g.notice || [],
       stores: g.stores || [],
       courses: h.home_courses || [],
-      acts: h.home_activities || {},
+      acts: (h.home_activities && !h.home_activities.past) ? h.home_activities : {},
       teachers: h.home_teachers || []
     })
   },
