@@ -19,7 +19,7 @@
       <navigator hover-class="none" url="{{item.url}}">
       <view class="kclist_dl">
         <view class="kclist_dt">
-          <image src='{{item.image}}' mode="aspectFill" lazy-load></image>
+          <image src='{{item.image}}' mode="aspectFill" lazy-load data-src="{{item.image}}" bindload="psImg" binderror="psImg"></image>
         </view>
         <view class="kclist_dd">
           <view class="kclist_tit">

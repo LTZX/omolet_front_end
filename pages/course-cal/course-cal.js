@@ -50,6 +50,7 @@ Page(app.util.page({
         curList: d.curList || list[d.curDate] || [],
         curDate: d.curDate
       });
+      return app.util.waitImgs($this, $this.data.curList.slice(0, 4).map(function (x) { return x.image }));
     });
   },
 

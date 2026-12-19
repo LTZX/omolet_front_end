@@ -7,10 +7,14 @@ Page(app.util.page({
     app.editTabBar()
     // 本机有上次的首页数据：先秒出，再在后台换成新的（失败只弹提示，不盖住页面）
     if (app.homeFromCache()) {
+      var $this = this
       this.show()
-      this.setData({ ps: 'ready' })
-      this.loadMine()
-      app.util.boot(this, this.loadHomeOnly, { soft: true })
+      // 首屏的图出来了再揭开加载层（最多等 4 秒），然后后台换新数据
+      app.util.waitImgs(this, this.firstImgs()).then(function () {
+        $this.setData({ ps: 'ready' })
+        $this.loadMine()
+        app.util.boot($this, $this.loadHomeOnly, { soft: true })
+      })
     } else {
       app.util.boot(this, this.refresh)
     }
@@ -32,7 +36,18 @@ Page(app.util.page({
   },
   loadHomeOnly() {
     var $this = this
-    return app.loadHome().then(function () { $this._loaded = true; $this.show() })
+    return app.loadHome().then(function () {
+      $this._loaded = true
+      $this.show()
+      return app.util.waitImgs($this, $this.firstImgs())
+    })
+  },
+  // 一打开就看得到的图：轮播第一张、第一个门店的前两间教室
+  firstImgs() {
+    var d = this.data, out = []
+    if (d.ad.length) out.push(d.ad[0].image)
+    if (d.stores.length) (d.stores[0].rooms || []).slice(0, 2).forEach(function (r) { out.push(r.image) })
+    return out
   },
   // 首页数据和我的近期一起拉；我的近期失败不挡首页
   refresh() {

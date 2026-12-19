@@ -128,6 +128,7 @@ Page(app.util.page({
           $this.setData({ start:d.start_time_str, end:d.end_time_str })
         }
         $this.setData({ list:d })
+        return app.util.waitImgs($this, [d.image])
       })
     })
   },

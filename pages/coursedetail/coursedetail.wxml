@@ -8,7 +8,7 @@
         </swiper-item>
       </block>
     </swiper> -->
-    <image class="content kbanner" src="{{list.image}}" data-src="{{list.image}}" mode="aspectFill"></image>
+    <image class="content kbanner" src="{{list.image}}" data-src="{{list.image}}" mode="aspectFill" bindload="psImg" binderror="psImg"></image>
   <!-- </view> -->
   <view class="xtitle">{{list.name}}</view>
   <view class="xinfo_dl">{{list.shijian}}</view>

@@ -19,6 +19,7 @@ Page(app.util.page({
           var e = new Error("门店不存在"); e.errno = 2; e.fatal = true; throw e
         }
         $this.setData({ list:store.rooms, store_id:options.store_id, store_name:store.name })
+        return app.util.waitImgs($this, (store.rooms || []).slice(0, 2).map(function (x) { return x.image }))
       })
     })
   },
