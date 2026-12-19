@@ -1,4 +1,4 @@
-<view class="body">
+<view class="body has-fab">
   <view class="card" wx:for="{{list}}" wx:key="id">
     <view class="row" data-url="/package-staff/pages/store-edit/store-edit?id={{item.id}}" bindtap="go">
       <image class="thumb" wx:if="{{item.image}}" src="{{item.image}}" mode="aspectFill" lazy-load />

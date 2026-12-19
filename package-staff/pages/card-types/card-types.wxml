@@ -1,5 +1,5 @@
-<view class="body {{sorting?'has-foot':''}}">
-  <scroll-view scroll-x class="chips" wx:if="{{!sorting}}">
+<view class="body {{sorting?'has-foot':'has-fab'}}">
+  <scroll-view scroll-x enhanced show-scrollbar="{{false}}" class="chips" wx:if="{{!sorting}}">
     <view class="chip {{cate==c.id?'on':''}}" wx:for="{{cates}}" wx:for-item="c" wx:key="id" data-id="{{c.id}}" bindtap="setCate">{{c.name}}</view>
   </scroll-view>
   <view class="row" style="margin-bottom:16rpx">

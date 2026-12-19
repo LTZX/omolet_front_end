@@ -1,1 +1,3 @@
 @import "../../common.wxss";
+.day{color: #36718c; font-weight: bold;}
+.card .badge{margin-left: 16rpx;}

@@ -66,6 +66,18 @@
     </scroll-view>
   </block>
 
+  <block wx:if="{{teachers.length}}">
+    <view class="hsec">老师</view>
+    <scroll-view scroll-x class="hs" enhanced show-scrollbar="{{false}}">
+      <view class="tc" wx:for="{{teachers}}" wx:key="id" data-url="{{item.url}}" bindtap="go">
+        <image class="tc-im" src="{{item.image}}" mode="aspectFill" wx:if="{{item.image}}" lazy-load></image>
+        <view class="tc-im ph" wx:else>{{item.name[0]}}</view>
+        <view class="tc-n"><text class="htag a" wx:if="{{item.tag}}">{{item.tag}}</text>{{item.name}}</view>
+        <view class="tc-s" wx:if="{{item.tags}}">{{item.tags}}</view>
+      </view>
+    </scroll-view>
+  </block>
+
   <block wx:if="{{acts.list.length}}">
     <view class="hsec">{{acts.title}}<text class="hmore" bindtap="goActs">全部 ›</text></view>
     <scroll-view scroll-x class="hs" enhanced show-scrollbar="{{false}}">

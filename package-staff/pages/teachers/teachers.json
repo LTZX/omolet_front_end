@@ -1,5 +1,8 @@
 {
   "navigationBarTitleText": "老师",
   "navigationBarBackgroundColor": "#ffffff",
-  "backgroundColor": "#f3f7f8"
+  "backgroundColor": "#f3f7f8",
+  "usingComponents": {
+    "search-bar": "/package-staff/components/search-bar/search-bar"
+  }
 }

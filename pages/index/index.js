@@ -1,8 +1,8 @@
-// 主页（A）：轮播、公告、我的近期、4 宫格、门店教室、近期课程、活动和约舞。内容和文案都由 home/index、user/upcoming 给。
+// 主页（A）：轮播、公告、我的近期、4 宫格、门店教室、近期课程、老师、活动和约舞。内容和文案都由 home/index、user/upcoming 给。
 const app = getApp()
 
 Page({
-  data: { hideLoading: false, ad: [], notice: [], stores: [], courses: [], acts: {}, mine: [] },
+  data: { hideLoading: false, ad: [], notice: [], stores: [], courses: [], acts: {}, teachers: [], mine: [] },
   onLoad() {
     app.editTabBar()
     this.refresh()
@@ -23,6 +23,7 @@ Page({
           stores: app.globalData.stores || [],
           courses: h.home_courses || [],
           acts: h.home_activities || {},
+          teachers: h.home_teachers || [],
           hideLoading: true
         })
       } else {

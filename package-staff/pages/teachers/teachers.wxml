@@ -1,12 +1,14 @@
-<view class="body">
-  <view class="card">
-    <view class="li" wx:for="{{list}}" wx:key="id" data-i="{{index}}" bindtap="edit">
+<view class="body has-fab">
+  <search-bar placeholder="搜名字或标签" value="{{keyword}}" bind:input="onSearch" bind:search="onSearch" />
+  <view class="card" wx:if="{{shown.length}}">
+    <view class="li" wx:for="{{shown}}" wx:key="id" data-id="{{item.id}}" bindtap="edit">
       <image class="av" wx:if="{{item.image}}" src="{{item.image}}" mode="aspectFill" lazy-load />
       <view class="av" wx:else></view>
       <view class="grow"><view class="t1">{{item.name}}</view><view class="t2">{{item.sub}}</view></view>
       <text class="arrow">›</text>
     </view>
   </view>
+  <view class="card empty" wx:elif="{{loaded}}">{{keyword ? '没有搜到「' + keyword + '」' : '还没有老师'}}</view>
   <view class="note">{{note}}</view>
   <view class="fab" bindtap="add">+</view>
 </view>
@@ -26,6 +28,11 @@
       <view class="f"><text class="f-l">状态</text><picker range="{{statuses}}" range-key="name" data-k="status" data-list="statuses" bindchange="onPick"><view class="in">{{statusName}}<text class="arrow">›</text></view></picker></view>
       <view class="f"><text class="f-l">私教价（元/节）</text><view class="in"><input type="number" value="{{item.price}}" data-k="price" bindinput="onField" /></view></view>
     </view>
-    <view class="row" style="margin-top:12rpx"><view class="btn ghost" bindtap="close">取消</view><view class="btn" bindtap="save">保存</view></view>
+    <view class="f in home-sw" wx:if="{{item.status != 0}}">
+      <view class="grow"><view>在首页展示</view><view class="t2">关掉后首页的「老师」里不出现，别的地方不受影响</view></view>
+      <switch checked="{{item.show_home != 0}}" color="#36718c" data-k="show_home" bindchange="onField" />
+    </view>
+    <view class="note" wx:else>「过往」的老师不在首页展示</view>
+    <view class="row"><view class="btn ghost" bindtap="close">取消</view><view class="btn" bindtap="save">保存</view></view>
   </view>
 </block>

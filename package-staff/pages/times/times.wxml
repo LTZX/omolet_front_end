@@ -1,9 +1,9 @@
-<view class="body">
+<view class="body has-fab">
   <view class="seg">
     <view class="seg-i on">教室时段</view>
     <view class="seg-i" data-url="/package-staff/pages/sijiao-times/sijiao-times" bindtap="go">私教时段</view>
   </view>
-  <scroll-view scroll-x class="chips">
+  <scroll-view scroll-x enhanced show-scrollbar="{{false}}" class="chips">
     <view class="chip {{roomId==r.id?'on':''}}" wx:for="{{rooms}}" wx:for-item="r" wx:key="id" data-id="{{r.id}}" bindtap="setRoom">{{r.name}}</view>
   </scroll-view>
   <view class="card">
