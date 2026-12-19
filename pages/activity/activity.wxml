@@ -1,40 +1,40 @@
-<view class="container" style="padding-bottom: {{tabBar.bottom}}px;">
+<!-- 线下活动 = 店里活动 + 约舞一条时间线：最上面是最近要开始的，往下顺着排；分隔线后是往期，越近越靠上 -->
+<view class="container fd" style="padding-bottom: {{tabBar.bottom}}px;">
   <loading hidden="{{hideLoading}}">加载中...</loading>
-  <view class='kclist_title'>
-    <view class='kclist_tul'>
-        <view class='kclist_tli {{type=="立刻报名"?" active":""}}' data-type="立刻报名" bindtap="type">立刻报名</view>
-        <!-- <view class='kclist_tli {{type=="免费活动"?" active":""}}' data-type="免费活动" bindtap="type">免费活动</view> -->
-        <view class='kclist_tli {{type=="过往活动"?" active":""}}' data-type="过往活动" bindtap="type">过往活动</view>
+  <block wx:if="{{loaded}}">
+    <view class="fd-sec" wx:if="{{upcoming.length}}">即将开始</view>
+    <view class="fd-empty" wx:else>
+      <view class="fd-e1">💃</view>
+      <view class="fd-e2">{{upcomingEmpty}}</view>
+      <view class="fd-e3">新活动也会挂在首页公告，客服微信 {{kefu}}</view>
+      <view class="fd-ebtn" bindtap="copyKefu">复制客服微信</view>
     </view>
-  </view>
-  <view class="kclist">
-    <view class='kclist_no' wx:if="{{list.length==0}}">暂无活动</view>
-    <block wx:for="{{list}}" wx:key="key">
-      <navigator hover-class="none" url="/pages/activitydetail/activitydetail?id={{item.id}}&past={{type}}">
-      <view class="kclist_dl">
-        <view class="kclist_dt">
-          <image src='{{item.image}}' mode="aspectFill"></image>
-        </view>
-        <view class="kclist_dd">
-          <view class="kclist_tit">
-            <text wx:if="{{item.orderby==1}}"> 置顶</text>
-          {{item.name}}</view>
-          <view class='kclist_num'>地址：{{item.address}}</view>
-          <view class='kclist_num'>日期：{{item.riqi}}</view>
-          <!-- <view class="kclist_price">￥{{item.price}}</view> -->
-          <view class="kclist_bot">
-            <view class='kclist_num'>时间：{{item.shijian}}</view>
-            <!-- <view class="kclist_num">已定人数：{{item.yiding}}/{{item.total}}</view> -->
-            <view class="kclist_btn" wx:if="{{type!=='过往活动'&&item.total !== -1}}">报名</view>
-            <view class="kclist_btn" wx:else="">详情</view>
-          </view>
-        </view>
+    <navigator class="fi {{item.full ? 'dim' : ''}}" hover-class="none" wx:for="{{upcoming}}" wx:key="key" url="{{item.url}}">
+      <image class="fi-im" src="{{item.cover}}" mode="aspectFill" wx:if="{{item.cover}}"></image>
+      <view class="fi-im ph" wx:else>{{item.kind=='yuewu' ? '♫' : '✦'}}</view>
+      <view class="fi-g">
+        <view class="fi-t">{{item.title}}</view>
+        <view class="fi-tags"><text class="ft {{t.tone}}" wx:for="{{item.tags}}" wx:for-item="t" wx:key="text">{{t.text}}</text></view>
+        <view class="fi-w">{{item.when}}</view>
+        <view class="fi-s" wx:if="{{item.sub}}">{{item.sub}}</view>
       </view>
+    </navigator>
+    <block wx:if="{{past.length}}">
+      <view class="fd-div"><text>往期</text></view>
+      <navigator class="fi dim" hover-class="none" wx:for="{{past}}" wx:key="key" url="{{item.url}}">
+        <image class="fi-im" src="{{item.cover}}" mode="aspectFill" wx:if="{{item.cover}}"></image>
+        <view class="fi-im ph" wx:else>{{item.kind=='yuewu' ? '♫' : '✦'}}</view>
+        <view class="fi-g">
+          <view class="fi-t">{{item.title}}</view>
+          <view class="fi-tags"><text class="ft {{t.tone}}" wx:for="{{item.tags}}" wx:for-item="t" wx:key="text">{{t.text}}</text></view>
+          <view class="fi-w">{{item.when}}</view>
+          <view class="fi-s" wx:if="{{item.sub}}">{{item.sub}}</view>
+        </view>
       </navigator>
     </block>
-  </view>
-  <navigator class="ywbutton" url="/pages/yuewu/create/create">发起约舞</navigator>
+    <view class="fd-more">{{more ? (loadingMore ? '加载中…' : '上滑加载更多') : (past.length ? '没有更早的了' : '')}}</view>
+  </block>
+  <view class="fab" bindtap="create" style="bottom: calc(130rpx + {{tabBar.bottom}}px);">＋ 发起约舞</view>
 </view>
-<!--这里是底部菜单  -->
 <import src="../template/tabBar.wxml" />
-<template is="tabBar" data="{{tabBar:tabBar}}" /> 
+<template is="tabBar" data="{{tabBar:tabBar}}" />

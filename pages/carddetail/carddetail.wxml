@@ -3,7 +3,7 @@
   <view class="cardlist">
       <view class="card_li">
         <image src="{{list.css}}" mode="aspectFill"></image>
-        <view class="card_title">{{list.alias}}</view>
+        <view class="card_title">{{list.alias || list.name}}</view>
         <view class="card_xinhao" wx:if="{{list.type=='jiaoshi'}}">适合教室：{{list.sizelabel}}</view>
         <view class="card_price">￥{{list.price}}</view>
         <view class="card_keyong">
@@ -11,7 +11,7 @@
           <view class="card_kynum">{{list.num}}</view>
         </view>
         <view class="card_youxiaoqi">
-          <view>有效期至</view>
+          <view>有效期</view>
           <view>{{list.time}}</view>
         </view>
         <view class="card_bot">可使用{{list.num}}次，单次{{list.meici}}元/次</view>
@@ -27,6 +27,10 @@
     <view class="kajiabot_dl">
       <view class="kajiabot_dt">优惠码：</view>
       <view class="kajiabot_dd"><input class="kayhminp" type="text" placeholder="请输入优惠码" bindinput="coupon" bindblur="CheckYouhuima" value="{{youhuima}}" /></view>
+    </view>
+    <view class="kajiabot_dl" wx:if="{{money > 0}}">
+      <view class="kajiabot_dt">优惠：</view>
+      <view class="kajiabot_dd">-￥{{money}}</view>
     </view>
   </view>
   <view class="ydpaybottom"><view class="payprice">合计：<text>￥{{total}}</text></view><view class="ydpaybtn" bindtap="topay">立即支付</view></view>

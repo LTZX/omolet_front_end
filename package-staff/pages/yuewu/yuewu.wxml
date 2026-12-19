@@ -1,0 +1,23 @@
+<view class="body">
+  <view class="seg">
+    <view class="seg-i {{tab==t.key ? 'on' : ''}}" wx:for="{{tabs}}" wx:for-item="t" wx:key="key" data-t="{{t.key}}" bindtap="switchTab">{{t.name}}</view>
+  </view>
+  <view class="card" wx:for="{{list}}" wx:key="id">
+    <view class="row" data-url="{{item.url}}" bindtap="go">
+      <image class="cv" wx:if="{{item.cover}}" src="{{item.cover}}" mode="aspectFill" lazy-load />
+      <view class="cv" wx:else></view>
+      <view class="grow" style="margin-left:20rpx">
+        <view class="t1">{{item.title}}</view>
+        <view class="t2">{{item.sub}}</view>
+        <view class="why" wx:if="{{item.off_reason}}">下架原因：{{item.off_reason}}</view>
+      </view>
+      <text class="badge {{item.badge.tone}}">{{item.badge.text}}</text>
+    </view>
+    <view class="row" style="margin-top:16rpx;justify-content:flex-end" wx:if="{{item.can_off || item.can_on}}">
+      <view class="btn sm danger" wx:if="{{item.can_off}}" data-i="{{index}}" bindtap="off">下架</view>
+      <view class="btn sm ghost" wx:if="{{item.can_on}}" data-i="{{index}}" bindtap="on">恢复</view>
+    </view>
+  </view>
+  <view class="empty" wx:if="{{loaded && !list.length}}">没有约舞</view>
+  <view class="more" wx:if="{{hasMore && list.length}}">加载中…</view>
+</view>

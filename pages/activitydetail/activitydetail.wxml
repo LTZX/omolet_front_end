@@ -3,9 +3,9 @@
   <image class="content kbanner" src="{{list.image}}" data-src="{{list.image}}" mode="aspectFill"></image>
   <view class="xtitle">{{list.name}}</view>
   <view class="xinfo_dl">{{list.riqi}} {{list.shijian}}</view>
-  <view class="xtbot" wx:if="{{list.total!==-1}}">
+  <view class="xtbot" wx:if="{{list && !list.hide_price}}">
     <view class="xprice">￥{{list.price}}</view>
-    <view class="xnum">已定人数：{{list.yiding}}/{{list.total}}</view>
+    <view class="xnum">{{list.seat_text}}</view>
   </view>
   <view class="yday" wx:if="{{list.shijian=='自选时段'}}">
   请选择时段：
@@ -27,18 +27,22 @@
     <view class="xinfo_dl">
       <button></button>
       <view class="xinfo_dt">微信客服</view>
-        <view class="xinfo_dd">omoletdance</view>
-        <view class="fuzibtn" bindtap="copy" data-kefu="omoletdance">复制</view>
+        <view class="xinfo_dd">{{kefu}}</view>
+        <view class="fuzibtn" bindtap="copy" data-kefu="{{kefu}}">复制</view>
       <!-- <view class="xinfo_dd">{{list.mobile}}</view> -->
       <!-- <view class="xinfo_ico" bindtap="callme"><image src="/images/icotel.png"></image></view> -->
+    </view>
+    <view class="xinfo_dl" wx:if="{{list.cancel_text && !list.hide_price}}">
+      <view class="xinfo_dt">取消规则</view>
+      <view class="xinfo_dd">{{list.cancel_text}}</view>
     </view>
   </view>
   <view class="content bortop20">
     <view class="ctitle"><text></text>活动介绍</view>
     <view class="ctdetail"><rich-text nodes="{{list.content}}"></rich-text></view>
   </view>
-  <view class="xbottom" wx:if="{{past!=='过往活动'&&list.total!==-1}}">
-    <view class="yudnbtn" bindtap="to">立刻报名</view>
+  <view class="xbottom" wx:if="{{list.book_text}}">
+    <view class="yudnbtn{{list.can_book ? '' : ' off'}}" bindtap="to">{{list.book_text}}</view>
   </view>
 </view>
 <!--选择配件弹窗-->
@@ -52,7 +56,7 @@
     </view>
     <view class="kmpop_form">
       <!-- placeholder="请输入有效手机号" -->
-      <input class="kmpop_forminp" type="text"  bindinput="phonenumber" />
+      <input class="kmpop_forminp" type="number" maxlength="11" placeholder="请输入手机号" bindinput="phonenumber" />
       <view class="kmpop_formbtn" bindtap="save">确定</view>
     </view>
   </view>

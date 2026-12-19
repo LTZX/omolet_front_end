@@ -1,51 +1,62 @@
-// index.js
-// 获取应用实例
+// 主页（A）：轮播、公告、我的近期、4 宫格、门店教室、近期课程、活动和约舞。内容和文案都由 home/index、user/upcoming 给。
 const app = getApp()
 
 Page({
-  data: {
-    hideLoading:false,
-  },
+  data: { hideLoading: false, ad: [], notice: [], stores: [], courses: [], acts: {}, mine: [] },
   onLoad() {
-    var openid = wx.getStorageSync('openid');
-    var profile = wx.getStorageSync('profile');
-    if(openid && profile !== 1) {
-      app.util.alert("根据微信小程序头像和昵称规则的更变\n请重新确认omolet用户信息","/pages/user/iinfo/iinfo");
-    }
-    app.editTabBar();
-    this.refresh();
+    app.editTabBar()
+    this.refresh()
   },
-  // 读取 广告、公告、店面、教室
+  // 每次回来刷新我的近期（刚下单、刚加入约舞）
+  onShow() {
+    if (this._loaded) this.loadMine()
+  },
   refresh() {
-    var $this = this;
-    return app.loadHome().then((stores) => {
-      if(stores){
-        $this.setData({ 
-          ad:app.globalData.ad,
-          notice:app.globalData.notice,
-          stores:app.globalData.stores,
-          hideLoading:true,
+    var $this = this
+    return Promise.all([app.loadHome(), $this.loadMine()]).then((r) => {
+      $this._loaded = true
+      if (r[0]) {
+        var h = app.globalData.home || {}
+        $this.setData({
+          ad: app.globalData.ad || [],
+          notice: app.globalData.notice || [],
+          stores: app.globalData.stores || [],
+          courses: h.home_courses || [],
+          acts: h.home_activities || {},
+          hideLoading: true
         })
-      }else{
-        // 以前失败了一直转圈；服务器出错 / 断网时 util.json 已经提示过
-        $this.setData({ hideLoading:true });
-        wx.showToast({ title: '加载失败，下拉刷新试试', icon: 'none' });
+      } else {
+        $this.setData({ hideLoading: true })
+        wx.showToast({ title: '加载失败，下拉刷新试试', icon: 'none' })
       }
+    })
+  },
+  loadMine() {
+    var $this = this
+    if (!wx.getStorageSync('token')) { $this.setData({ mine: [] }); return Promise.resolve() }
+    return app.util.json('user/upcoming', {}).then(function (res) {
+      var d = res.data || {}
+      $this.setData({ mine: d.errno == 0 && d.data ? d.data.list || [] : [] })
     })
   },
   onPullDownRefresh() {
     this.refresh().then(() => wx.stopPullDownRefresh())
   },
-  // 分享：标题、图取当前内容，路径带参数，对方点开就是这一页
+  go(e) {
+    var url = e.currentTarget.dataset.url
+    if (url) wx.navigateTo({ url: url })
+  },
+  goRooms() {
+    var s = this.data.stores
+    if (s.length) wx.navigateTo({ url: '/pages/jslist/jslist?store_id=' + s[0].id })
+  },
+  // 课程、线下活动是底栏页：和底栏一样用 redirect
+  goCourses() { wx.redirectTo({ url: app.globalData.tabBar.list[1].pagePath }) },
+  goActs() { wx.redirectTo({ url: '/pages/activity/activity' }) },
   onShareAppMessage: function () {
-    var o = this.options || {}
-    var l = this.data.list || {}
     return app.share("omolet", "/pages/index/index")
   },
-  // 朋友圈：单页模式只能看，不能登录下单
   onShareTimeline: function () {
-    var o = this.options || {}
-    var l = this.data.list || {}
-    return { title: ("omolet") || "omolet", query: "" }
+    return { title: "omolet", query: "" }
   }
 })

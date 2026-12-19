@@ -1,105 +1,78 @@
-const app = getApp();
-const defaultAvatarUrl = 'https://mmbiz.qpic.cn/mmbiz/icTdbqWNOwNRna42FI242Lcia07jQodd2FJGIYQfG0LAJGFxM4FbnQP6yfMxBgJ0F3YRqJCJ1aPAK2dQagdusBZg/0'
+// 登录（照猫匿）：一进来先静默登录。老用户直接登好返回；只有新用户、或昵称还是「微信用户」的才填一屏头像昵称。
+// 手机号、生日这些不在登录时问，以后在「我的 → 设置」里填。
+const app = getApp()
 Page({
-  /**
-   * 页面的初始数据
-   */
-  data: {
-
-  },
-  getUserProfile(e) {
-    var $this = this;
-    // 连点登录会同时发两个 user/openid，以前库里因此多出重复用户：没结束前再点无效
-    if ($this._logging) return;
-    $this._logging = true;
-    var done = function () { $this._logging = false; };
-    wx.getUserInfo({
-      desc: '用于完善会员资料',
-      success: (res) => {
-        var info = res;
-        $this.setData({
-          userInfo: res.userInfo,
-          hasUserInfo: true
-        })
-        wx.login({
-          success: function (res) {
-            var code = res.code;
-            if (res.code) {
-              app.util.json("user/openid", {code:code,"avatar": info.userInfo.avatarUrl, "nickname":info.userInfo.nickName}).then((res) => {
-                done();
-                if (res.data.message=="success"){
-                  wx.removeStorageSync('sessionid');
-                  wx.setStorageSync("openid", res.data.data.openid);
-                  wx.setStorageSync("token", res.data.data.token || "");
-                  wx.setStorageSync("sessionid", res.header["Set-Cookie"]);
-                  wx.hideLoading({});
-                  wx.navigateTo({
-                    url: '/pages/user/iinfo/iinfo',
-                  })
-                  // app.util.alert("登录成功","/pages/index/index");
-			    } else {
-                  wx.hideLoading({});
-                  app.util.alert(res.data.message);
-                }
-              })
-            } else {
-              done();
-              wx.hideLoading({});
-              app.util.alert('获取用户登录态失败！' + res.errMsg)
-            }
-          },
-          fail: done
+  data: { phase: 'loading', avatar: '', nickname: '', submitting: false, uploading: false },
+  onLoad: function () { this.start() },
+  start: function () {
+    var $this = this
+    if ($this._logging) return
+    $this._logging = true
+    $this.setData({ phase: 'loading' })
+    var fail = function () { $this._logging = false; $this.setData({ phase: 'error' }) }
+    wx.login({
+      success: function (r) {
+        if (!r.code) { fail(); return }
+        app.util.json('user/openid', { code: r.code }).then(function (res) {
+          $this._logging = false
+          var d = res.data || {}
+          if (d.errno != 0 || !d.data || !d.data.openid) {
+            if (d.errno != -1) app.util.toast(d.message)
+            $this.setData({ phase: 'error' })
+            return
+          }
+          wx.removeStorageSync('sessionid')
+          wx.setStorageSync('openid', d.data.openid)
+          wx.setStorageSync('token', d.data.token || '')
+          wx.setStorageSync('sessionid', res.header && res.header['Set-Cookie'])
+          if (!d.data.need_profile) { $this.done(); return }
+          $this.setData({ phase: 'profile', avatar: d.data.avatar || '', nickname: d.data.nickname || '' })
         })
       },
-      fail: done
+      fail: fail
     })
   },
-  /**
-   * 生命周期函数--监听页面加载
-   */
-  onLoad: function (options) {
-
+  onChooseAvatar: function (e) {
+    var $this = this
+    var path = e.detail.avatarUrl
+    if (!path) return
+    $this.setData({ avatar: path, uploading: true })
+    wx.uploadFile({
+      url: app.util.apiurl() + 'upload/avatar?openid=' + encodeURIComponent(wx.getStorageSync('openid')),
+      filePath: path,
+      name: 'image',
+      header: app.util.headers(),
+      success: function (res) {
+        var d = {}
+        try { d = JSON.parse(res.data) } catch (err) {}
+        if (d.errno == 0 && d.data && d.data.path) {
+          $this.setData({ avatar: d.data.path })
+        } else {
+          app.util.toast(d.message || '头像上传失败，再点一次试试')
+        }
+      },
+      fail: function () { app.util.toast('头像上传失败，再点一次试试') },
+      complete: function () { $this.setData({ uploading: false }) }
+    })
   },
-
-  /**
-   * 生命周期函数--监听页面初次渲染完成
-   */
-  onReady: function () {
-
+  onNick: function (e) { this.setData({ nickname: e.detail.value }) },
+  submit: function () {
+    var $this = this
+    var nick = String($this.data.nickname || '').trim()
+    if (!nick || nick == '微信用户') { app.util.toast('请填一个昵称，不能用「微信用户」'); return }
+    $this.setData({ submitting: true })
+    app.util.json('user/profile', { nickname: nick }).then(function (res) {
+      $this.setData({ submitting: false })
+      var d = res.data || {}
+      if (d.errno == 0) { $this.done(); return }
+      if (d.errno == 401) { $this.start(); return }
+      app.util.fail(res)
+    })
   },
-
-  /**
-   * 生命周期函数--监听页面显示
-   */
-  onShow: function () {
-
-  },
-
-  /**
-   * 生命周期函数--监听页面隐藏
-   */
-  onHide: function () {
-
-  },
-
-  /**
-   * 生命周期函数--监听页面卸载
-   */
-  onUnload: function () {
-
-  },
-
-  /**
-   * 页面相关事件处理函数--监听用户下拉动作
-   */
-  onPullDownRefresh: function () {
-
-  },
-
-  /**
-   * 页面上拉触底事件的处理函数
-   */
-  onReachBottom: function () {
-
+  // 回到要求登录的那一页；直接打开登录页的回「我的」
+  done: function () {
+    var pages = getCurrentPages()
+    if (pages.length > 1) wx.navigateBack({ delta: 1 })
+    else wx.reLaunch({ url: '/pages/user/user' })
   }
 })

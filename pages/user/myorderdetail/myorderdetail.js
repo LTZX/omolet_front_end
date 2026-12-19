@@ -24,9 +24,10 @@ Page({
         var time = res.data.data.time;
         res.data.data.riqi = time.substring(0, 10) + " " + app.getDay(time);
         res.data.data.shijian = time.substring(11);        
+        // 状态、开门/取消按钮、付款方式都以后端为准，不再用列表页带来的 status
         $this.setData({
           list:res.data.data,
-          status:options.status,
+          kefu:res.data.data.kefu || (app.globalData.config && app.globalData.config.kefu) || "omoletdance",
           hideLoading:true
         })
       } else {
@@ -37,13 +38,9 @@ Page({
     });
   },
   cancelOrder: function(e) {
-    var now = new Date().getTime();
-    var hr = this.data.list.cancel_hr;
-    var start = e.currentTarget.dataset.start * 1000 - hr * 60 * 60 * 1000;
-    if(now > start || hr < 0) {
-      app.util.alert(this.data.list.cancel_msg)
-    } else if(this.data.list.money > 0){
-      app.util.alert("现金退款请联系客服\nomoletdance")
+    // 能不能取消后端已算好（cancel_block 非空就是不能取消的原因）
+    if(this.data.list.cancel_block) {
+      app.util.alert(this.data.list.cancel_block)
     } else {
       this.setData({showModal:true})
     }

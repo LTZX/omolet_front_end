@@ -1,21 +1,15 @@
-.login_ct{margin-top: 200rpx; text-align: center; }
-.login_img{width:32%; margin: 0 auto;}
-.login_img image{width: 100%;}
-.login_btn{width: 58%; margin:100rpx auto 0; position: relative; height: 108rpx; line-height: 108rpx; border-radius: 108rpx;  background: linear-gradient(to bottom, #accedf, #92c5df); text-align: center; font-size: 32rpx; color: #fff;}
-.login_btn view{display: inline-block; margin: 0 auto;}
-.login_btn button{position: absolute; top: 0; left: 0; right: 0; bottom: 0; width: 100% !important; height: 100%; opacity: 0;}
-.login_title{font-size: 32rpx; margin-top: 60rpx;}
-.login_txt{margin-top: 30rpx;}
-.avatar-wrapper {
-    padding: 0;
-    width: 68px !important;
-    border-radius: 8px;
-    margin-top: 40px;
-    margin-bottom: 40px;
-}
-.avatar {
-    display: block;
-    width: 68px;
-    height: 68px;
-}
-  
+.lg{min-height:100vh;background:#fff;text-align:center;padding:80rpx 60rpx;box-sizing:border-box}
+.lg-silent{padding-top:300rpx;color:#888;font-size:28rpx}
+.lg-logo{width:200rpx;margin:20rpx auto 0;display:block}
+.lg-title{font-size:38rpx;font-weight:bold;margin-top:40rpx}
+.lg-hint{font-size:26rpx;color:#888;margin-top:12rpx}
+.lg-av{width:176rpx !important;height:176rpx;padding:0;margin:56rpx auto 12rpx;border-radius:50%;background:#e3f0f6;position:relative;overflow:visible;line-height:1}
+.lg-av::after{border:0}
+.lg-av-img{width:176rpx;height:176rpx;border-radius:50%;display:block}
+.lg-av-plus{position:absolute;right:0;bottom:0;width:52rpx;height:52rpx;line-height:50rpx;border-radius:50%;background:#36718c;color:#fff;font-size:36rpx}
+.lg-tip{font-size:22rpx;color:#999}
+.lg-left{text-align:left;margin-top:10rpx}
+.lg-nick{margin-top:44rpx;border-bottom:2rpx solid #dde5e9;height:88rpx;font-size:30rpx;text-align:center}
+.lg-btn{margin-top:60rpx !important;width:100% !important;height:96rpx;line-height:96rpx;border-radius:96rpx;color:#fff !important;font-size:32rpx;font-weight:bold;background:linear-gradient(to right,#accedf,#92c5df) !important;padding:0}
+.lg-btn::after{border:0}
+.lg-later{font-size:22rpx;color:#aaa;margin-top:28rpx}

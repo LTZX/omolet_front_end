@@ -30,7 +30,7 @@
 .kmpop_form{padding: 40rpx 40rpx 40rpx;}
 .kmpop_formbtn{width: 70%; line-height: 90rpx; border-radius: 90rpx; background: #accedf; color: #fff; font-size: 36rpx; margin: 20rpx auto 0; text-align:center;}
 
-.fuzibtn{display: inline-block; color: #2ecc71; padding-left: 5rpx;}
+.fuzibtn{display: inline-block; color: #8bc0db; padding-left: 5rpx;}
 
 
 

@@ -1,0 +1,52 @@
+<view class="yw" wx:if="{{d}}">
+  <swiper wx:if="{{d.images.length}}" class="sw" indicator-dots="{{d.images.length>1}}" indicator-active-color="#fff" circular>
+    <swiper-item wx:for="{{d.images}}" wx:key="*this"><image class="sw-img" src="{{item}}" mode="aspectFill" data-i="{{index}}" bindtap="preview"></image></swiper-item>
+  </swiper>
+  <view class="yw-card head {{d.images.length ? 'over' : ''}}">
+    <view class="h-title">{{d.title}}</view>
+    <view class="h-tags"><text wx:for="{{d.tags}}" wx:key="text" class="yw-tag {{item.tone}}">{{item.text}}</text></view>
+    <view class="h-row">🕖 {{d.when}}</view>
+    <view class="h-row">👤 发起人：{{d.owner_name}}</view>
+    <view class="h-state">{{d.state_text}}</view>
+  </view>
+
+  <block wx:if="{{d.content}}">
+    <view class="yw-sec">详情</view>
+    <view class="yw-card txt"><text user-select>{{d.content}}</text></view>
+  </block>
+
+  <block wx:if="{{d.pending.length}}">
+    <view class="yw-sec">{{d.pending_title}}</view>
+    <view class="yw-card">
+      <view class="yw-li" wx:for="{{d.pending}}" wx:key="member_id">
+        <image class="av" src="{{item.avatar || '/images/userimg.jpg'}}" mode="aspectFill"></image>
+        <view class="yw-grow">
+          <view class="yw-t1">{{item.nickname}}</view>
+          <view class="yw-t2">{{item.sub}}</view>
+          <view class="note" wx:if="{{item.note}}">「{{item.note}}」</view>
+        </view>
+        <view class="mini ghost" data-mid="{{item.member_id}}" data-op="reject" data-name="{{item.nickname}}" bindtap="review">拒绝</view>
+        <view class="mini" data-mid="{{item.member_id}}" data-op="approve" data-name="{{item.nickname}}" bindtap="review">同意</view>
+      </view>
+    </view>
+  </block>
+
+  <view class="yw-sec">{{d.members_title}}<text>{{d.left_text}}</text></view>
+  <view class="yw-card mem">
+    <view class="m" wx:for="{{d.members}}" wx:key="member_id" data-mid="{{item.member_id}}" data-name="{{item.nickname}}" data-can="{{item.can_remove}}" bindlongpress="removeMember">
+      <image class="m-av" src="{{item.avatar || '/images/userimg.jpg'}}" mode="aspectFill"></image>
+      <view class="m-n">{{item.nickname}}</view>
+      <view class="m-o" wx:if="{{item.owner}}">发起人</view>
+    </view>
+  </view>
+  <view class="tip" wx:if="{{d.is_owner && d.members.length > 1}}">长按成员头像可以把他移出</view>
+
+  <view class="yw-card contact" wx:if="{{d.contact}}">联系方式：<text user-select>{{d.contact}}</text><text class="copy" bindtap="copyContact">复制</text></view>
+  <view class="yw-card contact muted" wx:elif="{{d.contact_hint}}">🔒 {{d.contact_hint}}</view>
+
+  <view class="yw-bottom">
+    <view wx:if="{{d.second}}" class="yw-btn ghost" data-a="{{d.second.action}}" bindtap="act">{{d.second.text}}</view>
+    <view wx:if="{{d.main}}" class="yw-btn {{d.main.disabled ? 'off' : ''}}" data-a="{{d.main.action}}" bindtap="act">{{d.main.text}}</view>
+  </view>
+</view>
+<view class="yw-empty" wx:elif="{{err}}">{{err}}</view>

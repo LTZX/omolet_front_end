@@ -71,9 +71,10 @@ Page({
     if(!openid){
       app.util.alert("请先登录","/pages/login/login");
     }else{
-      var course = this.data.list;
-      if(course.yiding >= course.total) {
-        app.util.alert("活动已满")
+      var course = this.data.list || {};
+      // 能不能报名由后端给（total<=0 是不限名额，以前被当成已满）
+      if(!course.can_book) {
+        app.util.alert(course.book_text || "暂不能报名")
       } else {
         $this.setData({ hideLoading:false })
         app.util.json("user/getphone",{openid:openid}).then((res) => {
@@ -113,7 +114,8 @@ Page({
    */
   onLoad: function (options) {
     var $this = this;
-    app.util.json("activity/activitydetail",{id:options.id,past:options.past}).then((res) => {
+    $this.setData({ kefu: (app.globalData.config && app.globalData.config.kefu) || "omoletdance" })
+    app.util.json("activity/activitydetail",{id:options.id,openid:wx.getStorageSync('openid')}).then((res) => {
       if(res.data.errno==0){
         if(res.data.data.shijian == "自选时段") {
           $this.initTime(res.data.data.start_time_str, res.data.data.end_time_str);
@@ -129,12 +131,13 @@ Page({
         }
         $this.setData({
           list:res.data.data,
-          past:options.past,
           hideLoading:true
         })
       }else{
         $this.setData({ hideLoading:true });
-        app.util.fail(res);
+        // 活动不存在或已下架：提示后返回
+        if(res.data.errno == 2) app.util.alert(res.data.message || "活动不存在或已下架", "back", 1);
+        else app.util.fail(res);
       }
     });
   },
@@ -208,12 +211,12 @@ Page({
   onShareAppMessage: function () {
     var o = this.options || {}
     var l = this.data.list || {}
-    return app.share(l.name, "/pages/activitydetail/activitydetail?id=" + o.id + (o.past ? "&past=" + o.past : ""), l.image)
+    return app.share(l.name, "/pages/activitydetail/activitydetail?id=" + o.id, l.image)
   },
   // 朋友圈：单页模式只能看，不能登录下单
   onShareTimeline: function () {
     var o = this.options || {}
     var l = this.data.list || {}
-    return { title: (l.name) || "omolet", query: "id=" + o.id + (o.past ? "&past=" + o.past : "") }
+    return { title: (l.name) || "omolet", query: "id=" + o.id }
   }
 })

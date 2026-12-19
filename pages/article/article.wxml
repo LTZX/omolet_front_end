@@ -1,7 +1,7 @@
 <view class="container">
   <view class='pad28'>
     <view class='atitle'>{{list.title}}</view>
-    <view class='ainfo'>{{list.add_time}}</view>
+    <view class='ainfo'>{{list.add_date || list.add_time}}</view>
     <view class='acontent'><rich-text nodes="{{list.content}}"></rich-text></view>  
   </view>
 </view>

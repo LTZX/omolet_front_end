@@ -15,7 +15,7 @@
     <view class="stf-switch-ic">▦</view>
     <view class="stf-switch-txt">
       <view class="stf-switch-t">员工工作台</view>
-      <view class="stf-switch-s">{{staffOn ? '已开启 · 往下滑还是自己的会员卡和订单' : '打开后在这一页处理订单、开门、排课'}}</view>
+      <view class="stf-switch-s">{{staffOn ? '已开启 · 关掉回到我的主页' : '打开后这一页换成工作台'}}</view>
     </view>
     <switch checked="{{staffOn}}" color="#36718c" bindchange="toggleStaff"/>
   </view>
@@ -58,8 +58,8 @@
         </view>
       </block>
     </view>
-    <view class="stf-sec">我自己</view>
   </view>
+  <block wx:if="{{!staffOn}}">
   <view class="uservip">
     <image src="/images/vipbg.png" mode="widthFix"></image>
     <!-- <view class="uservip_my" bindtap="mycard">我的会员卡 ></view> -->
@@ -77,6 +77,10 @@
       <view class="mymenu_dd">我的订单<text></text></view>
     </view>
     </navigator>
+    <view class="mymenu_dl" bindtap="myyuewu">
+      <view class="mymenu_dt"><image src="/images/mymenu3.png"></image></view>
+      <view class="mymenu_dd">我的约舞<text class="ywdot" wx:if="{{yuewuPending>0}}">{{yuewuPending}}</text><text></text></view>
+    </view>
     <navigator hover-class="none" url="/pages/ranking/ranking">
     <view class="mymenu_dl">
       <view class="mymenu_dt"><image src="/images/mymenu3.png"></image></view>
@@ -96,6 +100,7 @@
     </view> -->
     <!-- </navigator> -->
   </view>
+  </block>
   <view class="stf-spacer" wx:if="{{staffOn}}"></view>
   <view class="userbottom" wx:if="{{!staffOn}}" style="padding-bottom: {{tabBar.bottom}}px;">
     <text>客服微信: omoletdance</text>
