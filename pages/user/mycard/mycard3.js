@@ -39,7 +39,14 @@ Page(app.util.page({
     var $this = this;
     const obj = JSON.parse(options.obj);
     var openid = wx.getStorageSync('openid')
-      return app.util.get(this, "vip/mycard", {openid:openid,tab:1,type:"jiaoshi",id:obj[0]['id'],num:obj.length}).then((data) => {
+    // 代订（付款页带了 buyid）：列顾客的卡，员工自己的卡排在后面
+    var pull = options.buyid ? app.util.staff("staff.users/paycards", {uid:options.buyid,type:"jiaoshi",id:obj[0]['id'],num:obj.length}, { page:this, quiet:true, retry:1 }).then(function (d) {
+      if(d && d.errno == 0) return d.data
+      var e = new Error((d && d.message) || '加载失败，请稍后重试')
+      e.errno = d ? d.errno : -1
+      throw e
+    }) : app.util.get(this, "vip/mycard", {openid:openid,tab:1,type:"jiaoshi",id:obj[0]['id'],num:obj.length})
+    return pull.then((data) => {
         var res = { data: { errno: 0, data: data } };
         for(var i = 0; i < res.data.data.length; i++) {
           if(res.data.data[i].Ctype === 'kecheng') {
@@ -50,7 +57,8 @@ Page(app.util.page({
         }
         $this.setData({
           list:res.data.data,
-          amount:obj.length
+          amount:obj.length,
+          proxy:!!options.buyid
         })
       });
   },

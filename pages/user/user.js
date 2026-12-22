@@ -75,7 +75,7 @@ Page(app.util.page({
   },
   loadDash: function () {
     var $this = this
-    app.util.staff('staff.dashboard/index', { features: 'yuewu' }, { page: this, retry: 1 }).then(function (d) {
+    app.util.staff('staff.dashboard/index', { features: 'yuewu,group' }, { page: this, retry: 1 }).then(function (d) {
       if(d.errno == 0){
         $this.setData({ dash: d.data })
       } else if(d.errno == 403){

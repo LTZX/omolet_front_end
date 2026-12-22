@@ -3,11 +3,15 @@ var S = require('../../utils/staff.js')
 Page(S.page({
   data: { type: 'kecheng', tab: 'on', keyword: '', tabs: [], list: [], hasMore: true, editUrl: '' },
   onLoad: function (o) {
-    var type = o.type === 'activity' ? 'activity' : 'kecheng'
-    this.setData({ type: type, editUrl: type === 'activity' ? '/package-staff/pages/activity-edit/activity-edit' : '/package-staff/pages/course-edit/course-edit' })
+    this.open(o.type === 'activity' ? 'activity' : 'kecheng')
+  },
+  // 课程 / 活动：换了就从头列（旧列表清掉，免得上下架、删除点到另一类的 id）
+  open: function (type) {
+    this.setData({ type: type, tab: 'on', keyword: '', list: [], hasMore: true, loaded: false, editUrl: type === 'activity' ? '/package-staff/pages/activity-edit/activity-edit' : '/package-staff/pages/course-edit/course-edit' })
     wx.setNavigationBarTitle({ title: type === 'activity' ? '活动' : '课程' })
     this.reload()
   },
+  setType: function (e) { this.open(e.detail.key) },
   onShow: function () { if (this.data.loaded && S.takeDirty()) this.reload() },
   params: function () { return { type: this.data.type, tab: this.data.tab, keyword: this.data.keyword } },
   reload: function () { return S.loadList(this, 'staff.schedule/items', this.params(), true, function (d) { return { tabs: d.tabs } }) },

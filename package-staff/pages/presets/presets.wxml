@@ -1,5 +1,6 @@
 <page-state state="{{ps}}" msg="{{psMsg}}" fatal="{{psFatal}}" bind:retry="psRetry" bind:cancel="psCancel" />
 <view class="body">
+  <group-tabs group="setting" cur="presets" />
   <view class="card" wx:for="{{list}}" wx:key="id" data-i="{{index}}" bindtap="edit">
     <view class="row"><view class="grow"><view class="t1">{{item.title}}</view><view class="t2">{{item.preview || '（空）'}}</view></view><text class="arrow">改 ›</text></view>
   </view>

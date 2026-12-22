@@ -2,7 +2,7 @@ var S = require('../../utils/staff.js')
 
 Page(S.page({
   data: { d: null },
-  onLoad: function (o) { this.q = { type: o.type, id: o.id }; this.load() },
+  onLoad: function (o) { this.q = { type: o.type, id: o.id, features: 'proxy' }; this.load() },
   onShow: function () { if (this.data.d && S.takeDirty()) this.load() },
   load: function () {
     var $this = this

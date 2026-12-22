@@ -1,0 +1,3 @@
+<view class="gt">
+  <view class="gt-i {{cur==t.key?'on':''}}" wx:for="{{tabs}}" wx:for-item="t" wx:key="key" data-i="{{index}}" bindtap="onTap">{{t.name}}</view>
+</view>

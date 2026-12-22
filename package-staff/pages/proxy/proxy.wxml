@@ -1,17 +1,42 @@
+<page-state state="{{ps}}" msg="{{psMsg}}" fatal="{{psFatal}}" bind:retry="psRetry" bind:cancel="psCancel" />
 <view class="body">
-  <view class="warn" wx:if="{{uid}}">要替「{{name}}」下单：他的用户 ID 是 {{uid}}。<text class="copy" bindtap="copy">复制 ID</text>，到付款页「用户ID」一栏粘贴。</view>
-  <view class="card">
-    <view class="t1">怎么替顾客下单</view>
-    <view class="t3">1. 从下面进入正常的预约页，选好时段 / 课程 / 活动。</view>
-    <view class="t3">2. 付款页最下面有「用户ID」一栏（只有员工能看到），填顾客的用户 ID，会显示他的昵称。</view>
-    <view class="t3">3. 订单算在顾客名下。</view>
-    <view class="t3">用户 ID 在「用户」里搜他的昵称或手机号就能看到。</view>
-    <view class="t3">活动报名和办会员卡暂时不能代订，要顾客自己在小程序里下单。</view>
-  </view>
-  <view class="card">
-    <view class="li" wx:for="{{links}}" wx:key="url" data-url="{{item.url}}" bindtap="go">
-      <view class="grow"><view class="t1">{{item.name}}</view><view class="t2">{{item.sub}}</view></view>
-      <text class="arrow">›</text>
+  <view class="card" wx:if="{{course}}"><view class="t2" style="margin:0">报名课程</view><view class="t1">{{title}}</view></view>
+  <block wx:if="{{!user}}">
+    <view class="sec">替哪位顾客订</view>
+    <search-bar placeholder="搜昵称、手机号或用户 ID" value="{{keyword}}" bind:search="onSearch" />
+    <view class="card" wx:if="{{list.length}}">
+      <view class="li" wx:for="{{list}}" wx:key="id" data-id="{{item.id}}" bindtap="pick">
+        <image class="av" wx:if="{{item.avatar}}" src="{{item.avatar}}" lazy-load />
+        <view class="av" wx:else></view>
+        <view class="grow"><view class="t1">{{item.nickname}}</view><view class="t2">{{item.sub}}</view></view>
+        <text class="arrow">›</text>
+      </view>
     </view>
-  </view>
+    <view class="empty" wx:elif="{{keyword && loaded}}">没找到</view>
+    <view class="more" wx:if="{{hasMore && list.length}}">加载中…</view>
+  </block>
+  <block wx:else>
+    <view class="card">
+      <view class="row">
+        <image class="av" wx:if="{{user.avatar}}" src="{{user.avatar}}" />
+        <view class="av" wx:else></view>
+        <view class="grow"><view class="t1">{{user.nickname}}</view><view class="t2">{{user.sub}}</view></view>
+        <view class="mv" bindtap="change">换人</view>
+      </view>
+      <view class="li" wx:for="{{user.cards}}" wx:key="id" style="{{index==0?'margin-top:16rpx;border-top:2rpx solid #edf2f4':''}}">
+        <view class="grow"><view class="t1">{{item.name}}</view><view class="t2">{{item.sub}}</view></view>
+        <text class="badge {{item.badge.tone}}">{{item.badge.text}}</text>
+      </view>
+      <view class="t2" wx:if="{{!user.cards.length}}">没有有效会员卡</view>
+    </view>
+    <view class="warn" wx:if="{{user.blacklist}}">这位顾客已被拉黑，不能下单。</view>
+    <block wx:else>
+      <view class="btn" style="margin:0" wx:if="{{course}}" data-url="/pages/coursepay/coursepay?id={{course}}" bindtap="go">去选卡、确认报名</view>
+      <view class="row" wx:else>
+        <view class="btn" style="margin-left:0" data-url="/pages/course/course" bindtap="go">订课程</view>
+        <view class="btn" style="margin-right:0" data-url="/pages/index/index" bindtap="go">订教室</view>
+      </view>
+      <view class="note" style="margin-top:20rpx">付款页会自动填好这位顾客，点「会员卡抵扣」选他的卡，次数从他的卡里扣，订单算在他名下。活动报名和办卡不能代订。</view>
+    </block>
+  </block>
 </view>
