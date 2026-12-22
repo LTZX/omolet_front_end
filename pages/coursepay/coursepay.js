@@ -6,6 +6,7 @@ Page(app.util.page({
    */
   data: {
     buyid:"",
+    buyname:"", // 代订对象的昵称（查到了才有）
     youhuima:"",
     jibie:"不使用会员卡",
     buynickname:"帮他人预定",
@@ -45,6 +46,8 @@ Page(app.util.page({
     var d = this.data
     app.payOrder(this, {
       api: "order/buykecheng",
+      confirm: app.proxyConfirm(d),
+      onSuccess: function () { if (d.buyid) { app.setProxy(null); app.globalData.staffDirty = true } },
       total: d.total,
       data: { openid: wx.getStorageSync('openid'), id: d.id, youhuima: d.youhuima, orderid: d.orderid, buyid: d.buyid },
       successUrl: "/pages/coursego/coursego",
@@ -54,7 +57,7 @@ Page(app.util.page({
   vip:function(e){
     var num = e.currentTarget.dataset.num;
     wx.navigateTo({
-      url: '/pages/user/mycard/mycard2?id='+this.data.list.id+"&num="+num,
+      url: '/pages/user/mycard/mycard2?id='+this.data.list.id+"&num="+num+"&buyid="+(this.data.buyid || ''),
     })
   },
   youhuima:function(e){
@@ -63,9 +66,24 @@ Page(app.util.page({
     });
   },
   buyid:function(e) {
+    // 换了代订的人：之前选的卡是上一个人的，清掉重选
+    wx.setStorageSync('orderid', 0)
+    wx.setStorageSync('alias', "不使用会员卡")
+    app.setProxy(null)
     this.setData({
-      buyid:e.detail.value
+      buyid:e.detail.value,
+      buyname:"",
+      buynickname:"帮他人预定",
+      orderid:0,
+      jibie:"不使用会员卡",
+      youhuima:"",
+      total:this.data.ori_total
     });
+  },
+  // 从员工端「代订」页过来：自动填好顾客
+  fillProxy:function() {
+    var p = app.getProxy()
+    if(p) this.setData({ buyid:p.uid, buyname:p.name, buynickname:"帮他人预定 - (" + p.name + ")" })
   },
   CheckBuyID:function() {
     var $this = this
@@ -74,11 +92,13 @@ Page(app.util.page({
         if(res.data.data.has==0){
           $this.setData({
             buynickname:"帮他人预定",
+            buyname:"",
             buyid:""
           })
           app.util.alert(res.data.data.message);
         }else{
           $this.setData({
+            buyname:res.data.data.message,
             buynickname:"帮他人预定 - (" + res.data.data.message + ")",
           })
         }
@@ -101,6 +121,7 @@ Page(app.util.page({
       ]).then(function (r) {
         var c = r[0]
         $this.setData({ list:c, total:c.price, ori_total:c.price, user:r[1] })
+        if(r[1] >= 2) $this.fillProxy()
       })
     })
   },

@@ -1,5 +1,6 @@
 <page-state state="{{ps}}" msg="{{psMsg}}" fatal="{{psFatal}}" bind:retry="psRetry" bind:cancel="psCancel" />
 <view class="body has-fab">
+  <group-tabs group="venue" cur="times" />
   <view class="seg">
     <view class="seg-i on">教室时段</view>
     <view class="seg-i" data-url="/package-staff/pages/sijiao-times/sijiao-times" bindtap="go">私教时段</view>

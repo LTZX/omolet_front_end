@@ -1,5 +1,6 @@
 <page-state state="{{ps}}" msg="{{psMsg}}" fatal="{{psFatal}}" bind:retry="psRetry" bind:cancel="psCancel" />
 <view class="body has-fab">
+  <group-tabs group="venue" cur="stores" />
   <view class="card" wx:for="{{list}}" wx:key="id">
     <view class="row" data-url="/package-staff/pages/store-edit/store-edit?id={{item.id}}" bindtap="go">
       <image class="thumb" wx:if="{{item.image}}" src="{{item.image}}" mode="aspectFill" lazy-load />

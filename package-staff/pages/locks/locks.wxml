@@ -1,5 +1,6 @@
 <page-state state="{{ps}}" msg="{{psMsg}}" fatal="{{psFatal}}" bind:retry="psRetry" bind:cancel="psCancel" />
 <view class="body has-foot">
+  <group-tabs group="venue" cur="locks" />
   <view class="card">
     <view class="li" wx:for="{{list}}" wx:key="id" data-i="{{index}}" bindtap="rename">
       <view class="grow"><view class="t1">{{item.name}}</view><view class="t2">{{item.sub}}</view></view>

@@ -182,6 +182,20 @@ App({
     if(imageUrl) o.imageUrl = imageUrl
     return o
   },
+  // 员工代订的对象 {uid, name}：员工端「代订」页选好，付款页自动填。30 分钟不用或下单成功就清掉，免得给自己订时带上别人
+  setProxy: function (p) {
+    this.globalData.proxy = p ? { uid: String(p.uid), name: p.name, ts: Date.now() } : null
+  },
+  getProxy: function () {
+    var p = this.globalData.proxy
+    return p && Date.now() - p.ts < 1800000 ? p : null
+  },
+  // 付款页的确认文字：代订时写清楚替谁订、扣哪张卡（卡 0 = 没选卡，用原来的「确认支付 X 元」）
+  proxyConfirm: function (d) {
+    if(!d.buyid) return ''
+    var who = '替「' + (d.buyname || '用户 ID ' + d.buyid) + '」预订，'
+    return who + (d.orderid > 0 ? '扣会员卡：' + d.jibie : '支付 ' + (Number(d.total) || 0).toFixed(2) + ' 元') + '？'
+  },
   // 下单并拉起微信支付，四个支付页和办卡页共用。
   // o: { api, data, total, successUrl, relaunch, onError }
   // 后端 errno：0 = 去付款，1 = 免付款已成功，其他 = 失败（只提示，留在本页）。
@@ -197,7 +211,7 @@ App({
     }
     wx.showModal({
       title: '确认支付',
-      content: '确认支付' + (Number(o.total) || 0).toFixed(2) + '元？',
+      content: o.confirm || '确认支付' + (Number(o.total) || 0).toFixed(2) + '元？',
       fail: function () { page._paying = false },
       success: function (r) {
         if(!r.confirm) { page._paying = false; return }
@@ -218,6 +232,7 @@ App({
                 signType: 'MD5',
                 paySign: d.data.paySign,
                 success: function () {
+                  if(o.onSuccess) o.onSuccess()
                   wx.showToast({ title: '支付成功', duration: 2000, success: go })
                 },
                 fail: function (e) {
@@ -228,6 +243,7 @@ App({
               })
             } else if(d.errno == 1) {
               page._paying = false
+              if(o.onSuccess) o.onSuccess()
               util.alert(d.message || '预订成功', o.successUrl)
             } else {
               page._paying = false

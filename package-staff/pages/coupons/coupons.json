@@ -3,6 +3,7 @@
   "navigationBarBackgroundColor": "#ffffff",
   "backgroundColor": "#f3f7f8",
   "usingComponents": {
-    "search-bar": "/package-staff/components/search-bar/search-bar"
+    "search-bar": "/package-staff/components/search-bar/search-bar",
+    "group-tabs": "/package-staff/components/group-tabs/group-tabs"
   }
 }

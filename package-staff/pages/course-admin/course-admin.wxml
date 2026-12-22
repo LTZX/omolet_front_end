@@ -1,5 +1,6 @@
 <page-state state="{{ps}}" msg="{{psMsg}}" fatal="{{psFatal}}" bind:retry="psRetry" bind:cancel="psCancel" />
 <view class="body has-fab">
+  <group-tabs group="course" cur="{{type}}" bind:change="setType" />
   <search-bar placeholder="{{type=='kecheng'?'搜课程名或老师':'搜活动名'}}" value="{{keyword}}" bind:search="onSearch" />
   <scroll-view scroll-x enhanced show-scrollbar="{{false}}" class="chips">
     <view class="chip {{tab==t.key?'on':''}}" wx:for="{{tabs}}" wx:for-item="t" wx:key="key" data-k="{{t.key}}" bindtap="setTab">{{t.name}}</view>

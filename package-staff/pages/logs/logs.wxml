@@ -1,5 +1,6 @@
 <page-state state="{{ps}}" msg="{{psMsg}}" fatal="{{psFatal}}" bind:retry="psRetry" bind:cancel="psCancel" />
 <view class="body">
+  <group-tabs group="setting" cur="logs" />
   <scroll-view scroll-x enhanced show-scrollbar="{{false}}" class="chips">
     <view class="chip {{cat==c.key?'on':''}}" wx:for="{{cats}}" wx:for-item="c" wx:key="key" data-k="{{c.key}}" bindtap="setCat">{{c.name}}</view>
   </scroll-view>

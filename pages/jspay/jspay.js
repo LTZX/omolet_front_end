@@ -6,6 +6,7 @@ Page(app.util.page({
    */
   data: {
     buyid:"",
+    buyname:"", // 代订对象的昵称（查到了才有）
     buynickname:"帮他人预定",
     youhuima:"",
     jibie:"不使用会员卡"
@@ -47,6 +48,8 @@ Page(app.util.page({
     var d = this.data
     app.payOrder(this, {
       api: "order/buyjiaoshi",
+      confirm: app.proxyConfirm(d),
+      onSuccess: function () { if (d.buyid) { app.setProxy(null); app.globalData.staffDirty = true } },
       total: d.total,
       data: { openid: wx.getStorageSync('openid'), yuding: JSON.stringify(d.yuding), youhuima: d.youhuima, orderid: d.orderid, room_id: d.id, buyid: d.buyid },
       successUrl: "/pages/coursego/coursego",
@@ -55,7 +58,7 @@ Page(app.util.page({
   },
   vip:function(e){
     wx.navigateTo({
-      url: `/pages/user/mycard/mycard3?id=${this.data.id}&obj=${JSON.stringify(this.data.yuding)}`,
+      url: `/pages/user/mycard/mycard3?id=${this.data.id}&obj=${JSON.stringify(this.data.yuding)}&buyid=${this.data.buyid || ''}`,
       // url: `/pages/user/mycard/mycard3?obj=${JSON.stringify(this.data.yuding)}`,
     });
   },
@@ -63,9 +66,24 @@ Page(app.util.page({
    * 生命周期函数--监听页面加载
    */
   buyid:function(e) {
+    // 换了代订的人：之前选的卡是上一个人的，清掉重选
+    wx.setStorageSync('orderid', 0)
+    wx.setStorageSync('vipalias', "不使用会员卡")
+    app.setProxy(null)
     this.setData({
-      buyid:e.detail.value
+      buyid:e.detail.value,
+      buyname:"",
+      buynickname:"帮他人预定",
+      orderid:0,
+      jibie:"不使用会员卡",
+      youhuima:"",
+      total:this.data.ori_total
     });
+  },
+  // 从员工端「代订」页过来：自动填好顾客
+  fillProxy:function() {
+    var p = app.getProxy()
+    if(p) this.setData({ buyid:p.uid, buyname:p.name, buynickname:"帮他人预定 - (" + p.name + ")" })
   },
   CheckBuyID:function() {
     var $this = this
@@ -74,11 +92,13 @@ Page(app.util.page({
         if(res.data.data.has==0){
           $this.setData({
             buynickname:"帮他人预定",
+            buyname:"",
             buyid:""
           })
           app.util.alert(res.data.data.message);
         }else{
           $this.setData({
+            buyname:res.data.data.message,
             buynickname:"帮他人预定 - (" + res.data.data.message + ")",
           })
         }
@@ -111,6 +131,7 @@ Page(app.util.page({
         app.util.get($this, "user/employee", {openid:openid}).catch(function (e) { if (e.errno == -2) throw e; return 0 })
       ]).then(function (r) {
         $this.setData({ tuiding:(app.globalData.config || {}).tuiding || "", user:r[1] })
+        if(r[1] >= 2) $this.fillProxy()
       })
     })
   },

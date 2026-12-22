@@ -1,5 +1,6 @@
 <page-state state="{{ps}}" msg="{{psMsg}}" fatal="{{psFatal}}" bind:retry="psRetry" bind:cancel="psCancel" />
 <view class="body has-fab">
+  <group-tabs group="ticket" cur="coupons" />
   <search-bar placeholder="搜优惠码" value="{{keyword}}" bind:search="onSearch" />
   <view class="card">
     <view class="li" wx:for="{{list}}" wx:key="id">
