@@ -72,10 +72,11 @@
     <view class="hsec">{{acts.title}}<text class="hmore" bindtap="goActs">全部 ›</text></view>
     <scroll-view scroll-x class="hs" enhanced show-scrollbar="{{false}}">
       <navigator class="cc sm" hover-class="none" wx:for="{{acts.list}}" wx:key="url" url="{{item.url}}">
+        <text class="htag cc-tag {{item.tone}}" wx:if="{{item.tag}}">{{item.tag}}</text>
         <image class="cc-im" src="{{item.image}}" mode="aspectFill" wx:if="{{item.image}}" lazy-load></image>
         <view class="cc-im ph" wx:else>✦</view>
         <view class="cc-t">
-          <view class="cc-n"><text class="htag {{item.tone}}" wx:if="{{item.tag}}">{{item.tag}}</text>{{item.name}}</view>
+          <view class="cc-n">{{item.name}}</view>
           <view class="cc-s">{{item.when}}</view>
         </view>
       </navigator>

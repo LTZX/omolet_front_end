@@ -4,6 +4,8 @@
     "pages/yuewu/create/create",
     "pages/yuewu/detail/detail",
     "pages/yuewu/mine/mine",
+    "pages/yuewu/apply/apply",
+    "pages/yuewu/watch/watch",
     "pages/sijiaodetail/sijiaodetail",
     "pages/sijiaopay/sijiaopay",
     "pages/article/article",

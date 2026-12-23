@@ -58,7 +58,10 @@ Page(app.util.page({
     if (!wx.getStorageSync('token')) { $this.setData({ mine: [] }); return Promise.resolve() }
     return app.util.json('user/upcoming', {}, { page: this, quiet: true, retry: 1 }).then(function (res) {
       var d = res.data || {}
-      if (d.errno == 0 && d.data) $this.setData({ mine: d.data.list || [] })
+      if (d.errno == 0 && d.data) {
+        $this.setData({ mine: d.data.list || [] })
+        app.setYuewuDot(d.data.dot)
+      }
     })
   },
   onPullDownRefresh() {

@@ -176,6 +176,14 @@ App({
     if (this.globalData.stores && this.globalData.homeFresh) return Promise.resolve(this.globalData.stores)
     return this.loadHome()
   },
+  // 底栏「我的」上的红点：约舞里等我处理的申请 + 没看过的消息（数由 user/info、user/upcoming 给）
+  setYuewuDot: function (n) {
+    var it = this.globalData.tabBar.list[3], on = parseInt(n || 0) > 0
+    if (!!it.dot === on) return
+    it.dot = on
+    var ps = getCurrentPages(), cur = ps[ps.length - 1]
+    if (cur && cur.data.tabBar) cur.setData({ tabBar: this.globalData.tabBar })
+  },
   // 分享卡片：标题和图由页面给，路径带上参数，别人点开能直接看到同一页
   share: function (title, path, imageUrl) {
     var o = { title: title || "omolet", path: path }

@@ -40,6 +40,9 @@
 .cf-radio.on .cf-r1{font-weight:bold}
 .cf-r2{font-size:24rpx;color:#5b6770;margin-top:4rpx}
 
+.cf-chips{display:flex;gap:16rpx;margin-top:16rpx}
+.cf-chip{border:2rpx solid #b3cedd;color:#36718c;border-radius:20rpx;padding:14rpx 24rpx;font-size:26rpx}
+
 .cf-urgent{display:flex;align-items:center;gap:24rpx;margin-top:40rpx;padding:28rpx;border-radius:20rpx;background:#fdf1ef}
 .cf-u1{font-weight:bold;color:#a8413b}
 .cf-u2{font-size:24rpx;color:#6e4a47;margin-top:4rpx}

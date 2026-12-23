@@ -1,4 +1,4 @@
-// 员工管约舞：下架违规的（要写原因，发起人看得到）、恢复误下架的
+// 员工管约舞：下架违规的（要写原因，主理人看得到）、恢复误下架的
 var S = require('../../utils/staff.js')
 
 Page(S.page({
@@ -14,7 +14,7 @@ Page(S.page({
   go: S.go,
   off: function (e) {
     var it = this.data.list[e.currentTarget.dataset.i], $this = this
-    S.prompt({ title: '下架「' + it.title + '」', placeholderText: '原因（发起人看得到），比如：内容违规', confirmText: '下架', confirmColor: '#c9534f' }).then(function (c) {
+    S.prompt({ title: '下架「' + it.title + '」', placeholderText: '原因（主理人看得到），比如：内容违规', confirmText: '下架', confirmColor: '#c9534f' }).then(function (c) {
       if (c === null) return
       if (!String(c).trim()) { S.toast('请写原因'); return }
       S.act('staff.yuewu/off', { id: it.id, reason: c }).then(function (ok) { if (ok) $this.reload() })

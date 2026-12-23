@@ -13,9 +13,8 @@
       <image class="fi-im" src="{{item.cover}}" mode="aspectFill" wx:if="{{item.cover}}" lazy-load></image>
       <view class="fi-im ph" wx:else>{{item.kind=='yuewu' ? '♫' : '✦'}}</view>
       <view class="fi-g">
+        <view class="fi-top"><view class="fi-w">{{item.when}}</view><view class="fi-tags"><text class="ft {{t.tone}}" wx:for="{{item.tags}}" wx:for-item="t" wx:key="text">{{t.text}}</text></view></view>
         <view class="fi-t">{{item.title}}</view>
-        <view class="fi-tags"><text class="ft {{t.tone}}" wx:for="{{item.tags}}" wx:for-item="t" wx:key="text">{{t.text}}</text></view>
-        <view class="fi-w">{{item.when}}</view>
         <view class="fi-s" wx:if="{{item.sub}}">{{item.sub}}</view>
       </view>
     </navigator>
@@ -25,9 +24,8 @@
         <image class="fi-im" src="{{item.cover}}" mode="aspectFill" wx:if="{{item.cover}}" lazy-load></image>
         <view class="fi-im ph" wx:else>{{item.kind=='yuewu' ? '♫' : '✦'}}</view>
         <view class="fi-g">
+          <view class="fi-top"><view class="fi-w">{{item.when}}</view><view class="fi-tags"><text class="ft {{t.tone}}" wx:for="{{item.tags}}" wx:for-item="t" wx:key="text">{{t.text}}</text></view></view>
           <view class="fi-t">{{item.title}}</view>
-          <view class="fi-tags"><text class="ft {{t.tone}}" wx:for="{{item.tags}}" wx:for-item="t" wx:key="text">{{t.text}}</text></view>
-          <view class="fi-w">{{item.when}}</view>
           <view class="fi-s" wx:if="{{item.sub}}">{{item.sub}}</view>
         </view>
       </navigator>

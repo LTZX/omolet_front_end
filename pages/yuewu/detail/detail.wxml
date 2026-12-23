@@ -4,12 +4,36 @@
     <swiper-item wx:for="{{d.images}}" wx:key="*this"><image class="sw-img" src="{{item}}" mode="aspectFill" data-i="{{index}}" bindtap="preview"></image></swiper-item>
   </swiper>
   <view class="yw-card head {{d.images.length ? 'over' : ''}}">
-    <view class="h-title">{{d.title}}</view>
-    <view class="h-tags"><text wx:for="{{d.tags}}" wx:key="text" class="yw-tag {{item.tone}}">{{item.text}}</text></view>
+    <view class="h-top"><view class="h-title">{{d.title}}</view><view class="h-tags"><text wx:for="{{d.tags}}" wx:key="text" class="yw-tag {{item.tone}}">{{item.text}}</text></view></view>
     <view class="h-row">🕖 {{d.when}}</view>
-    <view class="h-row">👤 发起人：{{d.owner_name}}</view>
+    <view class="h-row">👤 主理人：{{d.owner_name}}</view>
     <view class="h-state">{{d.state_text}}</view>
   </view>
+
+  <view class="yw-card tell" wx:if="{{tell}}">
+    <view class="yw-grow">{{tell.text}}</view>
+    <button class="tell-b" open-type="share" data-kind="{{tell.kind}}">转发到群</button>
+  </view>
+
+  <block wx:if="{{d.my_apply}}">
+    <view class="yw-sec">{{d.my_apply.title}}</view>
+    <view class="yw-card pad" wx:if="{{d.my_apply.text}}">{{d.my_apply.text}}</view>
+    <view class="want" wx:if="{{d.my_apply.ask}}"><view class="want-t">主理人想再看一段</view>{{d.my_apply.ask}}</view>
+    <view class="yw-card pad" wx:if="{{d.my_apply.steps.length}}">
+      <view class="st" wx:for="{{d.my_apply.steps}}" wx:key="t">
+        <view class="st-l"><view class="st-d {{item.on ? 'on' : ''}}"></view><view class="st-x" wx:if="{{index < d.my_apply.steps.length - 1}}"></view></view>
+        <view class="st-r"><view class="st-t">{{item.t}}</view><view class="yw-t2" wx:if="{{item.s}}">{{item.s}}</view></view>
+      </view>
+    </view>
+    <view class="yw-card ap" wx:if="{{d.my_apply.videos.length || d.my_apply.position || d.my_apply.note}}">
+      <view class="vid s" wx:for="{{d.my_apply.videos}}" wx:key="id" data-i="{{index}}" bindtap="playMine"><image class="vid-im" src="{{item.cover}}" mode="aspectFill"></image><view class="vid-p"></view><text class="vid-d" wx:if="{{item.dur}}">{{item.dur}}</text></view>
+      <view class="yw-grow"><view class="ap-p" wx:if="{{d.my_apply.position}}">{{d.my_apply.position}}</view><view class="ap-n" wx:if="{{d.my_apply.note}}">{{d.my_apply.note}}</view><view class="yw-t2" wx:if="{{d.my_apply.videos.length}}">视频还存 {{d.my_apply.videos[d.my_apply.videos.length - 1].left_days}} 天</view></view>
+    </view>
+    <button wx:if="{{d.my_apply.urge}}" class="urge" open-type="share" data-kind="urge">转发给主理人催一下</button>
+    <view class="tip" wx:if="{{d.my_apply.hint}}">{{d.my_apply.hint}}</view>
+  </block>
+
+  <view class="want" wx:if="{{d.want && !d.my_apply}}"><view class="want-t">{{d.is_owner ? '你想看' : '主理人想看'}}</view>{{d.want}}</view>
 
   <block wx:if="{{d.content}}">
     <view class="yw-sec">详情</view>
@@ -17,17 +41,16 @@
   </block>
 
   <block wx:if="{{d.pending.length}}">
-    <view class="yw-sec">{{d.pending_title}}</view>
+    <view class="yw-sec">{{d.pending_title}}<text>点开看视频</text></view>
     <view class="yw-card">
-      <view class="yw-li" wx:for="{{d.pending}}" wx:key="member_id">
-        <image class="av" src="{{item.avatar || '/images/userimg.jpg'}}" mode="aspectFill"></image>
+      <view class="yw-li" wx:for="{{d.pending}}" wx:key="member_id" data-mid="{{item.member_id}}" bindtap="watch">
+        <view class="vid xs" wx:if="{{item.cover}}"><image class="vid-im" src="{{item.cover}}" mode="aspectFill"></image><view class="vid-p"></view><text class="vid-d" wx:if="{{item.dur}}">{{item.dur}}</text></view>
+        <view class="vid xs no" wx:else>没视频</view>
         <view class="yw-grow">
-          <view class="yw-t1">{{item.nickname}}</view>
+          <view class="p-top"><view class="yw-t1">{{item.nickname}}</view><text class="yw-tag {{item.badge.tone}}">{{item.badge.text}}</text></view>
           <view class="yw-t2">{{item.sub}}</view>
-          <view class="note" wx:if="{{item.note}}">「{{item.note}}」</view>
+          <view class="p-n" wx:if="{{item.position || item.note}}">{{item.position}}{{item.position && item.note ? ' · ' : ''}}{{item.note}}</view>
         </view>
-        <view class="mini ghost" data-mid="{{item.member_id}}" data-op="reject" data-name="{{item.nickname}}" bindtap="review">拒绝</view>
-        <view class="mini" data-mid="{{item.member_id}}" data-op="approve" data-name="{{item.nickname}}" bindtap="review">同意</view>
       </view>
     </view>
   </block>
@@ -37,7 +60,7 @@
     <view class="m" wx:for="{{d.members}}" wx:key="member_id" data-mid="{{item.member_id}}" data-name="{{item.nickname}}" data-can="{{item.can_remove}}" bindlongpress="removeMember">
       <image class="m-av" src="{{item.avatar || '/images/userimg.jpg'}}" mode="aspectFill"></image>
       <view class="m-n">{{item.nickname}}</view>
-      <view class="m-o" wx:if="{{item.owner}}">发起人</view>
+      <view class="m-o" wx:if="{{item.owner}}">主理人</view>
     </view>
   </view>
   <view class="tip" wx:if="{{d.is_owner && d.members.length > 1}}">长按成员头像可以把他移出</view>
@@ -47,7 +70,11 @@
 
   <view class="yw-bottom">
     <view wx:if="{{d.second}}" class="yw-btn ghost" data-a="{{d.second.action}}" bindtap="act">{{d.second.text}}</view>
-    <view wx:if="{{d.main}}" class="yw-btn {{d.main.disabled ? 'off' : ''}}" data-a="{{d.main.action}}" bindtap="act">{{d.main.text}}</view>
+    <view wx:if="{{d.third}}" class="yw-btn ghost" data-a="{{d.third.action}}" bindtap="act">{{d.third.text}}</view>
+    <button wx:if="{{d.main && d.main.action=='share'}}" class="yw-btn" open-type="share" data-kind="main">{{d.main.text}}</button>
+    <view wx:elif="{{d.main}}" class="yw-btn {{d.main.disabled ? 'off' : ''}}" data-a="{{d.main.action}}" bindtap="act">{{d.main.text}}</view>
   </view>
 </view>
 <view class="yw-empty" wx:elif="{{err}}">{{err}}</view>
+
+<canvas type="2d" id="sharecv" class="sharecv"></canvas>

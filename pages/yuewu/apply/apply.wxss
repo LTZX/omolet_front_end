@@ -1,0 +1,17 @@
+@import "../yuewu.wxss";
+.from{padding:26rpx}
+.from-h{display:flex;align-items:center;gap:20rpx}
+.from-t{font-size:30rpx;font-weight:bold}
+.from-m{margin-top:20rpx;padding:18rpx 22rpx;background:#fdeee6;color:#5a2a12;border-radius:16rpx;font-size:27rpx;line-height:1.6}
+.got{display:flex;gap:26rpx;align-items:center;padding:22rpx;flex-wrap:wrap}
+.got-t{font-size:30rpx;font-weight:bold}
+.wrap{white-space:normal;line-height:1.5}
+.again{display:inline-block;margin-top:18rpx;border:2rpx solid #d8dfe3;color:#4d5a62;border-radius:60rpx;padding:14rpx 32rpx;font-size:26rpx}
+.none{padding:60rpx 0;text-align:center}
+.none-t{font-size:30rpx;font-weight:bold;color:#36718c}
+.src{display:flex;gap:20rpx;margin:20rpx 28rpx 0}
+.src-b{flex:1;height:88rpx;line-height:84rpx;text-align:center;box-sizing:border-box;border:2rpx solid #b3cedd;border-radius:20rpx;background:#fff;color:#36718c;font-size:28rpx}
+.one{justify-content:flex-start;gap:14rpx}
+.inp{display:block;width:calc(100% - 56rpx);box-sizing:border-box;margin:0 28rpx;background:#fff;border-radius:20rpx;height:92rpx;padding:0 26rpx;font-size:28rpx}
+.ta{height:170rpx;padding:22rpx 26rpx;box-sizing:border-box;line-height:1.5}
+.priv{margin:26rpx 34rpx 0;font-size:24rpx;color:#65727b}

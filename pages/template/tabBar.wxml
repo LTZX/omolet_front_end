@@ -4,6 +4,7 @@
     <navigator url="{{item.pagePath}}" hover-class="none" open-type="redirect" class="{{item.clas}}" style="{{item.active? 'color: '+(item.selectedColor? item.selectedColor : tabBar.selectedColor) : ''}}">  
       <image src="{{item.selectedIconPath}}" wx:if="{{item.active}}" class="imgico"></image>  
       <image src="{{item.iconPath}}" wx:if="{{!item.active}}" class="imgico"></image>
+      <view class="tab-dot" wx:if="{{item.dot}}"></view>
       <text>{{item.text}}</text>  
     </navigator>  
     </block>
