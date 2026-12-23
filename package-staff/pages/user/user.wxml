@@ -1,8 +1,7 @@
 <page-state state="{{ps}}" msg="{{psMsg}}" fatal="{{psFatal}}" bind:retry="psRetry" bind:cancel="psCancel" />
 <view class="body" wx:if="{{d}}">
   <view class="card row">
-    <image class="av" wx:if="{{d.avatar}}" src="{{d.avatar}}" />
-    <view class="av" wx:else></view>
+    <user-avatar class="av" src="{{d.avatar}}"></user-avatar>
     <view class="grow">
       <view class="t1">{{d.nickname}} <text class="badge b" wx:if="{{d.level>0}}">{{d.level_label}}</text> <text class="badge r" wx:if="{{d.blacklist}}">已拉黑</text></view>
       <view class="t2">{{d.sub}}</view>

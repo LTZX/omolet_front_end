@@ -2,8 +2,7 @@
 <view class="body">
   <view class="card" wx:for="{{list}}" wx:key="id">
     <view class="row" data-url="{{item.uid ? '/package-staff/pages/user/user?id=' + item.uid : ''}}" bindtap="go">
-      <image class="av" wx:if="{{item.avatar}}" src="{{item.avatar}}" lazy-load />
-      <view class="av" wx:else></view>
+      <user-avatar class="av" src="{{item.avatar}}"></user-avatar>
       <view class="grow"><view class="t1">{{item.nickname || '（用户已不存在）'}}</view><view class="t2">{{item.time}}</view></view>
     </view>
     <view class="t3" style="color:#1f2d33">{{item.detail}}</view>

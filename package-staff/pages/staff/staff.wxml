@@ -4,8 +4,7 @@
     <view class="sec">{{g.title}}</view>
     <view class="card">
       <view class="li" wx:for="{{g.items}}" wx:key="id" data-url="/package-staff/pages/user/user?id={{item.id}}" bindtap="go">
-        <image class="av" wx:if="{{item.avatar}}" src="{{item.avatar}}" lazy-load />
-        <view class="av" wx:else></view>
+        <user-avatar class="av" src="{{item.avatar}}"></user-avatar>
         <view class="grow"><view class="t1">{{item.nickname}}</view><view class="t2">ID {{item.id}}</view></view>
         <text class="badge {{item.level==3?'a':(item.level==2?'b':'n')}}">{{item.tag}}</text><text class="arrow">›</text>
       </view>

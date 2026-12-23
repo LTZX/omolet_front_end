@@ -1,0 +1,21 @@
+<!-- 约舞 / 店里活动卡片：活动页和「我的约舞」共用。item 由后端 yuewu/feed、yuewu/mine 给 -->
+<template name="yc">
+  <navigator class="yc {{old ? 'old' : ''}}" hover-class="none" url="{{item.url}}">
+    <view class="yc-m">
+      <image class="yc-im" src="{{item.cover}}" mode="aspectFill" wx:if="{{item.cover}}" lazy-load></image>
+      <view class="yc-im ph" wx:else>{{item.kind == 'activity' ? '✦' : '♫'}}</view>
+      <view class="yw-grow">
+        <view class="yc-top">
+          <view class="yc-w">{{item.when}}<text wx:if="{{item.soon}}"> · {{item.soon}}</text></view>
+          <view class="yc-tags"><text class="yw-tag {{t.tone}}" wx:for="{{item.badge ? [item.badge] : (item.marks || item.tags)}}" wx:for-item="t" wx:key="text">{{t.text}}</text></view>
+        </view>
+        <view class="yc-t">{{item.title}}</view>
+        <view class="yc-p">
+          <view class="yc-fs" wx:if="{{item.faces.length}}"><user-avatar class="yc-f" wx:for="{{item.faces}}" wx:for-item="f" wx:for-index="k" wx:key="k" src="{{f}}"></user-avatar></view>
+          <text>{{item.people}}</text><text class="yc-y" wx:if="{{item.type}}">{{item.type}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="yc-h {{item.hint.tone}}" wx:if="{{item.hint}}"><view class="yc-ht">{{item.hint.text}}</view><text class="yc-go" wx:if="{{item.hint.go}}">{{item.hint.go}} ›</text></view>
+  </navigator>
+</template>

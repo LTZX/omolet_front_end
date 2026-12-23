@@ -5,7 +5,7 @@
       <view class='mapform_dt'>头像：</view>
       <view class='mapform_dd'>
         <button class="userbutton" open-type="chooseAvatar" bind:chooseavatar="onChooseAvatar">
-            <image class="userimg" src="{{avatar}}"></image>
+            <user-avatar class="userimg" src="{{avatar}}"></user-avatar>
         </button> 
       </view>
     </view>

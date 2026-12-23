@@ -48,7 +48,8 @@
     "uploadFile": 60000
   },
   "usingComponents": {
-    "page-state": "/components/page-state/page-state"
+    "page-state": "/components/page-state/page-state",
+    "user-avatar": "/components/user-avatar/user-avatar"
   },
   "sitemapLocation": "sitemap.json",
   "subPackages": [

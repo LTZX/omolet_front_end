@@ -6,8 +6,7 @@
     <search-bar placeholder="搜昵称、手机号或用户 ID" value="{{keyword}}" bind:search="onSearch" />
     <view class="card" wx:if="{{list.length}}">
       <view class="li" wx:for="{{list}}" wx:key="id" data-id="{{item.id}}" bindtap="pick">
-        <image class="av" wx:if="{{item.avatar}}" src="{{item.avatar}}" lazy-load />
-        <view class="av" wx:else></view>
+        <user-avatar class="av" src="{{item.avatar}}"></user-avatar>
         <view class="grow"><view class="t1">{{item.nickname}}</view><view class="t2">{{item.sub}}</view></view>
         <text class="arrow">›</text>
       </view>
@@ -18,8 +17,7 @@
   <block wx:else>
     <view class="card">
       <view class="row">
-        <image class="av" wx:if="{{user.avatar}}" src="{{user.avatar}}" />
-        <view class="av" wx:else></view>
+        <user-avatar class="av" src="{{user.avatar}}"></user-avatar>
         <view class="grow"><view class="t1">{{user.nickname}}</view><view class="t2">{{user.sub}}</view></view>
         <view class="mv" bindtap="change">换人</view>
       </view>

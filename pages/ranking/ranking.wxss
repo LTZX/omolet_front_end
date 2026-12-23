@@ -2,7 +2,7 @@ page{background: #f3f7f8; padding-bottom: 100rpx;}
 .kdtop{width: 100%; overflow: hidden; padding: 50rpx 36rpx 90rpx; box-sizing: border-box; background: linear-gradient(to right, #accedf, #92c5df); position: relative; border-radius: 0 0 80rpx;}
 .user_info{overflow: hidden; display: flex; position: relative; z-index: 1;}
 .user_img{float: left; background: rgba(255, 255, 255, 0.2); padding: 6rpx;width: 168rpx; height: 168rpx; border-radius: 50%; margin-right: 40rpx;}
-.user_img image{width: 168rpx; height: 168rpx; border-radius: 50%;}
+.user_img .ua{width: 168rpx; height: 168rpx; border-radius: 50%;}
 .user_txt{color: #fff; flex: 1; padding-top: 16rpx;}
 .user_name{font-size: 36rpx; font-weight: bold;}
 .user_p{margin-top:24rpx; font-size: 28rpx;}
@@ -31,7 +31,7 @@ page{background: #f3f7f8; padding-bottom: 100rpx;}
 .phb_dt{text-align: center; color: #a8b5c5; font-weight: bold; text-align: center; width: 108rpx; line-height: 88rpx;}
 .phb_dt image{width: 50rpx; height: 50rpx; vertical-align: middle;}
 .phb_user{padding-right: 26rpx;}
-.phb_user image{width: 88rpx; height: 88rpx; border-radius: 50%;}
+.phb_user .ua{width: 88rpx; height: 88rpx; border-radius: 50%;}
 .phb_dd{padding:0 20rpx 0 0;}
 .phb_ddtit{display: inline-block; margin-right: 20rpx; font-size: 28rpx;}
 .phb_ddtxt{color: #888; margin-top: 6rpx;}
@@ -39,7 +39,7 @@ page{background: #f3f7f8; padding-bottom: 100rpx;}
 .phb_dddnji{display: inline-block; height: 40rpx; line-height: 40rpx; border-radius: 40rpx; background: #accedf; padding: 0 12rpx; color: #fff; margin-top: 8rpx;}
 .phb_dddnji image{width: 30rpx; height: 30rpx; float: left; margin:6rpx 0 0 0;}
 .popinfo_dl{padding: 40rpx 60rpx; display: flex;}
-.popinfo_dt image{width: 100rpx; height: 100rpx; border-radius: 50%;}
+.popinfo_dt .ua{width: 100rpx; height: 100rpx; border-radius: 50%;}
 .popinfo_dd{flex:1; padding:0 0 0 30rpx;}
 .popinfo_ddname{font-size: 28rpx;}
 .popinfo_ddtel{color: #888; margin-top: 10rpx;}

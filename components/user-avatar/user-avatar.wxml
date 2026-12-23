@@ -1,0 +1,1 @@
+<image class="i" src="{{bad || !src ? '/images/userimg.jpg' : src}}" mode="aspectFill" lazy-load binderror="err"></image>
