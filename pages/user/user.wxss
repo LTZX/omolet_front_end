@@ -29,27 +29,28 @@
 .userbottom text{color: #888; padding-right: 10rpx;}
 .fuzibtn{display: inline-block; color: #2ecc71; padding-left: 5rpx;}
 /* .mymenu text { margin-left: 10rpx; margin-bottom: 20rpx; } */
-/* 员工工作台（开关卡 + 打开后的工作台），配色：店蓝 #36718c、浅蓝 #eaf3f7、奶黄 #fbf5df */
+/* 管理后台（开关卡 + 打开后的内容），配色：店蓝 #36718c、浅蓝 #eaf3f7、奶黄 #fbf5df。
+   间距只有一套：卡片之间 24，每栏标题上 40 下 20，卡片内上下 28 */
 .user_name text.stf-badge{background: #ecdc99; color: #6b5512; font-weight: bold;}
-.stf-switch{margin: 0 28rpx 20rpx; background: #fff; border-radius: 28rpx; padding: 26rpx 28rpx; display: flex; align-items: center; box-shadow: 0 4rpx 20rpx rgba(31,45,51,.08);}
+.stf-switch{margin: 0 28rpx 24rpx; background: #fff; border-radius: 28rpx; padding: 26rpx 28rpx; display: flex; align-items: center; box-shadow: 0 4rpx 20rpx rgba(31,45,51,.08);}
 .stf-switch-ic{width: 80rpx; height: 80rpx; border-radius: 22rpx; background: #eaf3f7; color: #36718c; font-size: 40rpx; line-height: 80rpx; text-align: center; margin-right: 22rpx;}
 .stf-switch-txt{flex: 1; min-width: 0;}
 .stf-switch-t{font-size: 30rpx; font-weight: bold; color: #1f2d33;}
 .stf-switch-s{font-size: 23rpx; color: #93a3aa; margin-top: 4rpx; line-height: 32rpx;}
 .stf{padding: 0 28rpx;}
-.stf-kpis{display: flex; flex-wrap: wrap; justify-content: space-between;}
-.stf-kpi{width: 48.5%; box-sizing: border-box; background: #fff; border-radius: 28rpx; padding: 24rpx 28rpx; margin-bottom: 20rpx;}
+.stf-kpis{display: flex; flex-wrap: wrap; justify-content: space-between; margin-bottom: -24rpx;}
+.stf-kpi{width: calc(50% - 12rpx); box-sizing: border-box; background: #fff; border-radius: 28rpx; padding: 28rpx; margin-bottom: 24rpx;}
 .stf-k{font-size: 24rpx; color: #93a3aa;}
 .stf-n{font-size: 52rpx; font-weight: bold; color: #36718c; line-height: 70rpx;}
 .stf-n text{font-size: 24rpx; color: #93a3aa; font-weight: normal; margin-left: 6rpx;}
-.stf-sec{font-size: 25rpx; color: #5d6f77; font-weight: bold; margin: 12rpx 8rpx 14rpx;}
-.stf-tiles{display: flex; flex-wrap: wrap; background: #fff; border-radius: 28rpx; padding: 24rpx 0 4rpx; margin-bottom: 20rpx;}
-.stf-tile{width: 25%; display: flex; flex-direction: column; align-items: center; font-size: 24rpx; color: #1f2d33; margin-bottom: 20rpx;}
+.stf-sec{font-size: 25rpx; color: #5d6f77; font-weight: bold; line-height: 32rpx; margin: 40rpx 8rpx 20rpx;}
+.stf-tiles{display: flex; flex-wrap: wrap; background: #fff; border-radius: 28rpx; padding: 28rpx 0 0;}
+.stf-tile{width: 25%; display: flex; flex-direction: column; align-items: center; font-size: 24rpx; line-height: 32rpx; color: #1f2d33; margin-bottom: 28rpx;}
 .stf-ic{width: 80rpx; height: 80rpx; border-radius: 24rpx; background: #eaf3f7; color: #36718c; font-size: 38rpx; line-height: 80rpx; text-align: center; margin-bottom: 10rpx;}
 .stf-ic.warm{background: #fbf5df; color: #b7862b;}
-.stf-card{background: #fff; border-radius: 28rpx; padding: 8rpx 28rpx 12rpx; overflow: hidden;}
+.stf-card{background: #fff; border-radius: 28rpx; padding: 0 28rpx 8rpx; overflow: hidden;}
 .stf-empty{font-size: 26rpx; color: #93a3aa; padding: 30rpx 0; text-align: center;}
-.stf-day{font-size: 24rpx; font-weight: bold; color: #36718c; background: #eaf3f7; margin: 12rpx -28rpx 0; padding: 12rpx 28rpx;}
+.stf-day{font-size: 24rpx; font-weight: bold; color: #36718c; background: #eaf3f7; margin: 0 -28rpx; padding: 12rpx 28rpx;}
 .stf-slot{display: flex; align-items: flex-start; padding: 20rpx 0; border-top: 2rpx solid #edf2f4;}
 .stf-day + .stf-slot{border-top: 0;}
 .stf-tm{width: 120rpx; font-weight: bold; font-size: 30rpx; color: #1f2d33; line-height: 40rpx;}
@@ -65,4 +66,4 @@
 .mymenu_dd .ywdot{position:static;display:inline-block;width:auto;height:34rpx;line-height:34rpx;border:0;padding:0 12rpx;margin-left:14rpx;border-radius:34rpx;background:#e0574f;color:#fff;font-size:22rpx;font-weight:normal;vertical-align:middle}
 .mymenu_dd .ywdot::after{display:none}
 /* 员工有工作台开关时：头像栏位置不变（开关前后一致），只收掉下面的留白，让开关卡往上贴 */
-.kdtop.has-stf .user_info{padding-bottom: 20rpx;}
+.kdtop.has-stf .user_info{padding-bottom: 24rpx;}
