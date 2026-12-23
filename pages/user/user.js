@@ -56,6 +56,7 @@ Page(app.util.page({
             staffOn: on,
             yuewuPending: parseInt(u.yuewu_pending || 0)
           })
+          app.setYuewuDot(u.yuewu_pending)
           app.editTabBar();
           if(on && !pre) $this.loadDash()
           if(!on && $this.data.dash) $this.setData({ dash: null })

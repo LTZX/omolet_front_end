@@ -61,6 +61,12 @@
       </view>
     </view>
 
+    <view class="cf-field" wx:if="{{shenhe > 0}}">
+      <view class="cf-lab">想看什么<text class="cf-lab-sub"> · 选填，申请的人会看到</text></view>
+      <input class="cf-box" value="{{want}}" placeholder="比如：副歌 30 秒，正面全身" placeholder-class="cf-ph" maxlength="60" data-k="want" bindinput="input"/>
+      <view class="cf-chips"><view wx:for="{{wantChips}}" wx:key="*this" class="cf-chip" data-t="{{item}}" bindtap="addWant">{{item}}</view></view>
+    </view>
+
     <view class="cf-urgent">
       <view class="cf-grow">
         <view class="cf-u1">急车</view>

@@ -9,10 +9,11 @@ for (var i = 2; i <= 30; i++) NEED.push(i + ' 人（含我）')
 Page(app.util.page({
   data: {
     id: 0, title: '', date: '', dateText: '', time_text: '', type: '路演', shenhe: 0, urgent: false,
-    needIdx: 3, needRange: NEED, images: [], content: '', contact: '',
+    needIdx: 3, needRange: NEED, images: [], content: '', contact: '', want: '',
+    wantChips: ['副歌 30 秒', '正面全身', '随便一段'],
     types: ['路演', '拍摄', '随舞'],
     shenheList: ['无需审核', '微审', '严审'],
-    shenheHint: ['点「加入」就直接进来', '别人申请，你同意了才进来', '别人申请要写一句留言，你同意了才进来'],
+    shenheHint: ['点「加入」就直接进来', '你同意了才进来，对方可以传视频，也可以不传', '对方必须传一段舞蹈视频，你看过同意了才进来'],
     minDate: '', maxDate: '', saving: false, uploading: false
   },
   onLoad: function (o) {
@@ -52,7 +53,7 @@ Page(app.util.page({
       $this.setData({
         title: f.title, time_text: f.time_text, type: f.type, shenhe: f.shenhe, urgent: !!f.urgent,
         needIdx: Math.max(0, Math.min(NEED.length - 1, f.need - 2)), images: f.images || [],
-        content: f.content, contact: f.contact
+        content: f.content, contact: f.contact, want: f.want || ''
       })
       $this.setDate(f.date)
     })
@@ -66,6 +67,11 @@ Page(app.util.page({
   pickDate: function (e) { this.setDate(e.detail.value) },
   pickType: function (e) { this.setData({ type: e.currentTarget.dataset.v }) },
   pickShenhe: function (e) { this.setData({ shenhe: parseInt(e.currentTarget.dataset.v) }) },
+  addWant: function (e) {
+    var t = e.currentTarget.dataset.t, w = String(this.data.want).trim()
+    if (w.indexOf(t) >= 0) return
+    this.setData({ want: (w ? w + '，' + t : t).slice(0, 60) })
+  },
   pickNeed: function (e) { this.setData({ needIdx: parseInt(e.detail.value) }) },
   pickUrgent: function (e) { this.setData({ urgent: e.detail.value }) },
   preview: function (e) { wx.previewImage({ urls: this.data.images, current: this.data.images[e.currentTarget.dataset.i] }) },
@@ -127,13 +133,15 @@ Page(app.util.page({
     $this.setData({ saving: true })
     app.util.staff('yuewu/save', {
       id: f.id, title: f.title, date: f.date, time_text: f.time_text, type: f.type, shenhe: f.shenhe,
-      urgent: f.urgent ? 1 : 0, need: f.needIdx + 2, images: JSON.stringify(f.images), content: f.content, contact: f.contact
+      urgent: f.urgent ? 1 : 0, need: f.needIdx + 2, images: JSON.stringify(f.images), content: f.content, contact: f.contact, want: f.shenhe ? f.want : ''
     }).then(function (d) {
       $this.setData({ saving: false })
       if (d && d.errno == 0) {
         app.globalData.yuewuVer = (app.globalData.yuewuVer || 0) + 1
         wx.showToast({ title: d.message || '已发布' })
         var id = (d.data && d.data.id) || f.id
+        // 改了时间：回到详情提示转发到群里
+        if (d.data && d.data.changed) app.globalData.yuewuTell = { id: id, kind: 'change' }
         setTimeout(function () {
           if (f.id) wx.navigateBack()
           else wx.redirectTo({ url: '/pages/yuewu/detail/detail?id=' + id })

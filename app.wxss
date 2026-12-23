@@ -14,6 +14,8 @@ button::after {border: none;}
 
 .tab-bar{position: fixed; width: 100%; z-index: 99; height: 98rpx; box-shadow: 0px -10rpx 20rpx 0px rgba(0, 0, 0, 0.06);}
 .menu-item{ font-size: 24rpx; width:25%; float: left; text-align: center; padding: 6rpx 0 0;}
+.menu-item{position: relative;}
+.tab-dot{position: absolute; top: 8rpx; left: 50%; margin-left: 24rpx; width: 16rpx; height: 16rpx; border-radius: 50%; background: #e0574f;}
 .imgico{width: 56rpx; height: 56rpx; display: block; margin:auto;}
 .clear{clear: both;}
 

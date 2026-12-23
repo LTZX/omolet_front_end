@@ -1,0 +1,40 @@
+<page-state state="{{ps}}" msg="{{psMsg}}" fatal="{{psFatal}}" bind:retry="psRetry" bind:cancel="psCancel" />
+<view class="wv" wx:if="{{d && list.length}}">
+  <swiper class="w-sw" current="{{cur}}" bindchange="turn" duration="250">
+    <swiper-item wx:for="{{list}}" wx:key="member_id">
+      <video wx:if="{{index==cur && item.videos.length && !sheet}}" class="w-v" src="{{item.videos[seg].url}}" poster="{{item.videos[seg].cover}}" autoplay loop object-fit="contain" enable-progress-gesture="{{false}}" show-fullscreen-btn="{{false}}" binderror="bad"></video>
+      <image wx:elif="{{item.cover}}" class="w-v" src="{{item.cover}}" mode="aspectFit"></image>
+      <view wx:else class="w-no">{{item.asking ? '等对方传新的视频' : '没传视频'}}</view>
+    </swiper-item>
+  </swiper>
+  <view class="w-segs" wx:if="{{it.videos.length > 1}}">
+    <view wx:for="{{it.videos}}" wx:key="id" class="w-seg {{seg==index ? 'on' : ''}}" data-i="{{index}}" bindtap="pickSeg">第 {{index + 1}} 段</view>
+  </view>
+  <view class="w-p">
+    <view class="w-u">
+      <image class="av" src="{{it.avatar || '/images/userimg.jpg'}}" mode="aspectFill"></image>
+      <view class="yw-grow"><view class="w-n">{{it.nickname}}</view><view class="w-s">{{it.sub}}{{it.position ? ' · 想跳 ' + it.position : ''}}</view></view>
+      <text class="yw-tag {{it.badge.tone}}">{{it.badge.text}}</text>
+    </view>
+    <view class="w-note" wx:if="{{it.note}}">{{it.note}}</view>
+    <view class="w-ask" wx:if="{{it.ask_text}}">{{it.ask_text}}</view>
+    <view class="w-bs" wx:if="{{d.can_review}}">
+      <view class="w-b" data-op="reject" bindtap="open">婉拒</view>
+      <view class="w-b {{it.asking ? 'dis' : ''}}" data-op="ask" bindtap="open">{{it.videos.length ? '再看一段' : '想看视频'}}</view>
+      <view class="w-b main" bindtap="approve">同意</view>
+    </view>
+    <view class="w-bs" wx:elif="{{staff && it.videos.length}}"><view class="w-b" bindtap="del">删掉视频，请对方换一段</view></view>
+    <view class="w-f"><text>{{list.length > 1 ? '左右划看下一位，' : ''}}{{d.foot}}</text><text class="w-r" wx:if="{{d.can_review && it.videos.length}}" bindtap="report">举报</text></view>
+  </view>
+</view>
+<view class="w-empty" wx:elif="{{d}}">申请都处理完了<view class="w-back" bindtap="toDetail">看约舞详情</view></view>
+
+<view class="mask" wx:if="{{sheet}}" bindtap="close"></view>
+<view class="sheet" wx:if="{{sheet}}" style="bottom:{{kb}}px">
+  <view class="sh-t">{{sheet=='ask' ? '请' + it.nickname + '再传一段' : '婉拒' + it.nickname + '的申请'}}</view>
+  <view class="sh-s">{{sheet=='ask' ? '申请会留着，补好了会给你亮红点。' : '对方会看到你选的原因，这场不能再申请。'}}</view>
+  <view class="chips"><view wx:for="{{chips}}" wx:key="t" class="chip {{item.on ? 'on' : ''}}" data-i="{{index}}" bindtap="chip">{{item.t}}</view></view>
+  <view class="sh-l">补一句话<text> · 选填</text></view>
+  <textarea class="sh-ta" value="{{words}}" maxlength="60" adjust-position="{{false}}" bindinput="word" bindkeyboardheightchange="kbd" show-confirm-bar="{{false}}"></textarea>
+  <view class="sh-b"><view class="yw-btn ghost" bindtap="close">取消</view><view class="yw-btn" bindtap="send">{{sheet=='ask' ? '发给对方' : '婉拒'}}</view></view>
+</view>

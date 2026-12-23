@@ -1,0 +1,44 @@
+<page-state state="{{ps}}" msg="{{psMsg}}" fatal="{{psFatal}}" bind:retry="psRetry" bind:cancel="psCancel" />
+<view class="yw" wx:if="{{f}}">
+  <view class="yw-card from" wx:if="{{f.mode=='more'}}">
+    <view class="from-h">
+      <image class="av" src="{{f.owner_avatar || '/images/userimg.jpg'}}" mode="aspectFill"></image>
+      <view class="yw-grow"><view class="from-t">{{f.owner_name}} 想再看一段</view><view class="yw-t2">{{f.title}}</view></view>
+    </view>
+    <view class="from-m" wx:if="{{f.ask}}">{{f.ask}}</view>
+  </view>
+  <view class="want" wx:if="{{f.want}}"><view class="want-t">主理人想看</view>{{f.want}}</view>
+
+  <view class="yw-sec">{{f.mode=='more' ? '补的视频' : '舞蹈视频'}}<text>{{f.must ? '必传' : '选填'}} · 最长 {{f.max_sec}} 秒</text></view>
+  <view class="yw-card got" wx:if="{{video}}">
+    <view class="vid" bindtap="play"><image class="vid-im" src="{{video.localCover || video.cover}}" mode="aspectFill"></image><view class="vid-p"></view><text class="vid-d" wx:if="{{video.dur}}">{{video.dur}}</text></view>
+    <view class="yw-grow">
+      <view class="got-t">已传好</view>
+      <view class="yw-t2 wrap">{{video.mb ? '已自动压到 ' + video.mb + ' MB，' : ''}}点封面先看一遍</view>
+      <view class="again" bindtap="clear">删掉重传</view>
+    </view>
+  </view>
+  <view class="yw-card none" wx:elif="{{busy}}"><view class="none-t">{{busy}}</view><view class="yw-t2">先别离开这一页</view></view>
+  <view class="src" wx:if="{{!busy}}">
+    <view class="src-b" data-s="camera" bindtap="pick">现在拍</view>
+    <view class="src-b" data-s="album" bindtap="pick">从相册选</view>
+  </view>
+
+  <block wx:if="{{f.mode=='new'}}">
+    <view class="yw-sec one">想跳的位置<text>选填</text></view>
+    <input class="inp" value="{{position}}" maxlength="20" placeholder="比如：Karina 位" data-k="position" bindinput="input" />
+    <view class="yw-sec one">留言<text>选填</text></view>
+    <textarea class="inp ta" value="{{note}}" maxlength="140" placeholder="跳舞多久了、哪天能来排练…" data-k="note" bindinput="input"></textarea>
+  </block>
+
+  <block wx:if="{{f.old.length}}">
+    <view class="yw-sec">{{f.mode=='more' ? '之前传的' : '现在的视频'}}</view>
+    <view class="yw-card got">
+      <view class="vid s" wx:for="{{f.old}}" wx:key="id" data-i="{{index}}" bindtap="playOld"><image class="vid-im" src="{{item.cover}}" mode="aspectFill"></image><view class="vid-p"></view><text class="vid-d" wx:if="{{item.dur}}">{{item.dur}}</text></view>
+      <view class="yw-grow yw-t2 wrap">{{f.mode=='more' ? '会保留，主理人都能看' : '换好以后这段就删掉'}}</view>
+    </view>
+  </block>
+  <view class="priv">{{f.privacy}}</view>
+
+  <view class="yw-bottom"><view class="yw-btn {{ready && !saving ? '' : 'off'}}" bindtap="save">{{f.mode=='new' ? '提交申请' : (f.mode=='more' ? '提交' : '换成这段')}}</view></view>
+</view>
