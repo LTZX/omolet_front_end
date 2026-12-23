@@ -1,6 +1,6 @@
 <!-- 页面底色跟着走：工作台是浅灰，拉到底、回弹时不露白 -->
 <page-meta page-style="background: {{staffOn ? '#f3f7f8' : '#fff'}};" />
-<view class="container {{staffOn ? 'on' : ''}}" style="padding-bottom: calc(130rpx + {{tabBar.bottom}}px);">
+<view class="container {{staffOn ? 'on' : ''}}" style="padding-bottom: calc(138rpx + {{tabBar.bottom}}px);">
   <page-state state="{{ps}}" msg="{{psMsg}}" fatal="{{psFatal}}" bind:retry="psRetry" bind:cancel="psCancel" tabbar bottom="{{tabBar.bottom}}" />
   <view class="kdtop {{staffLevel>=2 ? 'has-stf' : ''}}">
     <view class="szbtn" bindtap="iinfo"><image src="/images/szico.png"></image></view>
