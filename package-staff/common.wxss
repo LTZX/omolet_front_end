@@ -1,7 +1,7 @@
 /* 员工工作台公共样式（照示意图 mock.html）：店蓝 #36718c、浅蓝 #eaf3f7、奶黄 #fbf5df、底色 #f3f7f8 */
 page{background: #f3f7f8; color: #1f2d33; font-size: 28rpx;}
-.body{padding: 24rpx 24rpx 40rpx;}
-.body.has-foot{padding-bottom: 200rpx;}
+.body{padding: 24rpx 24rpx calc(40rpx + env(safe-area-inset-bottom));}
+.body.has-foot{padding-bottom: calc(180rpx + env(safe-area-inset-bottom));}
 .body.has-fab{padding-bottom: calc(200rpx + env(safe-area-inset-bottom));}
 .card{background: #fff; border-radius: 28rpx; padding: 24rpx 28rpx; margin-bottom: 20rpx; box-shadow: 0 2rpx 4rpx rgba(31,45,51,.04);}
 .row{display: flex; align-items: center; justify-content: space-between;}

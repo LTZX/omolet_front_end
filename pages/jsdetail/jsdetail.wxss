@@ -1,4 +1,3 @@
-.container{padding-bottom: 140rpx;}
 .xbanner{ position: relative;}
 .xbanner_ct{width: 100%; height: 412rpx;}
 .xbanner_ct video{width: 100%; height: 100%;}

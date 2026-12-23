@@ -1,4 +1,4 @@
-<view class="container">
+<view class="container has-bar">
   <page-state state="{{ps}}" msg="{{psMsg}}" fatal="{{psFatal}}" bind:retry="psRetry" bind:cancel="psCancel" />
   <view class="content xbanner" wx:if="{{list.video || list.imgs.length > 0}}">
     <view class="xbanner_hd" wx:if="{{list.video && list.imgs.length > 0}}">

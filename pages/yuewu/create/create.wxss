@@ -1,5 +1,5 @@
 /* 发起约舞：封面在上，标签在上的大输入框。类名都带 cf- 前缀，别和 app.wxss 的全局类（.fl/.fr 等）撞 */
-.cf{min-height:100vh;background:#fff;padding-bottom:200rpx;box-sizing:border-box;color:#1f2a30;font-size:30rpx}
+.cf{min-height:100vh;background:#fff;padding-bottom:calc(180rpx + env(safe-area-inset-bottom));box-sizing:border-box;color:#1f2a30;font-size:30rpx}
 .cf-ph{color:#7a858c}
 
 .cf-cover{height:400rpx;background-color:#e6f0f4;background-size:cover;background-position:center;position:relative}

@@ -1,11 +1,11 @@
 @import "../card/card.wxss";
-page{padding-bottom: 320rpx;}
+page{padding-bottom: calc(360rpx + env(safe-area-inset-bottom));}
 .payprice{float: left; font-size: 36rpx; font-weight: bold;}
 .payprice text{color: #e74c3c;}
 .guizetitle{width: 70%; margin:40rpx auto 0; height: 50rpx; border-top: 2rpx #eee solid; position: relative;}
 .guizetitle text{position: absolute; top: -20rpx; left: 50%; transform: translateX(-50%); line-height: 40rpx; font-size: 36rpx; z-index: 1; background: #fff; padding: 0 30rpx;}
 .guizecont{padding: 0 28rpx; line-height: 50rpx;}
-.kajiabot{position: fixed; left: 0; right: 0; bottom: 140rpx; padding: 10rpx 28rpx; border-top: 2rpx #eee solid; border-bottom: 2rpx #eee solid; background: #fff; z-index: 2;}
+.kajiabot{position: fixed; left: 0; right: 0; bottom: calc(140rpx + env(safe-area-inset-bottom)); padding: 10rpx 28rpx; border-top: 2rpx #eee solid; border-bottom: 2rpx #eee solid; background: #fff; z-index: 2;}
 .kajiabot_dl{font-size: 28rpx; line-height: 60rpx; display: flex;}
 .kajiabot_dd{flex: 1; text-align: right;}
 .kayhminp{width: 100%; height: 60rpx; line-height: 60rpx; border: 0 none; font-size: 28rpx; color: #444; text-align: right;}

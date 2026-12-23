@@ -1,5 +1,5 @@
 page{padding-bottom:100rpx;background:#f6f8f9}
-.fd{background:#f6f8f9;padding-bottom:220rpx}
+.fd{background:#f6f8f9}
 .fd-sec{font-size:30rpx;font-weight:bold;margin:28rpx 28rpx 0}
 .fi{display:flex;gap:20rpx;background:#fff;border-radius:24rpx;margin:20rpx 28rpx 0;padding:20rpx}
 .fi.dim{opacity:.72}
