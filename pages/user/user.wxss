@@ -2,7 +2,7 @@
 .kdtop{width: 100%; position: relative;}
 .user_info{padding: 60rpx; overflow: hidden; display: flex; position: relative; z-index: 1;}
 .user_img{float: left; width: 150rpx; height: 150rpx; border-radius: 50%; margin-right: 30rpx;}
-.user_img image{width: 140rpx; height: 140rpx; border-radius: 50%; float: left;}
+.user_img .ua{width: 140rpx; height: 140rpx; border-radius: 50%; float: left;}
 .user_txt{ flex: 1; padding-top: 8rpx;}
 .user_name{font-size: 36rpx; font-weight: bold;}
 .user_name text{display: inline-block; padding: 0 10rpx; border-radius: 10rpx; background: #b3cedd; font-size: 24rpx; font-weight: normal; color: #fff; margin-left: 20rpx;}

@@ -12,7 +12,7 @@
   </view>
   <view class="w-p">
     <view class="w-u">
-      <image class="av" src="{{it.avatar || '/images/userimg.jpg'}}" mode="aspectFill"></image>
+      <user-avatar class="av" src="{{it.avatar}}"></user-avatar>
       <view class="yw-grow"><view class="w-n">{{it.nickname}}</view><view class="w-s">{{it.sub}}{{it.position ? ' · 想跳 ' + it.position : ''}}</view></view>
       <text class="yw-tag {{it.badge.tone}}">{{it.badge.text}}</text>
     </view>

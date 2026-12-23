@@ -52,8 +52,7 @@
     <view class="sheet-t">转给哪位用户</view>
     <search-bar placeholder="搜昵称、手机号或用户 ID" value="{{keyword}}" bind:search="onSearch" />
     <view class="li" wx:for="{{list}}" wx:key="id" data-i="{{index}}" bindtap="pickUser">
-      <image class="av" wx:if="{{item.avatar}}" src="{{item.avatar}}" lazy-load />
-      <view class="av" wx:else></view>
+      <user-avatar class="av" src="{{item.avatar}}"></user-avatar>
       <view class="grow"><view class="t1">{{item.nickname}}</view><view class="t2">{{item.sub}}</view></view>
       <text class="arrow">›</text>
     </view>

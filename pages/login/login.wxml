@@ -5,7 +5,7 @@
     <view class="lg-title">欢迎来到 omolet</view>
     <view class="lg-hint">设个头像和昵称，老师和舞友就认得你</view>
     <button class="lg-av" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
-      <image class="lg-av-img" src="{{avatar || '/images/userimg.jpg'}}" mode="aspectFill"></image>
+      <user-avatar class="lg-av-img" src="{{avatar}}"></user-avatar>
       <view class="lg-av-plus">+</view>
     </button>
     <view class="lg-tip">{{uploading ? '头像上传中…' : '点头像，用微信头像'}}</view>

@@ -1,5 +1,7 @@
 /* 约舞几页共用 */
 .yw{min-height:100vh;background:#f6f8f9;padding-bottom:calc(180rpx + env(safe-area-inset-bottom));box-sizing:border-box}
+/* 挡住第一个子元素的外边距和页面合并，不然顶上露一条白、内容贴着标题栏 */
+.yw::before{content:'';display:table}
 .yw-card{background:#fff;border-radius:24rpx;margin:20rpx 28rpx 0;overflow:hidden}
 .yw-sec{display:flex;justify-content:space-between;align-items:baseline;margin:32rpx 28rpx 14rpx;font-size:30rpx;font-weight:bold}
 .yw-sec text{font-size:24rpx;color:#8aa;font-weight:normal}
@@ -35,3 +37,25 @@ button.yw-btn.yw-btn{width:auto;min-width:0;margin:0;padding:0}
 .vid-p::after{content:'';position:absolute;left:22rpx;top:16rpx;border-style:solid;border-width:12rpx 0 12rpx 18rpx;border-color:transparent transparent transparent #fff}
 .vid-d{position:absolute;right:6rpx;bottom:6rpx;font-size:20rpx;line-height:30rpx;padding:0 8rpx;border-radius:8rpx;background:#17242b;color:#fff}
 .vid.no{background:#eef1f3;color:#65727b;display:flex;align-items:center;justify-content:center;font-size:23rpx}
+
+/* 卡片（card.wxml） */
+.yc{display:block;margin:18rpx 28rpx 0;background:#fff;border-radius:24rpx;overflow:hidden}
+.yc-m{display:flex;gap:22rpx;padding:20rpx}
+.yc-im{width:168rpx;height:168rpx;border-radius:18rpx;flex:none;display:block;background:#e3f0f6}
+.yc-im.ph{text-align:center;line-height:168rpx;color:#8bc0db;font-size:56rpx}
+.yc-top{display:flex;align-items:center;justify-content:space-between;gap:12rpx}
+.yc-tags{flex:none;display:flex;gap:8rpx}
+.yc-tags .yw-tag{margin:0}
+.yc-w{min-width:0;font-size:24rpx;color:#65727b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.yc-w text{color:#36718c;font-weight:bold}
+.yc-t{margin-top:12rpx;font-size:31rpx;font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.yc-p{display:flex;align-items:center;gap:14rpx;margin-top:18rpx;font-size:24rpx;color:#65727b}
+.yc-fs{display:flex;padding-left:12rpx}
+.yc-f{width:46rpx;height:46rpx;box-sizing:border-box;margin-left:-12rpx;border-radius:50%;border:3rpx solid #fff;background:#cfe2ec;display:block}
+.yc-y{margin-left:auto}
+.yc-h{display:flex;align-items:center;gap:16rpx;margin:0 20rpx 20rpx;padding:14rpx 20rpx;border-radius:14rpx;background:#f1f4f6;color:#4d5a62;font-size:25rpx}
+.yc-h.w{background:#fdeee6;color:#5a2a12}
+.yc-ht{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.yc-go{flex:none;font-weight:bold;color:#b04f27}
+.yc.old .yc-im{filter:grayscale(1);opacity:.6}
+.yc.old .yc-t{color:#65727b}

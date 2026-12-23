@@ -2,7 +2,7 @@
   <!-- <page-state state="{{ps}}" msg="{{psMsg}}" fatal="{{psFatal}}" bind:retry="psRetry" bind:cancel="psCancel" /> -->
   <view class="kdtop">
     <view class="user_info">
-      <view class="user_img"><image src="{{user.avatar}}"></image></view>
+      <view class="user_img"><user-avatar class="ua" src="{{user.avatar}}"></user-avatar></view>
       <view class="user_txt">
         <view class="user_name">{{user.nickname}}</view>
         <!--<view class="user_p">ta在本平台的学习称号</view>-->
@@ -35,7 +35,7 @@
     <view class="phb_dl" bindtap='infobtn' data-index="{{index}}">
       <view class="phb_dt" wx:if="{{index<3}}"><image src="/images/phb{{index+1}}.png"></image></view>
       <view class="phb_dt" wx:if="{{index>=3}}">{{index+1}}</view>
-      <view class="phb_user"><image src="{{item.avatar}}"></image></view>
+      <view class="phb_user"><user-avatar class="ua" src="{{item.avatar}}"></user-avatar></view>
       <view class="phb_dd">
         <view class="phb_header">
           <view class="phb_ddtit">{{item.nickname}}</view>
@@ -59,7 +59,7 @@
   <view class="modal-content">
     <view class="modal-close" bindtap="onCancel"></view>
     <view class="popinfo_dl">
-      <view class="popinfo_dt"><image src="{{now.avatar}}"></image></view>
+      <view class="popinfo_dt"><user-avatar class="ua" src="{{now.avatar}}"></user-avatar></view>
       <view class="popinfo_dd">
         <view class="popinfo_ddname">{{now.nickname}}</view>
         <!-- <view class="popinfo_ddtel">TEL:{{now.mobile}}</view> -->

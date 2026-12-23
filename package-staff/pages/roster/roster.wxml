@@ -7,8 +7,7 @@
   </view>
   <view class="card">
     <view class="li" wx:for="{{d.list}}" wx:key="orderid">
-      <image class="av" wx:if="{{item.avatar}}" src="{{item.avatar}}" />
-      <view class="av" wx:else></view>
+      <user-avatar class="av" src="{{item.avatar}}"></user-avatar>
       <view class="grow" data-url="{{item.uid ? '/package-staff/pages/user/user?id=' + item.uid : ''}}" bindtap="go">
         <view class="t1">{{item.nickname}} <text class="badge {{item.badge.tone}}">{{item.badge.text}}</text></view>
         <view class="t2">{{item.pay}}</view>

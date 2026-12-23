@@ -1,7 +1,7 @@
 const app = getApp()
 Page(app.util.page({
-  data: { tab: 'start', list: [], empty: '', loaded: false, unread: 0 },
-  onLoad: function (o) { if (o.tab) this.setData({ tab: o.tab }) },
+  data: { tab: 'all', list: [], groups: [], empty: '', loaded: false, unread: 0 },
+  onLoad: function (o) { if (o.tab == 'msg') this.setData({ tab: 'msg' }) },
   // 第一次盖加载层；回到这页（刚发起 / 刚审核完 / 看完消息）在导航栏转圈刷新
   onShow: function () { app.util.boot(this, this.load, { soft: true }) },
   onPullDownRefresh: function () { app.util.boot(this, this.load, { soft: true }).then(function () { wx.stopPullDownRefresh() }) },
@@ -20,7 +20,8 @@ Page(app.util.page({
       if (d && d.errno == 0) {
         $this.page = 1
         $this.more = !!d.data.more
-        $this.setData({ list: d.data.list, empty: d.data.empty, unread: d.data.unread || 0, loaded: true })
+        app.setYuewuDot(d.data.dot)
+        $this.setData({ list: d.data.list, groups: d.data.groups || [], empty: d.data.empty, unread: d.data.unread || 0, loaded: true })
         return
       }
       if (d && d.errno == 401) {

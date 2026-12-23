@@ -1,23 +1,23 @@
+<import src="../card.wxml" />
 <view class="yw">
   <page-state state="{{ps}}" msg="{{psMsg}}" fatal="{{psFatal}}" bind:retry="psRetry" bind:cancel="psCancel" />
   <view class="seg">
-    <view class="seg-i {{tab=='start' ? 'on' : ''}}" data-t="start" bindtap="switchTab">我发起的</view>
-    <view class="seg-i {{tab=='join' ? 'on' : ''}}" data-t="join" bindtap="switchTab">我加入的</view>
+    <view class="seg-i {{tab=='all' ? 'on' : ''}}" data-t="all" bindtap="switchTab">约舞</view>
     <view class="seg-i {{tab=='msg' ? 'on' : ''}}" data-t="msg" bindtap="switchTab">消息<text class="seg-dot" wx:if="{{unread > 0}}"></text></view>
   </view>
   <view class="yw-card" wx:if="{{tab=='msg' && list.length}}">
     <view class="yw-li" wx:for="{{list}}" wx:key="id" data-i="{{index}}" bindtap="openMsg">
-      <view class="m-dot {{item.unread ? 'on' : ''}}"></view>
+      <view class="m-c"><image class="m-im" src="{{item.cover}}" mode="aspectFill" wx:if="{{item.cover}}" lazy-load></image><view class="m-im ph" wx:else>♫</view><view class="m-dot" wx:if="{{item.unread}}"></view></view>
       <view class="yw-grow"><view class="m-t {{item.unread ? 'on' : ''}}">{{item.title}}</view><view class="yw-t2">{{item.sub}}</view></view>
       <text class="m-w">{{item.when}}</text>
     </view>
   </view>
-  <view class="yw-card" wx:elif="{{list.length}}">
-    <navigator class="yw-li" hover-class="none" wx:for="{{list}}" wx:key="id" url="{{item.url}}">
-      <view class="yw-grow"><view class="yw-t1">{{item.title}}</view><view class="yw-t2">{{item.sub}}</view></view>
-      <text class="yw-tag top {{item.badge.tone}}">{{item.badge.text}}</text>
-    </navigator>
-  </view>
+  <block wx:elif="{{list.length}}">
+    <block wx:for="{{list}}" wx:key="id">
+      <view class="g-t" wx:if="{{groups.length && (index == 0 || list[index - 1].group != item.group)}}">{{groups[item.group]}}</view>
+      <template is="yc" data="{{item: item, old: item.group == 2}}" />
+    </block>
+  </block>
   <view class="yw-empty" wx:elif="{{loaded}}">{{empty}}</view>
   <view class="m-all" wx:if="{{tab=='msg' && unread > 0}}" bindtap="readAll">全部标为看过</view>
   <view class="yw-bottom"><navigator class="yw-btn" hover-class="none" url="/pages/yuewu/create/create">＋ 发起约舞</navigator></view>

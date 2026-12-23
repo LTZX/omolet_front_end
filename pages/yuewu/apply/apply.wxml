@@ -2,8 +2,8 @@
 <view class="yw" wx:if="{{f}}">
   <view class="yw-card from" wx:if="{{f.mode=='more'}}">
     <view class="from-h">
-      <image class="av" src="{{f.owner_avatar || '/images/userimg.jpg'}}" mode="aspectFill"></image>
-      <view class="yw-grow"><view class="from-t">{{f.owner_name}} 想再看一段</view><view class="yw-t2">{{f.title}}</view></view>
+      <user-avatar class="av" src="{{f.owner_avatar}}"></user-avatar>
+      <view class="yw-grow"><view class="from-t">{{f.ask_title == '要重新传一段' ? f.ask_title : f.owner_name + ' 想再看一段'}}</view><view class="yw-t2">{{f.title}}</view></view>
     </view>
     <view class="from-m" wx:if="{{f.ask}}">{{f.ask}}</view>
   </view>

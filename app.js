@@ -176,9 +176,9 @@ App({
     if (this.globalData.stores && this.globalData.homeFresh) return Promise.resolve(this.globalData.stores)
     return this.loadHome()
   },
-  // 底栏「我的」上的红点：约舞里等我处理的申请 + 没看过的消息（数由 user/info、user/upcoming 给）
+  // 底栏「活动」上的红点：约舞里等我处理的申请 + 没看过的消息（数由后端给）。活动页右上角就是「我的约舞」
   setYuewuDot: function (n) {
-    var it = this.globalData.tabBar.list[3], on = parseInt(n || 0) > 0
+    var it = this.globalData.tabBar.list[2], on = parseInt(n || 0) > 0
     if (!!it.dot === on) return
     it.dot = on
     var ps = getCurrentPages(), cur = ps[ps.length - 1]

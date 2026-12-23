@@ -5,7 +5,7 @@
   <view class="kdtop {{staffLevel>=2 ? 'has-stf' : ''}}">
     <view class="szbtn" bindtap="iinfo"><image src="/images/szico.png"></image></view>
     <view class="user_info">
-      <view class="user_img"><image src="{{avatar}}"></image></view>
+      <view class="user_img"><user-avatar class="ua" src="{{avatar}}"></user-avatar></view>
       <view class="user_txt">
         <view class="user_name">{{nickname}}<text>{{vipname}}</text><text class="stf-badge" wx:if="{{staffLevel>=2}}">{{staffLabel}}</text></view>
         <view class="user_id">用户ID：{{id}}</view>
@@ -78,7 +78,7 @@
     </view>
     </navigator>
     <view class="mymenu_dl" bindtap="myyuewu">
-      <view class="mymenu_dt"><image src="/images/mymenu3.png"></image></view>
+      <view class="mymenu_dt"><image src="/images/yuewuico.png"></image></view>
       <view class="mymenu_dd">我的约舞<text class="ywdot" wx:if="{{yuewuPending>0}}">{{yuewuPending}}</text><text></text></view>
     </view>
     <navigator hover-class="none" url="/pages/ranking/ranking">

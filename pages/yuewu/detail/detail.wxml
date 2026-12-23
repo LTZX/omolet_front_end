@@ -18,7 +18,7 @@
   <block wx:if="{{d.my_apply}}">
     <view class="yw-sec">{{d.my_apply.title}}</view>
     <view class="yw-card pad" wx:if="{{d.my_apply.text}}">{{d.my_apply.text}}</view>
-    <view class="want" wx:if="{{d.my_apply.ask}}"><view class="want-t">主理人想再看一段</view>{{d.my_apply.ask}}</view>
+    <view class="want" wx:if="{{d.my_apply.ask}}"><view class="want-t">{{d.my_apply.ask_title || '主理人想再看一段'}}</view>{{d.my_apply.ask}}</view>
     <view class="yw-card pad" wx:if="{{d.my_apply.steps.length}}">
       <view class="st" wx:for="{{d.my_apply.steps}}" wx:key="t">
         <view class="st-l"><view class="st-d {{item.on ? 'on' : ''}}"></view><view class="st-x" wx:if="{{index < d.my_apply.steps.length - 1}}"></view></view>
@@ -58,7 +58,7 @@
   <view class="yw-sec">{{d.members_title}}<text>{{d.left_text}}</text></view>
   <view class="yw-card mem">
     <view class="m" wx:for="{{d.members}}" wx:key="member_id" data-mid="{{item.member_id}}" data-name="{{item.nickname}}" data-can="{{item.can_remove}}" bindlongpress="removeMember">
-      <image class="m-av" src="{{item.avatar || '/images/userimg.jpg'}}" mode="aspectFill"></image>
+      <user-avatar class="m-av" src="{{item.avatar}}"></user-avatar>
       <view class="m-n">{{item.nickname}}</view>
       <view class="m-o" wx:if="{{item.owner}}">主理人</view>
     </view>
