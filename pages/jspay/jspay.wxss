@@ -1,5 +1,4 @@
 page{background: #f3f7f8;}
-.container{padding-bottom: 140rpx;}
 .payprice{float: left; font-size: 36rpx; font-weight: bold;}
 .payprice text{color: #e74c3c;}
 .ydcontent{width: 100%; overflow: hidden; padding: 30rpx 0; background: #fff;}

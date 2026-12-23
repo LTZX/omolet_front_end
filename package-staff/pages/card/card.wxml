@@ -1,5 +1,5 @@
 <page-state state="{{ps}}" msg="{{psMsg}}" fatal="{{psFatal}}" bind:retry="psRetry" bind:cancel="psCancel" />
-<view class="body {{d.can_edit?'has-foot':''}}" wx:if="{{d}}">
+<view class="body" wx:if="{{d}}">
   <view class="card">
     <view class="row">
       <view class="grow"><view class="t1">{{d.name}}</view><view class="t2" data-url="{{d.uid ? '/package-staff/pages/user/user?id=' + d.uid : ''}}" bindtap="go">{{d.sub}}</view></view>
@@ -7,10 +7,10 @@
     </view>
     <view class="kv"><text class="k">剩余</text><text class="v">{{d.sheng}}<text wx:if="{{d.total}}"> / {{d.total}}</text> 次</text></view>
     <view class="kv"><text class="k">到期</text><text class="v">{{d.exptime}}</text></view>
-    <view class="kv" wx:if="{{d.paused}}"><text class="k">暂停到</text><text class="v">{{d.paused_until}}</text></view>
+    <view class="kv" wx:if="{{d.paused}}"><text class="k">停卡到</text><text class="v">{{d.paused_until}}</text></view>
   </view>
   <block wx:if="{{d.can_edit}}">
-    <view class="sec">修改（管理）</view>
+    <view class="sec">改次数</view>
     <view class="card">
       <view class="f">
         <text class="f-l">剩余次数</text>
@@ -20,26 +20,44 @@
           <view class="btn sm ghost" bindtap="plus">＋</view>
         </view>
       </view>
-      <view class="f" wx:if="{{!d.paused}}">
-        <text class="f-l">暂停</text>
-        <picker range="{{pauseOpts}}" range-key="name" bindchange="onPause">
-          <view class="in"><text class="{{pause?'':'ph'}}">{{pause ? '暂停 ' + pause + ' 个月' : '不暂停'}}</text><text class="arrow">›</text></view>
-        </picker>
-      </view>
-      <view class="f" wx:else>
-        <text class="f-l">提前恢复</text>
-        <view class="in"><text>现在就恢复使用</text><switch checked="{{resume}}" color="#36718c" bindchange="onResume" /></view>
-      </view>
       <view class="f">
         <text class="f-l"><text class="req">*</text>原因</text>
         <view class="in"><input value="{{reason}}" placeholder="会记在操作日志里" bindinput="onReason" /></view>
       </view>
+      <view class="btn" style="margin:0" bindtap="save">保存次数</view>
+    </view>
+    <view class="sec">停卡</view>
+    <view class="card">
       <view class="note">{{d.pause_note}}</view>
+      <picker wx:if="{{!d.paused}}" range="{{pauseOpts}}" range-key="name" bindchange="onPause"><view class="btn" style="margin:0">停卡，选几个月</view></picker>
+      <view class="btn" style="margin:0" wx:else bindtap="resume">提前复开</view>
+    </view>
+  </block>
+  <block wx:if="{{d.can_transfer || d.can_void || d.can_activate}}">
+    <view class="sec">{{d.can_activate ? '激活' : '转卡 / 作废'}}</view>
+    <view class="card">
+      <view class="li" wx:if="{{d.can_transfer}}" bindtap="openMove"><view class="grow"><view class="t1">转卡</view><view class="t2">转给另一个用户，剩余次数和到期日不变</view></view><text class="arrow">›</text></view>
+      <view class="li" wx:if="{{d.can_void}}" bindtap="voidCard"><view class="grow"><view class="t1" style="color:#c9534f">作废</view><view class="t2">顾客不能再用这张卡，之后可以重新激活</view></view><text class="arrow">›</text></view>
+      <view class="li" wx:if="{{d.can_activate}}" bindtap="activate"><view class="grow"><view class="t1">激活</view><view class="t2">这张卡已作废，激活后才能改次数、停卡、转卡</view></view><text class="arrow">›</text></view>
     </view>
   </block>
   <view class="sec" wx:if="{{d.used.length}}">最近使用</view>
   <view class="card" wx:if="{{d.used.length}}">
     <view class="li" wx:for="{{d.used}}" wx:key="*this"><view class="t2" style="margin:0">{{item}}</view></view>
   </view>
-  <view class="foot" wx:if="{{d.can_edit}}"><view class="btn" bindtap="save">保存</view></view>
 </view>
+<block wx:if="{{moving}}">
+  <view class="mask" bindtap="closeMove"></view>
+  <view class="sheet">
+    <view class="sheet-t">转给哪位用户</view>
+    <search-bar placeholder="搜昵称、手机号或用户 ID" value="{{keyword}}" bind:search="onSearch" />
+    <view class="li" wx:for="{{list}}" wx:key="id" data-i="{{index}}" bindtap="pickUser">
+      <image class="av" wx:if="{{item.avatar}}" src="{{item.avatar}}" lazy-load />
+      <view class="av" wx:else></view>
+      <view class="grow"><view class="t1">{{item.nickname}}</view><view class="t2">{{item.sub}}</view></view>
+      <text class="arrow">›</text>
+    </view>
+    <view class="more" wx:if="{{hasMore && list.length}}" bindtap="moreUsers">更多</view>
+    <view class="empty" wx:if="{{keyword && loaded && !list.length}}">没找到</view>
+  </view>
+</block>

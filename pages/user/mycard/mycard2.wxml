@@ -1,7 +1,7 @@
 <view class="container">
   <page-state state="{{ps}}" msg="{{psMsg}}" fatal="{{psFatal}}" bind:retry="psRetry" bind:cancel="psCancel" />
   <view class="cardlist">
-    <view wx:if="{{proxy && !list.length}}" style="text-align:center;color:#93a3aa;font-size:26rpx;padding:60rpx 0">没有能用的会员卡（过期、暂停、次数不够或不适用的不列）</view>
+    <view wx:if="{{proxy && !list.length}}" style="text-align:center;color:#93a3aa;font-size:26rpx;padding:60rpx 0">没有能用的会员卡（过期、停卡中、次数不够或不适用的不列）</view>
     <block wx:for="{{list}}" wx:key="key">
       <view wx:if="{{proxy && (index==0 || list[index-1].owner_text!=item.owner_text)}}" style="font-size:26rpx;font-weight:bold;color:#5d6f77;padding:20rpx 8rpx">{{item.owner_text}}</view>
       <view class="card_li" bindtap="back" data-orderid="{{item.id}}" data-alias="{{item.alias}} 卡号: {{item.id}}" data-sheng="{{item.sheng}}">

@@ -1,4 +1,4 @@
-<view class="container">
+<view class="container has-bar">
   <page-state state="{{ps}}" msg="{{psMsg}}" fatal="{{psFatal}}" bind:retry="psRetry" bind:cancel="psCancel" />
   <image class="content kbanner" src="{{laoshi.image}}" data-src="{{laoshi.image}}" mode="aspectFill" bindload="psImg" binderror="psImg"></image>
   <view class="xtitle">{{laoshi.name}}老师</view>

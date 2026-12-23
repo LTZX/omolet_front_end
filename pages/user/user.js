@@ -11,8 +11,7 @@ Page(app.util.page({
     staffLevel: 0,
     staffLabel: '',
     staffOn: false,
-    dash: null,
-    manageOpen: false
+    dash: null
   },
   onLoad: function (options) {
   },
@@ -35,7 +34,7 @@ Page(app.util.page({
         ps: 'ready'
       })
     }else{
-      // 工作台开着：看板和个人信息一起拉（以前等个人信息回来才拉看板）
+      // 管理后台开着：看板和个人信息一起拉（以前等个人信息回来才拉看板）
       var pre = wx.getStorageSync('staff_mode') == 1
       if(pre) $this.loadDash()
       // 第一次进来盖加载层；之后回到这页只在导航栏转圈，旧内容先留着
@@ -64,7 +63,7 @@ Page(app.util.page({
       }, { soft: true });
     }
   },
-  // 员工工作台开关：存本机，下次打开保持
+  // 管理后台开关：存本机，下次打开保持
   toggleStaff: function (e) {
     var on = !!e.detail.value
     if(on) wx.setStorageSync('staff_mode', 1)
@@ -79,7 +78,7 @@ Page(app.util.page({
       if(d.errno == 0){
         $this.setData({ dash: d.data })
       } else if(d.errno == 403){
-        // 服务器说不是员工了：关掉开关
+        // 服务器说不是管理了：关掉开关
         wx.removeStorageSync('staff_mode')
         $this.setData({ staffOn: false, staffLevel: 0 })
         app.editTabBar()
@@ -88,9 +87,6 @@ Page(app.util.page({
         wx.showToast({ title: d.message || '加载失败', icon: 'none' })
       }
     })
-  },
-  toggleManage: function () {
-    this.setData({ manageOpen: !this.data.manageOpen })
   },
   go: function (e) {
     var url = e.currentTarget.dataset.url

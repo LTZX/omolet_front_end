@@ -48,8 +48,8 @@ App({
       _pagePath = '/' + _pagePath;
     }
     var tabBar = this.globalData.tabBar;
-    // 员工工作台开着时，底栏「我的」改叫「工作台」（开关存本机，见 pages/user/user.js）
-    tabBar.list[3].text = wx.getStorageSync('staff_mode') ? '工作台' : '我的';
+    // 管理后台开着时，底栏「我的」改叫「管理后台」（开关存本机，见 pages/user/user.js）
+    tabBar.list[3].text = wx.getStorageSync('staff_mode') ? '管理后台' : '我的';
     for (var i = 0; i < tabBar.list.length; i++) {
       tabBar.list[i].active = false;
       if (tabBar.list[i].pagePath == _pagePath || tabBar.list[i].pagePath2 == _pagePath) {

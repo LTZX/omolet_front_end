@@ -1,5 +1,5 @@
 page{background: #f3f7f8;}
-.container{padding:90rpx 0 20rpx;}
+.container{padding:90rpx 0 calc(20rpx + env(safe-area-inset-bottom));}
 .myorder_tit{width: 100%; overflow: hidden;  height: 90rpx; line-height: 90rpx; font-size:32rpx; background: #fff; position: fixed; top: 0; left: 0; right: 0; font-weight: bold; z-index: 2;}
 .myorder_tul{width: 100%;display:flex;}
 .myorder_tli{flex: 1; text-align: center; position: relative;}

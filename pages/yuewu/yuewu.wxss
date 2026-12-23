@@ -1,5 +1,5 @@
 /* 约舞几页共用 */
-.yw{min-height:100vh;background:#f6f8f9;padding-bottom:200rpx;box-sizing:border-box}
+.yw{min-height:100vh;background:#f6f8f9;padding-bottom:calc(180rpx + env(safe-area-inset-bottom));box-sizing:border-box}
 .yw-card{background:#fff;border-radius:24rpx;margin:20rpx 28rpx 0;overflow:hidden}
 .yw-sec{display:flex;justify-content:space-between;align-items:baseline;margin:32rpx 28rpx 14rpx;font-size:30rpx;font-weight:bold}
 .yw-sec text{font-size:24rpx;color:#8aa;font-weight:normal}

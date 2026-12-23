@@ -13,6 +13,6 @@
     </view>
   </block>
   <view class="note">{{note}}</view>
-  <view class="note">加员工：在「用户」里搜到他，进详情改等级。</view>
+  <view class="note">加管理（仅超管）：在「用户」里搜到他，进详情改等级。</view>
   <view class="fab" data-url="/package-staff/pages/users/users" bindtap="go">+</view>
 </view>

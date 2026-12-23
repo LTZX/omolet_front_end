@@ -13,12 +13,12 @@
       </view>
     </view>
   </view>
-  <!-- 员工工作台开关（照猫匿）：等级 2 员工、3 管理才有；开着时这一页就是工作台 -->
+  <!-- 管理后台开关（照猫匿）：等级 2 管理、3 超管才有；开着时这一页就是管理后台 -->
   <view class="stf-switch" wx:if="{{staffLevel>=2}}">
     <view class="stf-switch-ic">▦</view>
     <view class="stf-switch-txt">
-      <view class="stf-switch-t">员工工作台</view>
-      <view class="stf-switch-s">{{staffOn ? '已开启 · 关掉回到「我的」' : '打开后这一页换成工作台'}}</view>
+      <view class="stf-switch-t">管理后台</view>
+      <view class="stf-switch-s">{{staffOn ? '已开启 · 关掉回到「我的」' : '打开后这一页换成管理后台'}}</view>
     </view>
     <switch checked="{{staffOn}}" color="#36718c" bindchange="toggleStaff"/>
   </view>
@@ -36,11 +36,8 @@
       </view>
     </view>
     <block wx:if="{{dash.manage.length}}">
-      <view class="stf-fold" bindtap="toggleManage">
-        <text class="stf-fold-t">{{dash.manage_summary}}</text>
-        <text class="stf-fold-a">{{manageOpen ? '收起 ▴' : '展开 ▾'}}</text>
-      </view>
-      <view class="stf-tiles" wx:if="{{manageOpen}}">
+      <view class="stf-sec">管理</view>
+      <view class="stf-tiles">
         <view class="stf-tile" wx:for="{{dash.manage}}" wx:key="key" data-url="{{item.url}}" bindtap="go">
           <view class="stf-ic warm">{{item.icon}}</view>{{item.name}}
         </view>
