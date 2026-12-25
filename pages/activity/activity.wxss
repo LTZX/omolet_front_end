@@ -1,20 +1,14 @@
 @import "../yuewu/yuewu.wxss";
 page{padding-bottom:100rpx;background:#f6f8f9}
 .fd{background:#f6f8f9}
-.fd-sec{font-size:30rpx;font-weight:bold;margin:28rpx 28rpx 0}
-.fd-div{display:flex;align-items:center;margin:40rpx 28rpx 0;color:#99a;font-size:24rpx}
-.fd-div::before,.fd-div::after{content:'';flex:1;height:2rpx;background:#d8dfe3}
-.fd-div text{padding:0 20rpx}
+.fd-sec{font-size:30rpx;font-weight:bold}
 .fd-empty{background:#fff;border-radius:28rpx;margin:28rpx;padding:44rpx 36rpx;text-align:center}
 .fd-e1{font-size:68rpx}
 .fd-e2{font-size:30rpx;font-weight:bold;margin-top:12rpx}
 .fd-e3{font-size:24rpx;color:#888;margin-top:12rpx}
 .fd-ebtn{display:inline-block;margin-top:24rpx;border:2rpx solid #b3cedd;color:#36718c;border-radius:40rpx;padding:10rpx 30rpx;font-size:26rpx}
-.fd-more{text-align:center;color:#aaa;font-size:23rpx;padding:30rpx 0}
 .fab{position:fixed;right:32rpx;background:#36718c;color:#fff;border-radius:60rpx;padding:20rpx 32rpx;font-size:28rpx;font-weight:bold;box-shadow:0 8rpx 24rpx rgba(54,113,140,.4);z-index:5}
 .fd-bar{display:flex;align-items:center;gap:14rpx;padding:24rpx 28rpx 0}
-.fd-k{padding:12rpx 26rpx;border-radius:50rpx;background:#e3edf2;color:#4d5a62;font-size:25rpx;white-space:nowrap}
-.fd-k.on{background:#36718c;color:#fff;font-weight:bold}
 .fd-my{position:relative;margin-left:auto;display:flex;align-items:center;gap:8rpx;padding:10rpx 0 10rpx 10rpx;font-size:26rpx;font-weight:bold;color:#26343c;white-space:nowrap}
 .fd-my image{width:40rpx;height:40rpx;display:block}
 .fd-dot{position:absolute;top:4rpx;right:-14rpx;width:16rpx;height:16rpx;border-radius:50%;background:#e0574f}
