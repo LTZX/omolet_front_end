@@ -1,25 +1,19 @@
 <import src="../yuewu/card.wxml" />
-<!-- 线下活动 = 店里活动 + 约舞一条时间线：最上面是最近要开始的，往下顺着排；分隔线后是往期，越近越靠上 -->
+<!-- 线下活动 = 店里活动 + 约舞一条时间线：最上面是最近要开始的，往下顺着排；过期的不显示 -->
 <view class="container fd" style="padding-bottom: calc(140rpx + {{tabBar.bottom}}px);">
   <page-state state="{{ps}}" msg="{{psMsg}}" fatal="{{psFatal}}" bind:retry="psRetry" bind:cancel="psCancel" tabbar bottom="{{tabBar.bottom}}" bg="#f6f8f9" />
   <view class="fd-bar">
-    <view class="fd-k {{kind==item.k ? 'on' : ''}}" wx:for="{{kinds}}" wx:key="k" data-k="{{item.k}}" bindtap="pickKind">{{item.t}}</view>
+    <view class="fd-sec">即将开始</view>
     <view class="fd-my" bindtap="goMine"><image src="/images/yuewuico.png"></image>我的约舞<view class="fd-dot" wx:if="{{tabBar.list[2].dot}}"></view></view>
   </view>
   <block wx:if="{{loaded}}">
-    <view class="fd-sec" wx:if="{{upcoming.length}}">即将开始</view>
-    <view class="fd-empty" wx:else>
+    <view class="fd-empty" wx:if="{{!upcoming.length}}">
       <view class="fd-e1">💃</view>
       <view class="fd-e2">{{upcomingEmpty}}</view>
       <view class="fd-e3">新活动也会挂在首页公告，客服微信 {{kefu}}</view>
       <view class="fd-ebtn" bindtap="copyKefu">复制客服微信</view>
     </view>
     <template is="yc" wx:for="{{upcoming}}" wx:key="key" data="{{item: item}}" />
-    <block wx:if="{{past.length}}">
-      <view class="fd-div"><text>往期</text></view>
-      <template is="yc" wx:for="{{past}}" wx:key="key" data="{{item: item, old: true}}" />
-    </block>
-    <view class="fd-more">{{more ? (loadingMore ? '加载中…' : '上滑加载更多') : (past.length ? '没有更早的了' : '')}}</view>
   </block>
   <view class="fab" bindtap="create" style="bottom: calc(130rpx + {{tabBar.bottom}}px);">＋ 发起约舞</view>
 </view>
