@@ -1,7 +1,7 @@
 // 线下活动 = 店里活动 + 约舞一条时间线，数据和排序由 yuewu/feed 给，过期的不给
 const app = getApp()
 Page(app.util.page({
-  data: { loaded: false, upcoming: [], upcomingEmpty: '', kefu: 'omoletdance' },
+  data: { loaded: false, upcoming: [], kefu: 'omoletdance' },
   onLoad: function () {
     app.editTabBar()
     var c = app.globalData.config
@@ -25,7 +25,7 @@ Page(app.util.page({
     return app.util.get(this, 'yuewu/feed').then(function (data) {
       if (!data) return
       app.setYuewuDot(data.dot)
-      $this.setData({ loaded: true, upcoming: data.upcoming, upcomingEmpty: data.upcoming_empty })
+      $this.setData({ loaded: true, upcoming: data.upcoming })
     })
   },
   onPullDownRefresh: function () { var $this = this; app.util.boot(this, function () { return $this.load() }, { soft: true }).then(function () { wx.stopPullDownRefresh() }) },

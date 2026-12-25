@@ -1,21 +1,22 @@
 <import src="../yuewu/card.wxml" />
 <!-- 线下活动 = 店里活动 + 约舞一条时间线：最上面是最近要开始的，往下顺着排；过期的不显示 -->
-<view class="container fd" style="padding-bottom: calc(140rpx + {{tabBar.bottom}}px);">
+<view class="container fd" style="padding-bottom: calc(300rpx + {{tabBar.bottom}}px);">
   <page-state state="{{ps}}" msg="{{psMsg}}" fatal="{{psFatal}}" bind:retry="psRetry" bind:cancel="psCancel" tabbar bottom="{{tabBar.bottom}}" bg="#f6f8f9" />
   <view class="fd-bar">
-    <view class="fd-sec">即将开始</view>
+    <view class="fd-sec" wx:if="{{upcoming.length}}">即将开始</view>
     <view class="fd-my" bindtap="goMine"><image src="/images/yuewuico.png"></image>我的约舞<view class="fd-dot" wx:if="{{tabBar.list[2].dot}}"></view></view>
   </view>
   <block wx:if="{{loaded}}">
     <view class="fd-empty" wx:if="{{!upcoming.length}}">
-      <view class="fd-e1">💃</view>
-      <view class="fd-e2">{{upcomingEmpty}}</view>
-      <view class="fd-e3">新活动也会挂在首页公告，客服微信 {{kefu}}</view>
-      <view class="fd-ebtn" bindtap="copyKefu">复制客服微信</view>
+      <view class="fd-e1"><image src="/images/yuewuico.png"></image></view>
+      <view class="fd-e2">近期还没有活动和约舞</view>
+      <view class="fd-e3">发起一个约舞，找人一起跳</view>
+      <view class="fd-ebtn" bindtap="create">＋ 发起约舞</view>
+      <view class="fd-e4" bindtap="copyKefu">问问客服有什么新活动<text>复制微信</text></view>
     </view>
     <template is="yc" wx:for="{{upcoming}}" wx:key="key" data="{{item: item}}" />
   </block>
-  <view class="fab" bindtap="create" style="bottom: calc(130rpx + {{tabBar.bottom}}px);">＋ 发起约舞</view>
+  <view class="fab" wx:if="{{upcoming.length}}" bindtap="create" style="bottom: calc(158rpx + {{tabBar.bottom}}px);">＋ 发起约舞</view>
 </view>
 <import src="../template/tabBar.wxml" />
 <template is="tabBar" data="{{tabBar:tabBar}}" />
