@@ -96,7 +96,7 @@ async function main() {
     projectPath: PROJECT_PATH,
     privateKeyPath: KEY_PATH,
     // 仓库里的工具文件不进小程序包
-    ignores: ['node_modules/**/*', 'scripts/**/*', 'package.json', 'package-lock.json', 'CLAUDE.md', '.gitattributes', '.gitignore'],
+    ignores: ['node_modules/**/*', 'scripts/**/*', '.claude/**/*', 'docs/**/*', 'package.json', 'package-lock.json', 'CLAUDE.md', '.gitattributes', '.gitignore'],
   })
 
   console.log(`上传 omolet（${APPID}）← ${PROJECT_PATH} [${branch} ${git('rev-parse --short HEAD')}]`)
