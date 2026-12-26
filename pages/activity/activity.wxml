@@ -20,3 +20,4 @@
 </view>
 <import src="../template/tabBar.wxml" />
 <template is="tabBar" data="{{tabBar:tabBar}}" />
+<canvas type="2d" id="sharecv" class="sharecv"></canvas>

@@ -60,3 +60,4 @@
   </view>
   <view class="xbottom" bindtap="jspay"><view class="yudnbtn">立即预订</view></view>
 </view>
+<canvas type="2d" id="sharecv" class="sharecv"></canvas>

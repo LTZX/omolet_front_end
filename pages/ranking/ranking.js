@@ -94,5 +94,8 @@ Page(app.util.page({
    */
   onReachBottom: function () {
 
-  }
+  },
+  // 分享卡的标题、图、文字在 yonya/share.js
+  shareAs: 'ranking',
+  onShareAppMessage: function () { return app.shareCard.send(this) }
 }))

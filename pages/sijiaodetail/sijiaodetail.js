@@ -123,10 +123,7 @@ Page(app.util.page({
 
   },
 
-  // 分享：标题、图取当前内容，路径带参数，对方点开就是这一页
-  onShareAppMessage: function () {
-    var o = this.options || {}
-    var l = this.data.list || {}
-    return app.share((this.data.laoshi && this.data.laoshi.name ? this.data.laoshi.name + " 私教" : "omolet 私教"), "/pages/sijiaodetail/sijiaodetail?id=" + o.id, this.data.laoshi && this.data.laoshi.image)
-  }
+  // 分享卡的标题、图、文字在 yonya/share.js
+  shareAs: 'sijiaodetail',
+  onShareAppMessage: function () { return app.shareCard.send(this) }
 }))

@@ -268,5 +268,6 @@ App({
       }
     })
   },
+  shareCard: require('yonya/share.js'),
   util:require('yonya/util.js')
 })

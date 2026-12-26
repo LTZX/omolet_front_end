@@ -1,4 +1,4 @@
-// 约舞共用：选视频（自动压缩、太长去剪）、上传、画微信分享卡。
+// 约舞共用：选视频（自动压缩、太长去剪）、上传；微信分享卡的画法在 yonya/share.js。
 const app = getApp()
 
 function p(fn, o) { return new Promise(function (ok, no) { fn(Object.assign({}, o, { success: ok, fail: no })) }) }
@@ -88,58 +88,4 @@ function preview(list, i) {
   wx.previewMedia({ current: i || 0, showmenu: false, sources: list.map(function (v) { return { url: v.local || v.url, type: 'video', poster: v.localCover || v.cover } }) })
 }
 
-// ---- 微信分享卡（5:4）。s 是 yuewu/detail 给的 shares 里的一项 ----
-var TONE = { w: ['#fbd9c4', '#5a2a12'], y: ['#e9e2f6', '#3f2a73'], r: ['#a83a36', '#ffffff'], g: ['#cfeadb', '#17432b'] }
-function fit(ctx, t, max) {
-  t = String(t || '')
-  if (ctx.measureText(t).width <= max) return t
-  while (t && ctx.measureText(t + '…').width > max) t = t.slice(0, -1)
-  return t + '…'
-}
-function card(page, s) {
-  return new Promise(function (ok, no) {
-    wx.createSelectorQuery().in(page).select('#sharecv').fields({ node: true }).exec(function (r) {
-      var cv = r && r[0] && r[0].node
-      if (!cv) { no(new Error('no canvas')); return }
-      var W = 750, H = 600, B = 350
-      cv.width = W; cv.height = H
-      var ctx = cv.getContext('2d')
-      var paint = function (img) {
-        ctx.fillStyle = '#cfe2ec'
-        ctx.fillRect(0, 0, W, H)
-        if (img) {
-          var k = Math.max(W / img.width, B / img.height), w = img.width * k, h = img.height * k
-          ctx.drawImage(img, (W - w) / 2, (B - h) / 2, w, h)
-        } else {
-          ctx.fillStyle = '#8bb4c8'; ctx.font = '150px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'
-          ctx.fillText('♫', W / 2, B / 2)
-        }
-        ctx.fillStyle = '#17303c'
-        ctx.fillRect(0, B, W, H - B)
-        ctx.textAlign = 'left'; ctx.textBaseline = 'middle'
-        ctx.fillStyle = '#ffffff'; ctx.font = 'bold 58px sans-serif'
-        ctx.fillText(fit(ctx, s.l1, W - 80), 40, B + 90)
-        ctx.fillStyle = '#dbe7ed'; ctx.font = '42px sans-serif'
-        ctx.fillText(fit(ctx, s.l2, W - 80), 40, B + 172)
-        // 状态标签放右上角
-        var c = TONE[s.tone] || ['#e3f0f6', '#28566b']
-        ctx.font = 'bold 38px sans-serif'
-        var tw = ctx.measureText(s.tag).width + 52, x = W - 30 - tw, y = 30, h2 = 72, rr = 18
-        ctx.fillStyle = c[0]
-        ctx.beginPath()
-        ctx.moveTo(x + rr, y); ctx.arcTo(x + tw, y, x + tw, y + h2, rr); ctx.arcTo(x + tw, y + h2, x, y + h2, rr)
-        ctx.arcTo(x, y + h2, x, y, rr); ctx.arcTo(x, y, x + tw, y, rr); ctx.closePath(); ctx.fill()
-        ctx.fillStyle = c[1]
-        ctx.fillText(s.tag, x + 26, y + h2 / 2 + 2)
-        wx.canvasToTempFilePath({ canvas: cv, fileType: 'jpg', quality: 0.85, success: function (o) { ok(o.tempFilePath) }, fail: no })
-      }
-      if (!s.cover) { paint(null); return }
-      var im = cv.createImage()
-      im.onload = function () { paint(im) }
-      im.onerror = function () { paint(null) }
-      im.src = s.cover
-    })
-  })
-}
-
-module.exports = { pickAndSend: pickAndSend, preview: preview, card: card }
+module.exports = { pickAndSend: pickAndSend, preview: preview, card: app.shareCard.card }

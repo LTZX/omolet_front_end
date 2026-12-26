@@ -49,3 +49,4 @@
   </view>
   <view class="xbottom" bindtap="yuding"><view class="yudnbtn">立即预约</view></view>
 </view>
+<canvas type="2d" id="sharecv" class="sharecv"></canvas>

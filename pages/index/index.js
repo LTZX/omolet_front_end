@@ -78,10 +78,8 @@ Page(app.util.page({
   // 课程、活动是底栏页：和底栏一样用 redirect
   goCourses() { wx.redirectTo({ url: app.globalData.tabBar.list[1].pagePath }) },
   goActs() { wx.redirectTo({ url: '/pages/activity/activity' }) },
-  onShareAppMessage: function () {
-    return app.share("omolet", "/pages/index/index")
-  },
-  onShareTimeline: function () {
-    return { title: "omolet", query: "" }
-  }
+  // 分享卡的标题、图、文字在 yonya/share.js
+  shareAs: 'index',
+  onShareAppMessage: function () { return app.shareCard.send(this) },
+  onShareTimeline: function () { return app.shareCard.timeline(this) }
 }))

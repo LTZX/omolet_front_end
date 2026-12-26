@@ -91,3 +91,4 @@
 
   <view class="cf-bottom"><view class="cf-btn {{saving || uploading ? 'off' : ''}}" bindtap="save">{{id ? '保存' : '发布约舞'}}</view></view>
 </view>
+<canvas type="2d" id="sharecv" class="sharecv"></canvas>

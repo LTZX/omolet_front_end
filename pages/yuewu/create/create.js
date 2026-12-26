@@ -152,5 +152,8 @@ Page(app.util.page({
         wx.showModal({ title: '没有发出去', content: d.message || '请稍后重试', showCancel: false })
       }
     })
-  }
+  },
+  // 分享卡的标题、图、文字在 yonya/share.js
+  shareAs: 'yuewu/create',
+  onShareAppMessage: function () { return app.shareCard.send(this) }
 }))

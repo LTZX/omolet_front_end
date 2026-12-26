@@ -22,3 +22,4 @@
   <view class="m-all" wx:if="{{tab=='msg' && unread > 0}}" bindtap="readAll">全部标为看过</view>
   <view class="yw-bottom"><navigator class="yw-btn" hover-class="none" url="/pages/yuewu/create/create">＋ 发起约舞</navigator></view>
 </view>
+<canvas type="2d" id="sharecv" class="sharecv"></canvas>

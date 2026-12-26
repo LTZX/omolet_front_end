@@ -34,6 +34,8 @@ Page(app.util.page({
     wx.navigateTo({ url: '/pages/yuewu/create/create' })
   },
   copyKefu: function () { wx.setClipboardData({ data: this.data.kefu }) },
-  onShareAppMessage: function () { return app.share('omolet 线下活动和约舞', '/pages/activity/activity') },
-  onShareTimeline: function () { return { title: 'omolet 线下活动和约舞', query: '' } }
+  // 分享卡的标题、图、文字在 yonya/share.js
+  shareAs: 'activity',
+  onShareAppMessage: function () { return app.shareCard.send(this) },
+  onShareTimeline: function () { return app.shareCard.timeline(this) }
 }))
