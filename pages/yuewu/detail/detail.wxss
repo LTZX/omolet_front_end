@@ -39,4 +39,3 @@ button.urge.urge{width:calc(100% - 56rpx);margin:20rpx 28rpx 0;height:88rpx;line
 .ap{display:flex;gap:22rpx;align-items:center;padding:22rpx;flex-wrap:wrap}
 .ap-p{font-size:28rpx;font-weight:bold}
 .ap-n{font-size:26rpx;color:#4d5a62;margin-top:6rpx}
-.sharecv{position:fixed;left:-3000px;top:0;width:375px;height:300px}

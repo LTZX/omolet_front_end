@@ -1,3 +1,4 @@
+var share = require('share.js');
 var util = {};
 var apiurl = "https://manage.omolet.com/api/";
 util.apiurl = function(){
@@ -129,6 +130,8 @@ util.boot = function(page, loader, opts){
 		if(seq !== page.__psSeq) return false;
 		if(soft) wx.hideNavigationBarLoading();
 		else page.setData({ ps: 'ready' });
+		// 能分享的页（写了 shareAs）先把分享卡画好；画卡出错不影响页面
+		if(page.shareAs) try { share.prepare(page); } catch(e){ console.error(e); }
 		return true;
 	}, function(e){
 		if(seq !== page.__psSeq || page.__psGone) return false;

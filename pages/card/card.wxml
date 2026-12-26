@@ -31,3 +31,4 @@
     </block>
   </view>
 </view>
+<canvas type="2d" id="sharecv" class="sharecv"></canvas>

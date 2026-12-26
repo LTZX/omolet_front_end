@@ -6,3 +6,4 @@
     <view class='acontent'><rich-text nodes="{{list.content}}"></rich-text></view>  
   </view>
 </view>
+<canvas type="2d" id="sharecv" class="sharecv"></canvas>

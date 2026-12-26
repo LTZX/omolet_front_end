@@ -54,10 +54,7 @@ Page(app.util.page({
   onReachBottom: function () {
 
   },
-  // 分享：标题、图取当前内容，路径带参数，对方点开就是这一页
-  onShareAppMessage: function () {
-    var o = this.options || {}
-    var l = this.data.list || {}
-    return app.share(l.title, "/pages/article/article?id=" + o.id)
-  }
+  // 分享卡的标题、图、文字在 yonya/share.js
+  shareAs: 'article',
+  onShareAppMessage: function () { return app.shareCard.send(this) }
 }))

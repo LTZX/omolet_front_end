@@ -45,4 +45,5 @@
 </view>
 <!--这里是底部菜单  -->
 <import src="../template/tabBar.wxml" />
-<template is="tabBar" data="{{tabBar:tabBar}}" /> 
+<template is="tabBar" data="{{tabBar:tabBar}}" />
+<canvas type="2d" id="sharecv" class="sharecv"></canvas>

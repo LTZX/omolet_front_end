@@ -35,3 +35,4 @@
   </view>
   <view class="ydpaybottom"><view class="payprice">合计：<text>￥{{total}}</text></view><view class="ydpaybtn" bindtap="topay">立即支付</view></view>
 </view>
+<canvas type="2d" id="sharecv" class="sharecv"></canvas>

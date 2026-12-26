@@ -35,3 +35,5 @@ button::after {border: none;}
 .modal-close::after{width: 40rpx; height: 4rpx;}
 .modal-close::before{width: 4rpx; height: 40rpx;}
 .modal-content{width: 100%; position: relative;}
+/* 画微信分享卡用的画布，放在屏幕外（yonya/share.js） */
+.sharecv{position:fixed;left:-3000px;top:0;width:375px;height:300px}

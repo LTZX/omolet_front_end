@@ -54,5 +54,8 @@ Page(app.util.page({
   readAll: function () {
     var $this = this
     app.util.staff('yuewu/readmsg', {}).then(function (d) { if (d && d.errno == 0) app.util.boot($this, $this.load, { soft: true }) })
-  }
+  },
+  // 分享卡的标题、图、文字在 yonya/share.js
+  shareAs: 'yuewu/mine',
+  onShareAppMessage: function () { return app.shareCard.send(this) }
 }))
